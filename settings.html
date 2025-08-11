@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="clinicSettingsTitle">إعدادات العيادة - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet" id="bootstrapCSS">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <script src="language-manager.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .main-container {
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .settings-header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .settings-nav {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .nav-tabs {
+      border: none;
+    }
+    
+    .nav-tabs .nav-link {
+      border: none;
+      border-radius: 15px;
+      margin: 5px;
+      padding: 12px 20px;
+      color: #666;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-tabs .nav-link:hover {
+      background: rgba(102, 126, 234, 0.1);
+      color: #667eea;
+    }
+    
+    .nav-tabs .nav-link.active {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    }
+    
+    .settings-content {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      min-height: 500px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-label {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .form-control {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .logo-preview {
+      max-width: 150px;
+      max-height: 150px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+    
+    .working-hours-container {
+      background: rgba(248, 249, 250, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+    
+    .working-hours-container .table {
+      margin-bottom: 0;
+    }
+    
+    .working-hours-container .table th {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border: none;
+      padding: 12px;
+      font-weight: 600;
+    }
+    
+    .working-hours-container .table td {
+      padding: 12px;
+      vertical-align: middle;
+      border-color: rgba(52, 152, 219, 0.2);
+    }
+    
+    .working-hours-container .form-check-input:checked {
+      background-color: #3498db;
+      border-color: #3498db;
+    }
+    
+    .working-hours-container .form-control:disabled {
+      background-color: #f8f9fa;
+      opacity: 0.6;
+    }
+    
+    .btn-save {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+    }
+    
+    .user-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .user-card:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .stats-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .alert {
+      border-radius: 10px;
+      border: none;
+    }
+    
+    .sync-status {
+      background: #e3f2fd;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid #2196f3;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Header -->
+    <div class="settings-header">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="clinicSettings">⚙️ إعدادات العيادة</h1>
+          <p class="text-muted mb-0" data-translate="clinicSettingsDesc">إدارة جميع إعدادات النظام والبيانات</p>
+        </div>
+                 <div class="col-md-4 text-end">
+           <a href="start-menu.html" class="btn btn-secondary" onclick="returnToStartMenu()">
+             <i class="fas fa-home"></i> <span data-translate="backToMainMenu">العودة للقائمة الرئيسية</span>
+           </a>
+         </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="settings-nav">
+      <ul class="nav nav-tabs" id="settingsTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">
+            <i class="fas fa-cog"></i> <span data-translate="generalSettings">الإعدادات العامة</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab">
+            <i class="fas fa-users"></i> <span data-translate="userManagement">إدارة المستخدمين</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="sync-tab" data-bs-toggle="tab" data-bs-target="#sync" type="button" role="tab">
+            <i class="fas fa-sync"></i> <span data-translate="syncAndBackup">المزامنة والنسخ الاحتياطي</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="settings-content">
+      <div class="tab-content" id="settingsTabContent">
+        <!-- General Settings -->
+        <div class="tab-pane fade show active" id="general" role="tabpanel">
+          <h3 class="mb-4" data-translate="generalSettings">الإعدادات العامة</h3>
+          
+          <!-- AdSense Ad Unit -->
+          <div class="ad-section mb-4" style="background: #f8f9fa; border-radius: 8px; padding: 15px; text-align: center;">
+            <h6 class="text-muted mb-3"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8438551296809978"
+                 data-ad-slot="7685319170"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+          
+          <form id="generalSettingsForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" data-translate="clinicName">اسم العيادة:</label>
+                  <input type="text" class="form-control" id="clinicName" data-translate-placeholder="enterClinicName" placeholder="أدخل اسم العيادة">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" data-translate="clinicPhone">رقم الهاتف:</label>
+                  <input type="tel" class="form-control" id="clinicPhone" data-translate-placeholder="enterClinicPhone" placeholder="رقم هاتف العيادة">
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" data-translate="clinicEmail">البريد الإلكتروني:</label>
+                  <input type="email" class="form-control" id="clinicEmail" data-translate-placeholder="enterClinicEmail" placeholder="بريد العيادة الإلكتروني">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label" data-translate="clinicAddress">العنوان:</label>
+                  <input type="text" class="form-control" id="clinicAddress" data-translate-placeholder="enterClinicAddress" placeholder="عنوان العيادة">
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" data-translate="clinicLogo">شعار العيادة:</label>
+              <input type="file" class="form-control" id="clinicLogo" accept="image/*">
+              <img id="logoPreview" class="logo-preview" src="#" alt="Logo Preview" style="display:none;">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" data-translate="clinicDescription">وصف العيادة:</label>
+              <textarea class="form-control" id="clinicDescription" rows="3" data-translate-placeholder="enterClinicDescription" placeholder="وصف مختصر عن العيادة"></textarea>
+            </div>
+            
+            <!-- Currency Settings Section -->
+            <div class="form-group">
+              <label class="form-label" data-translate="currencySettings">💰 إعدادات العملة:</label>
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label" data-translate="currencyUsed">العملة المستخدمة:</label>
+                  <select class="form-control" id="clinicCurrency">
+                    <option value="EGP" data-symbol-ar="ج.م" data-symbol-en="EGP">جنيه مصري (ج.م)</option>
+                    <option value="SAR" data-symbol-ar="ر.س" data-symbol-en="S.R">ريال سعودي (ر.س)</option>
+                    <option value="USD" data-symbol-ar="$" data-symbol-en="$">دولار أمريكي ($)</option>
+                    <option value="EUR" data-symbol-ar="€" data-symbol-en="€">يورو (€)</option>
+                    <option value="AED" data-symbol-ar="د.إ" data-symbol-en="AED">درهم إماراتي (د.إ)</option>
+                    <option value="KWD" data-symbol-ar="د.ك" data-symbol-en="KWD">دينار كويتي (د.ك)</option>
+                    <option value="QAR" data-symbol-ar="ر.ق" data-symbol-en="QAR">ريال قطري (ر.ق)</option>
+                    <option value="BHD" data-symbol-ar="د.ب" data-symbol-en="BHD">دينار بحريني (د.ب)</option>
+                    <option value="OMR" data-symbol-ar="ر.ع" data-symbol-en="OMR">ريال عماني (ر.ع)</option>
+                    <option value="JOD" data-symbol-ar="د.أ" data-symbol-en="JOD">دينار أردني (د.أ)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" data-translate="currencySymbol">رمز العملة:</label>
+                  <input type="text" class="form-control" id="currencySymbol" data-translate-placeholder="currencySymbolPlaceholder" placeholder="رمز العملة (مثل: ج.م)" readonly>
+                </div>
+              </div>
+              <div class="alert alert-info mt-2">
+                <i class="fas fa-info-circle"></i>
+                <strong data-translate="note">ملاحظة:</strong> <span data-translate="currencyNote">سيتم تطبيق العملة المختارة على جميع الصفحات في النظام</span>
+              </div>
+            </div>
+            
+            <!-- Language Settings Section -->
+            <div class="form-group">
+              <label class="form-label" data-translate="languageSettings">🌐 إعدادات اللغة:</label>
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label" data-translate="systemLanguage">لغة النظام:</label>
+                  <select class="form-control" id="appLanguage">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" data-translate="textDirection">اتجاه النص:</label>
+                  <input type="text" class="form-control" id="textDirection" placeholder="RTL / LTR" readonly>
+                </div>
+              </div>
+              <div class="alert alert-info mt-2">
+                <i class="fas fa-info-circle"></i>
+                <strong data-translate="note">ملاحظة:</strong> <span data-translate="languageNote">سيتم تطبيق اللغة المختارة على جميع الصفحات في النظام</span>
+              </div>
+            </div>
+            
+            <!-- Working Hours Section -->
+            <div class="form-group">
+              <label class="form-label" data-translate="workingHours">ساعات العمل:</label>
+              <div class="working-hours-container">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th data-translate="day">اليوم</th>
+                            <th data-translate="open">مفتوح</th>
+                            <th data-translate="openingTime">وقت الفتح</th>
+                            <th data-translate="closingTime">وقت الإغلاق</th>
+                          </tr>
+                        </thead>
+                        <tbody id="workingHoursTable">
+                          <!-- Working hours will be loaded here -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-save">
+              <i class="fas fa-save"></i> <span data-translate="saveSettings">حفظ الإعدادات</span>
+            </button>
+            <button type="button" class="btn btn-outline-info ms-2" onclick="testClinicSettings()">
+              <i class="fas fa-test"></i> <span data-translate="testSettings">اختبار الإعدادات</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Users Management -->
+        <div class="tab-pane fade" id="users" role="tabpanel">
+          <h3 class="mb-4" data-translate="userManagement">إدارة المستخدمين</h3>
+          
+          <div class="row mb-4">
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="totalUsers">0</div>
+                <div class="stats-label" data-translate="totalUsers">إجمالي المستخدمين</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="adminUsers">0</div>
+                <div class="stats-label" data-translate="adminUsers">المدراء</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="doctorUsers">0</div>
+                <div class="stats-label" data-translate="doctorUsers">الأطباء</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stats-card">
+                <div class="stats-number" id="otherUsers">0</div>
+                <div class="stats-label" data-translate="otherUsers">الموظفين الآخرين</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <button class="btn btn-outline-warning" onclick="cleanupOrphanedProfiles()">
+                <i class="fas fa-broom"></i> <span data-translate="cleanupOrphanedProfiles">تنظيف الملفات اليتيمة</span>
+              </button>
+            </div>
+            <div class="col-md-6 text-end">
+              <button class="btn btn-outline-info" onclick="syncDoctorUsers()">
+                <i class="fas fa-sync"></i> <span data-translate="syncDoctors">مزامنة الأطباء</span>
+              </button>
+            </div>
+          </div>
+          
+          <div id="usersList">
+            <!-- Users will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Sync & Backup -->
+        <div class="tab-pane fade" id="sync" role="tabpanel">
+          <h3 class="mb-4" data-translate="syncAndBackup">المزامنة والنسخ الاحتياطي</h3>
+          
+          <div class="sync-status">
+            <h5 data-translate="syncStatus">📊 حالة المزامنة</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <strong data-translate="lastSync">آخر مزامنة:</strong> <span id="lastSync" data-translate="notAvailable">غير متوفر</span>
+              </div>
+              <div class="col-md-6">
+                <strong data-translate="dataSize">حجم البيانات:</strong> <span id="dataSize">0 KB</span>
+              </div>
+            </div>
+          </div>
+          
+                      <div class="row">
+              <div class="col-md-6">
+                <button class="btn btn-save w-100 mb-3" onclick="createBackup()">
+                  <i class="fas fa-download"></i> <span data-translate="createBackup">إنشاء نسخة احتياطية</span>
+                </button>
+              </div>
+              <div class="col-md-6">
+                <button class="btn btn-secondary w-100 mb-3" onclick="importBackup()">
+                  <i class="fas fa-upload"></i> <span data-translate="importBackup">استيراد نسخة احتياطية</span>
+                </button>
+              </div>
+            </div>
+          
+          <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong data-translate="warning">تحذير:</strong> <span data-translate="deleteWarning">حذف البيانات لا يمكن التراجع عنه!</span>
+          </div>
+          
+          <button class="btn btn-danger" onclick="clearAllData()">
+            <i class="fas fa-trash"></i> <span data-translate="deleteAllData">حذف جميع البيانات</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="electron-input-fix.js"></script>
+  <script>
+    // Initialize settings
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check authentication and access restrictions
+      if (window.authManager) {
+        const currentUser = window.authManager.getCurrentUser();
+        if (!currentUser) {
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        // Check access restrictions - only admins can access settings
+        if (currentUser.role !== 'admin') {
+          alert(window.languageManager ? window.languageManager.getText('settingsAccessDenied') : '⛔ عذراً، لا يمكنك الوصول إلى صفحة الإعدادات.\n\nهذه الصفحة متاحة للمديرين فقط.');
+          window.location.href = 'start-menu.html';
+          return;
+        }
+      }
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+      }
+      
+      loadAllSettings();
+      loadUsers();
+      updateSystemInfo();
+    });
+
+    // Load all settings
+    function loadAllSettings() {
+      console.log('🔄 Loading settings...');
+      
+      // General settings
+      const savedClinicName = localStorage.getItem('clinicName');
+      const savedClinicPhone = localStorage.getItem('clinicPhone');
+      
+      console.log('📝 Saved clinic name from localStorage:', savedClinicName);
+      console.log('📞 Saved clinic phone from localStorage:', savedClinicPhone);
+      
+      document.getElementById('clinicName').value = savedClinicName || '';
+      document.getElementById('clinicPhone').value = savedClinicPhone || '';
+      document.getElementById('clinicEmail').value = localStorage.getItem('clinicEmail') || '';
+      document.getElementById('clinicAddress').value = localStorage.getItem('clinicAddress') || '';
+      document.getElementById('clinicDescription').value = localStorage.getItem('clinicDescription') || '';
+      
+      console.log('✅ Form clinic name set to:', document.getElementById('clinicName').value);
+      console.log('✅ Form clinic phone set to:', document.getElementById('clinicPhone').value);
+      
+      // Logo
+      const savedLogo = localStorage.getItem('clinicLogo');
+      if (savedLogo) {
+        document.getElementById('logoPreview').src = savedLogo;
+        document.getElementById('logoPreview').style.display = 'block';
+      }
+      
+      // Load currency settings
+      const savedCurrency = localStorage.getItem('clinicCurrency') || 'EGP';
+      document.getElementById('clinicCurrency').value = savedCurrency;
+      document.getElementById('currencySymbol').value = window.currencyManager ? 
+        window.currencyManager.getCurrencySymbol() : 'ج.م';
+      
+      // Update currency dropdown options based on current language
+      updateCurrencyDropdownOptions();
+      
+      // Load language settings
+      const savedLanguage = localStorage.getItem('appLanguage') || 'ar';
+      document.getElementById('appLanguage').value = savedLanguage;
+      document.getElementById('textDirection').value = savedLanguage === 'ar' ? 'RTL' : 'LTR';
+      
+      // Load working hours
+      loadWorkingHours();
+    }
+
+    // Handle logo upload
+    document.getElementById('clinicLogo').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('logoPreview').src = e.target.result;
+          document.getElementById('logoPreview').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Update clinic name throughout the project
+    function updateClinicName(newName) {
+      if (newName) {
+        localStorage.setItem('clinicName', newName);
+        console.log('✅ Clinic name updated to:', newName);
+      }
+    }
+    
+    // Update clinic phone throughout the project
+    function updateClinicPhone(newPhone) {
+      if (newPhone) {
+        localStorage.setItem('clinicPhone', newPhone);
+        console.log('✅ Clinic phone updated to:', newPhone);
+      }
+    }
+    
+    // Load working hours into the table
+    function loadWorkingHours() {
+      const workingHours = getWorkingHours();
+      
+      // Language-aware day names
+      const dayNames = {
+        sunday: window.languageManager ? window.languageManager.getText('sunday') : 'الأحد',
+        monday: window.languageManager ? window.languageManager.getText('monday') : 'الاثنين',
+        tuesday: window.languageManager ? window.languageManager.getText('tuesday') : 'الثلاثاء',
+        wednesday: window.languageManager ? window.languageManager.getText('wednesday') : 'الأربعاء',
+        thursday: window.languageManager ? window.languageManager.getText('thursday') : 'الخميس',
+        friday: window.languageManager ? window.languageManager.getText('friday') : 'الجمعة',
+        saturday: window.languageManager ? window.languageManager.getText('saturday') : 'السبت'
+      };
+      
+      const tableBody = document.getElementById('workingHoursTable');
+      tableBody.innerHTML = '';
+      
+      Object.keys(workingHours).forEach(day => {
+        const dayHours = workingHours[day];
+        const dayName = dayNames[day];
+        const openLabel = window.languageManager ? window.languageManager.getText('open') : 'مفتوح';
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${dayName}</td>
+          <td>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="open_${day}" ${!dayHours.closed ? 'checked' : ''}>
+              <label class="form-check-label" for="open_${day}">
+                ${openLabel}
+              </label>
+            </div>
+          </td>
+          <td>
+            <input type="time" class="form-control" id="openTime_${day}" value="${dayHours.open}" ${dayHours.closed ? 'disabled' : ''}>
+          </td>
+          <td>
+            <input type="time" class="form-control" id="closeTime_${day}" value="${dayHours.close}" ${dayHours.closed ? 'disabled' : ''}>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+        
+        // Add event listener for checkbox
+        const checkbox = row.querySelector(`#open_${day}`);
+        const openTimeInput = row.querySelector(`#openTime_${day}`);
+        const closeTimeInput = row.querySelector(`#closeTime_${day}`);
+        
+        checkbox.addEventListener('change', function() {
+          const isOpen = this.checked;
+          openTimeInput.disabled = !isOpen;
+          closeTimeInput.disabled = !isOpen;
+        });
+      });
+      
+      console.log('✅ Working hours loaded into table');
+    }
+    
+    // Save working hours from the table
+    function saveWorkingHours() {
+      const workingHours = {};
+      const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+      
+      dayNames.forEach(day => {
+        const checkbox = document.getElementById(`open_${day}`);
+        const openTime = document.getElementById(`openTime_${day}`);
+        const closeTime = document.getElementById(`closeTime_${day}`);
+        
+        workingHours[day] = {
+          closed: !checkbox.checked,
+          open: openTime.value,
+          close: closeTime.value
+        };
+      });
+      
+      localStorage.setItem('clinicWorkingHours', JSON.stringify(workingHours));
+      console.log('✅ Working hours saved:', workingHours);
+      return workingHours;
+    }
+    
+    // Update currency dropdown options based on current language
+    function updateCurrencyDropdownOptions() {
+      try {
+        const currencySelect = document.getElementById('clinicCurrency');
+        const currentLanguage = window.languageManager ? window.languageManager.getCurrentLanguage() : 'ar';
+        
+        if (currencySelect) {
+          const options = currencySelect.querySelectorAll('option');
+          options.forEach(option => {
+            const symbolAr = option.getAttribute('data-symbol-ar');
+            const symbolEn = option.getAttribute('data-symbol-en');
+            
+            if (symbolAr && symbolEn) {
+              const currentSymbol = currentLanguage === 'en' ? symbolEn : symbolAr;
+              const currencyName = option.textContent.split('(')[0].trim();
+              option.textContent = `${currencyName} (${currentSymbol})`;
+            }
+          });
+        }
+      } catch (error) {
+        console.log('💰 Update currency dropdown options error:', error);
+      }
+    }
+    
+    // Test clinic settings persistence
+    function testClinicSettings() {
+      const clinicName = localStorage.getItem('clinicName');
+      const clinicPhone = localStorage.getItem('clinicPhone');
+      const clinicWorkingHours = localStorage.getItem('clinicWorkingHours');
+      const clinicInfo = getClinicInfo();
+      
+      console.log('🧪 Testing clinic settings persistence:');
+      console.log('- Clinic Name:', clinicName);
+      console.log('- Clinic Phone:', clinicPhone);
+      console.log('- Working Hours:', clinicWorkingHours);
+      console.log('- Full Clinic Info:', clinicInfo);
+      
+      alert(`${window.languageManager ? window.languageManager.getText('testSettingsTitle') : 'اختبار الإعدادات'}:\n\n${window.languageManager ? window.languageManager.getText('clinicName') : 'اسم العيادة'}: ${clinicName || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}\n${window.languageManager ? window.languageManager.getText('clinicPhone') : 'رقم الهاتف'}: ${clinicPhone || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}\n${window.languageManager ? window.languageManager.getText('workingHours') : 'ساعات العمل'}: ${clinicWorkingHours ? (window.languageManager ? window.languageManager.getText('saved') : 'محفوظة') : (window.languageManager ? window.languageManager.getText('notSaved') : 'غير محفوظة')}\n\n${window.languageManager ? window.languageManager.getText('checkConsoleForDetails') : 'راجع وحدة التحكم للحصول على تفاصيل أكثر'}`);
+    }
+    
+    // Save general settings
+    document.getElementById('generalSettingsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      console.log('🔄 Saving settings...');
+      
+      const newClinicName = document.getElementById('clinicName').value.trim();
+      const newClinicPhone = document.getElementById('clinicPhone').value.trim();
+      
+      console.log('📝 New clinic name:', newClinicName);
+      console.log('📞 New clinic phone:', newClinicPhone);
+      
+      // Update clinic name throughout the project
+      updateClinicName(newClinicName);
+      updateClinicPhone(newClinicPhone);
+      
+      // Save other settings
+      localStorage.setItem('clinicEmail', document.getElementById('clinicEmail').value.trim());
+      localStorage.setItem('clinicAddress', document.getElementById('clinicAddress').value.trim());
+      localStorage.setItem('clinicDescription', document.getElementById('clinicDescription').value.trim());
+      
+      // Save currency settings
+      const newCurrency = document.getElementById('clinicCurrency').value;
+      if (newCurrency && window.currencyManager) {
+        window.currencyManager.saveCurrencySettings(newCurrency);
+        console.log('💰 Currency updated to:', newCurrency);
+      }
+      
+      // Save language settings
+      const newLanguage = document.getElementById('appLanguage').value;
+      if (newLanguage && window.languageManager) {
+        window.languageManager.saveLanguageSettings(newLanguage);
+        console.log('🌐 Language updated to:', newLanguage);
+        
+        // Update page direction
+        document.documentElement.dir = newLanguage === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = newLanguage;
+        
+        // Update currency dropdown options for new language
+        updateCurrencyDropdownOptions();
+      }
+      
+      const logoPreview = document.getElementById('logoPreview');
+      if (logoPreview.src && logoPreview.src !== window.location.href + '#') {
+        localStorage.setItem('clinicLogo', logoPreview.src);
+      }
+      
+      // Save working hours
+      const workingHours = saveWorkingHours();
+      
+      // Update last sync time
+      localStorage.setItem('lastSync', new Date().toISOString());
+      updateSystemInfo();
+      
+      // Verify the save worked
+      const savedName = localStorage.getItem('clinicName');
+      const savedPhone = localStorage.getItem('clinicPhone');
+      const savedWorkingHours = localStorage.getItem('clinicWorkingHours');
+      console.log('✅ Saved clinic name:', savedName);
+      console.log('✅ Saved clinic phone:', savedPhone);
+      console.log('✅ Saved working hours:', savedWorkingHours);
+      
+      // Test clinic info retrieval
+      const clinicInfo = getClinicInfo();
+      console.log('✅ Retrieved clinic info:', clinicInfo);
+      
+      showAlert(window.languageManager ? window.languageManager.getText('settingsSavedSuccess') : 'تم حفظ الإعدادات العامة بنجاح! تم تحديث اسم العيادة ورقم الهاتف في جميع الصفحات.', 'success');
+      
+      // Reload settings to show updated values
+      setTimeout(() => {
+        loadAllSettings();
+      }, 100);
+      
+      // Prevent form reset by returning false
+      return false;
+    });
+
+    // Load and display users
+    function loadUsers() {
+      const savedUsers = localStorage.getItem('systemUsers');
+      let systemUsers = [];
+      
+      if (savedUsers) {
+        try {
+          systemUsers = JSON.parse(savedUsers);
+        } catch (error) {
+          console.error('Error parsing systemUsers:', error);
+          systemUsers = [];
+        }
+      }
+      
+      // Ensure systemUsers is an array
+      if (!Array.isArray(systemUsers)) {
+        systemUsers = [];
+      }
+      
+      // Group users by role
+      const allUsers = {
+        admin: systemUsers.filter(u => u.role === 'admin'),
+        doctor: systemUsers.filter(u => u.role === 'doctor'),
+        receptionist: systemUsers.filter(u => u.role === 'receptionist'),
+        nurse: systemUsers.filter(u => u.role === 'nurse')
+      };
+      
+      // Count users by role
+      const totalUsers = systemUsers.length;
+      const adminUsers = allUsers.admin.length;
+      const doctorUsers = allUsers.doctor.length;
+      const otherUsers = allUsers.receptionist.length + allUsers.nurse.length;
+      
+      // Debug logging
+      console.log('User Statistics:', {
+        totalUsers,
+        adminUsers,
+        doctorUsers,
+        otherUsers,
+        systemUsers: systemUsers,
+        allUsers: allUsers
+      });
+      
+      document.getElementById('totalUsers').textContent = totalUsers;
+      document.getElementById('adminUsers').textContent = adminUsers;
+      document.getElementById('doctorUsers').textContent = doctorUsers;
+      document.getElementById('otherUsers').textContent = otherUsers;
+      
+      // Display users list
+      const usersList = document.getElementById('usersList');
+      let html = '';
+      
+      const roleNames = {
+        admin: window.languageManager ? window.languageManager.getText('systemManagerRole') : 'مدير النظام',
+        doctor: window.languageManager ? window.languageManager.getText('doctorRole') : 'طبيب',
+        receptionist: window.languageManager ? window.languageManager.getText('receptionistRole') : 'موظف الاستقبال',
+        nurse: window.languageManager ? window.languageManager.getText('nurseRole') : 'ممرض/ممرضة'
+      };
+      
+      Object.keys(allUsers).forEach(role => {
+        // Only process if the role has users
+        if (allUsers[role].length === 0) {
+          return; // Skip this role if no users
+        }
+        
+        html += `<h5 class="mt-4 mb-3">${roleNames[role] || role}</h5>`;
+        
+        allUsers[role].forEach(user => {
+          // Check if doctor has a profile
+          let profileStatus = '';
+          let hasProfile = false;
+          if (role === 'doctor') {
+            const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            hasProfile = doctors.some(d => d.name === user.name || d.userId === user.id);
+            const hasProfileText = window.languageManager ? window.languageManager.getText('hasMedicalFile') : 'له ملف طبي';
+            const noProfileText = window.languageManager ? window.languageManager.getText('noMedicalFile') : 'لا يوجد ملف طبي';
+            profileStatus = hasProfile ? 
+              `<span class="badge bg-success ms-2">${hasProfileText}</span>` : 
+              `<span class="badge bg-warning ms-2">${noProfileText}</span>`;
+          }
+          
+          html += `
+            <div class="user-card">
+              <div class="row align-items-center">
+                <div class="col-md-6">
+                  <h6 class="mb-1">${user.name} ${profileStatus}</h6>
+                  <small class="text-muted">${user.username}</small>
+                </div>
+                <div class="col-md-3">
+                  <span class="badge bg-primary">${roleNames[role]}</span>
+                </div>
+                <div class="col-md-3 text-end">
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${role}', '${user.id}')">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                  ${role === 'doctor' ? `
+                    ${hasProfile ? `
+                      <button class="btn btn-sm btn-outline-success ms-1" onclick="editDoctorProfileFromUser('${user.id}', '${user.name}')">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    ` : `
+                      <button class="btn btn-sm btn-outline-primary ms-1" onclick="createDoctorProfile('${user.id}', '${user.name}')">
+                        <i class="fas fa-user-md"></i>
+                      </button>
+                    `}
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      });
+      
+      if (html === '') {
+        const noUsersText = window.languageManager ? window.languageManager.getText('noUsersRegistered') : 'لا يوجد مستخدمين مسجلين';
+        html = `<p class="text-muted">${noUsersText}</p>`;
+      }
+      
+      usersList.innerHTML = html;
+    }
+    
+    // Sync doctor users with doctor profiles
+    function syncDoctorUsers() {
+      const savedUsers = localStorage.getItem('systemUsers');
+      if (!savedUsers) return;
+      
+      let systemUsers = JSON.parse(savedUsers);
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      // For each doctor user, ensure they have a profile
+      const doctorUsers = systemUsers.filter(u => u.role === 'doctor');
+      doctorUsers.forEach(user => {
+        const hasProfile = doctors.some(d => d.name === user.name || d.userId === user.id);
+        if (!hasProfile) {
+          // Create a basic profile for this doctor user
+          createDoctorProfile(user.id, user.name);
+        }
+      });
+      
+      const syncDoctorsSuccess = window.languageManager ? window.languageManager.getText('doctorsSyncedSuccess') : 'تم مزامنة الأطباء بنجاح!';
+      showAlert(syncDoctorsSuccess, 'success');
+      loadUsers(); // Refresh the users list
+    }
+    
+    // Edit doctor profile from user
+    function editDoctorProfileFromUser(userId, userName) {
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      const doctor = doctors.find(d => d.name === userName || d.userId === userId);
+      
+      if (doctor) {
+        editDoctorProfile(doctor.id);
+      } else {
+        const doctorProfileNotFound = window.languageManager ? window.languageManager.getText('doctorProfileNotFound') : 'لم يتم العثور على الملف الطبي للطبيب';
+        showAlert(doctorProfileNotFound, 'danger');
+      }
+    }
+
+    // Create doctor profile for existing user
+    function createDoctorProfile(userId, userName) {
+      // Check if user can add a doctor
+      if (window.dualOptionManager) {
+        const canAddResult = window.dualOptionManager.checkCanAddDoctor();
+        if (!canAddResult.canAdd) {
+          // Show upgrade modal
+          const modal = document.createElement('div');
+          modal.className = 'modal fade';
+          modal.id = 'doctorLimitModal';
+          modal.innerHTML = `
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                  <h5 class="modal-title">⚠️ حد الأطباء المسموح</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>لا يمكن إضافة المزيد من الأطباء</h6>
+                    <p class="mb-0">${canAddResult.message}</p>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <h6>📊 الإحصائيات الحالية:</h6>
+                      <p><strong>الأطباء الحاليون:</strong> ${canAddResult.currentDoctors}</p>
+                      <p><strong>الحد الأقصى المسموح:</strong> ${canAddResult.maxDoctors}</p>
+                    </div>
+                    <div class="col-md-6">
+                      <h6>✨ النسخة المميزة تقدم:</h6>
+                      <ul class="list-unstyled">
+                        <li>✓ أطباء غير محدود</li>
+                        <li>✓ مرضى غير محدود</li>
+                        <li>✓ جميع الميزات</li>
+                        <li>✓ بدون إعلانات</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-primary" onclick="window.dualOptionManager.showUpgradeModal()">ترقية إلى النسخة المميزة</button>
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(modal);
+          new bootstrap.Modal(modal).show();
+          
+          // Remove modal from DOM after it's hidden
+          modal.addEventListener('hidden.bs.modal', function() {
+            document.body.removeChild(modal);
+          });
+          
+          return;
+        }
+      }
+      
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      // Check if profile already exists
+      const existingProfile = doctors.find(d => d.name === userName || d.userId === userId);
+      if (existingProfile) {
+        const doctorHasProfile = window.languageManager ? window.languageManager.getText('doctorHasProfile') : 'الطبيب لديه ملف طبي بالفعل!';
+        showAlert(doctorHasProfile, 'info');
+        return;
+      }
+      
+      // Create new doctor profile
+      const newDoctor = {
+        id: Date.now(),
+        name: userName,
+        specialization: window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد',
+        phone: '',
+        email: '',
+        birthDate: '',
+        gender: 'male', // Default gender
+        address: '',
+        idNumber: '',
+        hireDate: new Date().toISOString().split('T')[0],
+        salary: 0,
+        notes: '',
+        avatar: null, // Will be set to gender-based default
+        createdAt: new Date().toISOString(),
+        userId: userId
+      };
+      
+      doctors.push(newDoctor);
+      localStorage.setItem('doctors', JSON.stringify(doctors));
+      
+      const doctorProfileCreated = window.languageManager ? window.languageManager.getText('doctorProfileCreated') : 'تم إنشاء الملف الطبي للطبيب بنجاح!';
+      showAlert(doctorProfileCreated, 'success');
+      loadUsers(); // Refresh the users list
+    }
+    
+    // Clean up orphaned doctor profiles
+    function cleanupOrphanedProfiles() {
+      const savedUsers = localStorage.getItem('systemUsers');
+      if (!savedUsers) return;
+      
+      const allUsers = JSON.parse(savedUsers);
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      // Get all doctor user names
+      const doctorUserNames = allUsers.doctor ? allUsers.doctor.map(u => u.name) : [];
+      const doctorUserIds = allUsers.doctor ? allUsers.doctor.map(u => u.id) : [];
+      
+      // Remove orphaned profiles
+      const validDoctors = doctors.filter(doctor => {
+        return doctorUserNames.includes(doctor.name) || doctorUserIds.includes(doctor.userId);
+      });
+      
+      if (validDoctors.length !== doctors.length) {
+        localStorage.setItem('doctors', JSON.stringify(validDoctors));
+        showAlert('تم تنظيف الملفات الطبية اليتيمة!', 'success');
+        loadUsers(); // Refresh the users list
+      } else {
+        showAlert('لا توجد ملفات يتيمة للتنظيف!', 'info');
+      }
+    }
+
+    // Delete user
+    function deleteUser(role, userId) {
+      if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+        const savedUsers = localStorage.getItem('systemUsers');
+        let systemUsers = JSON.parse(savedUsers);
+        
+        // Find the user to get their name for doctor deletion
+        const userToDelete = systemUsers.find(u => u.id === userId && u.role === role);
+        
+        // Remove from systemUsers
+        systemUsers = systemUsers.filter(u => !(u.id === userId && u.role === role));
+        localStorage.setItem('systemUsers', JSON.stringify(systemUsers));
+        
+        // If it's a doctor, also remove from doctors array
+        if (role === 'doctor' && userToDelete) {
+          const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+          const updatedDoctors = doctors.filter(doctor => {
+            // Remove doctor if name matches or if it has the same userId
+            return doctor.name !== userToDelete.name && doctor.userId !== userId;
+          });
+          localStorage.setItem('doctors', JSON.stringify(updatedDoctors));
+          
+          // Also remove all patients associated with this doctor
+          const doctorToDelete = doctors.find(d => d.name === userToDelete.name || d.userId === userId);
+          if (doctorToDelete) {
+            localStorage.removeItem(`patients_${doctorToDelete.id}`);
+          }
+        }
+        
+        loadUsers();
+        showAlert('تم حذف المستخدم بنجاح!', 'success');
+      }
+    }
+
+    // Create backup
+    function createBackup() {
+      try {
+        const backupData = {
+          timestamp: new Date().toISOString(),
+          version: '1.0',
+          clinicSettings: {
+            clinicName: localStorage.getItem('clinicName'),
+            clinicLogo: localStorage.getItem('clinicLogo'),
+            clinicPhone: localStorage.getItem('clinicPhone'),
+            clinicEmail: localStorage.getItem('clinicEmail'),
+            clinicAddress: localStorage.getItem('clinicAddress'),
+            clinicDescription: localStorage.getItem('clinicDescription')
+          },
+          users: localStorage.getItem('systemUsers'),
+          doctors: localStorage.getItem('doctors'),
+          patients: {},
+          settings: {}
+        };
+        
+        // Collect patient data
+        const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+        doctors.forEach(doctor => {
+          const patients = localStorage.getItem(`patients_${doctor.id}`);
+          if (patients) {
+            backupData.patients[`patients_${doctor.id}`] = patients;
+          }
+        });
+        
+        const dataStr = JSON.stringify(backupData, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `clinic_backup_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        localStorage.setItem('lastSync', new Date().toISOString());
+        updateSystemInfo();
+        showAlert('تم إنشاء النسخة الاحتياطية بنجاح!', 'success');
+      } catch (error) {
+        console.error('Error creating backup:', error);
+        showAlert('حدث خطأ أثناء إنشاء النسخة الاحتياطية', 'danger');
+      }
+    }
+
+    // Import backup
+    function importBackup() {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = '.json';
+      fileInput.style.display = 'none';
+      
+      fileInput.onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const backupData = JSON.parse(e.target.result);
+            
+            if (confirm('سيتم استبدال جميع البيانات الحالية. هل أنت متأكد؟')) {
+              importBackupData(backupData);
+            }
+          } catch (error) {
+            console.error('Error parsing backup file:', error);
+            showAlert('ملف النسخة الاحتياطية غير صحيح', 'danger');
+          }
+        };
+        reader.readAsText(file);
+      };
+      
+      document.body.appendChild(fileInput);
+      fileInput.click();
+      document.body.removeChild(fileInput);
+    }
+
+    // Import backup data
+    function importBackupData(backupData) {
+      try {
+        // Import clinic settings
+        if (backupData.clinicSettings) {
+          Object.keys(backupData.clinicSettings).forEach(key => {
+            if (backupData.clinicSettings[key]) {
+              localStorage.setItem(key, backupData.clinicSettings[key]);
+            }
+          });
+        }
+        
+        // Import users
+        if (backupData.users) {
+          localStorage.setItem('systemUsers', backupData.users);
+        }
+        
+        // Import doctors
+        if (backupData.doctors) {
+          localStorage.setItem('doctors', backupData.doctors);
+        }
+        
+        // Import patients
+        if (backupData.patients) {
+          Object.keys(backupData.patients).forEach(key => {
+            localStorage.setItem(key, backupData.patients[key]);
+          });
+        }
+        
+        localStorage.setItem('lastSync', new Date().toISOString());
+        updateSystemInfo();
+        
+        showAlert('تم استيراد النسخة الاحتياطية بنجاح!', 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      } catch (error) {
+        console.error('Error importing backup:', error);
+        showAlert('حدث خطأ أثناء استيراد النسخة الاحتياطية', 'danger');
+      }
+    }
+
+    // Clear all data
+    function clearAllData() {
+      if (confirm('⚠️ هذا الإجراء سيحذف جميع البيانات نهائياً ولا يمكن التراجع عنه. هل أنت متأكد؟')) {
+        if (confirm('تأكيد نهائي: هل أنت متأكد من حذف جميع البيانات؟')) {
+          localStorage.clear();
+          showAlert('تم حذف جميع البيانات بنجاح!', 'success');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1500);
+        }
+      }
+    }
+
+    // Update system info
+    function updateSystemInfo() {
+      const lastSync = localStorage.getItem('lastSync');
+      if (lastSync) {
+        const date = new Date(lastSync);
+        document.getElementById('lastSync').textContent = date.toLocaleString('ar-EG');
+      }
+      
+      // Calculate data size (rough estimate)
+      let totalSize = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        const value = localStorage.getItem(key);
+        totalSize += (key + value).length;
+      }
+      
+      const sizeInKB = (totalSize / 1024).toFixed(2);
+      document.getElementById('dataSize').textContent = `${sizeInKB} KB`;
+    }
+
+    // Show alert
+    function showAlert(message, type) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+      alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      
+      const container = document.querySelector('.settings-content');
+      container.insertBefore(alertDiv, container.firstChild);
+      
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.remove();
+        }
+      }, 5000);
+    }
+    
+    // Return to start menu with sync flag
+    function returnToStartMenu() {
+      // Set flag to indicate returning from settings
+      sessionStorage.setItem('returningFromSettings', 'true');
+      // Navigate to start menu
+      window.location.href = 'start-menu.html';
+    }
+
+    // Global variables for doctor profile editing
+    let currentEditingDoctorId = null;
+    let currentDoctorPhotoData = null;
+
+    // Open doctor profile modal for editing
+    function editDoctorProfile(doctorId) {
+      currentEditingDoctorId = doctorId;
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      const doctor = doctors.find(d => d.id == doctorId);
+      
+      if (!doctor) {
+        showAlert('لم يتم العثور على بيانات الطبيب', 'danger');
+        return;
+      }
+      
+      // Fill form with doctor data
+      document.getElementById('doctorName').value = doctor.name || '';
+      document.getElementById('doctorSpecialization').value = doctor.specialization || '';
+      document.getElementById('doctorPhone').value = doctor.phone || '';
+      document.getElementById('doctorEmail').value = doctor.email || '';
+      document.getElementById('doctorGender').value = doctor.gender || 'male';
+      document.getElementById('doctorBirthDate').value = doctor.birthDate || '';
+      document.getElementById('doctorAddress').value = doctor.address || '';
+      document.getElementById('doctorIdNumber').value = doctor.idNumber || '';
+      document.getElementById('doctorHireDate').value = doctor.hireDate || '';
+      document.getElementById('doctorNotes').value = doctor.notes || '';
+      
+      // Set avatar preview
+      if (doctor.avatar) {
+        document.getElementById('doctorAvatarPreview').src = doctor.avatar;
+        currentDoctorPhotoData = doctor.avatar;
+      } else {
+        // Set default avatar based on gender
+        const defaultAvatar = doctor.gender === 'female' 
+          ? 'https://via.placeholder.com/150x150/e91e63/ffffff?text=👩‍⚕️'
+          : 'https://via.placeholder.com/150x150/3498db/ffffff?text=👨‍⚕️';
+        document.getElementById('doctorAvatarPreview').src = defaultAvatar;
+        currentDoctorPhotoData = null;
+      }
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('doctorProfileModal'));
+      modal.show();
+    }
+
+    // Preview doctor photo
+    function previewDoctorPhoto(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('doctorAvatarPreview').src = e.target.result;
+          currentDoctorPhotoData = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Remove doctor photo
+    function removeDoctorPhoto() {
+      const gender = document.getElementById('doctorGender').value;
+      const defaultAvatar = gender === 'female' 
+        ? 'https://via.placeholder.com/150x150/e91e63/ffffff?text=👩‍⚕️'
+        : 'https://via.placeholder.com/150x150/3498db/ffffff?text=👨‍⚕️';
+      
+      document.getElementById('doctorAvatarPreview').src = defaultAvatar;
+      document.getElementById('doctorPhotoInput').value = '';
+      currentDoctorPhotoData = null;
+    }
+
+    // Save doctor profile
+    function saveDoctorProfile() {
+      if (!currentEditingDoctorId) {
+        showAlert('خطأ: لم يتم تحديد الطبيب', 'danger');
+        return;
+      }
+      
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      const doctorIndex = doctors.findIndex(d => d.id == currentEditingDoctorId);
+      
+      if (doctorIndex === -1) {
+        showAlert('لم يتم العثور على بيانات الطبيب', 'danger');
+        return;
+      }
+      
+      // Update doctor data
+      const updatedDoctor = {
+        ...doctors[doctorIndex],
+        name: document.getElementById('doctorName').value,
+        specialization: document.getElementById('doctorSpecialization').value,
+        phone: document.getElementById('doctorPhone').value,
+        email: document.getElementById('doctorEmail').value,
+        gender: document.getElementById('doctorGender').value,
+        birthDate: document.getElementById('doctorBirthDate').value,
+        address: document.getElementById('doctorAddress').value,
+        idNumber: document.getElementById('doctorIdNumber').value,
+        hireDate: document.getElementById('doctorHireDate').value,
+        notes: document.getElementById('doctorNotes').value,
+        avatar: currentDoctorPhotoData,
+        updatedAt: new Date().toISOString()
+      };
+      
+      doctors[doctorIndex] = updatedDoctor;
+      
+      // Debug logging
+      console.log('💾 Saving doctor profile:', {
+        doctorId: currentEditingDoctorId,
+        hasAvatar: !!currentDoctorPhotoData,
+        avatarLength: currentDoctorPhotoData ? currentDoctorPhotoData.length : 0,
+        updatedDoctor: updatedDoctor
+      });
+      
+      // Save to localStorage
+      localStorage.setItem('doctors', JSON.stringify(doctors));
+      
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('doctorProfileModal'));
+      modal.hide();
+      
+      // Refresh users list
+      loadUsers();
+      
+      // Trigger avatar refresh in other windows
+      window.dispatchEvent(new CustomEvent('doctorProfileUpdated', { 
+        detail: { doctorId: currentEditingDoctorId } 
+      }));
+      
+      showAlert('تم حفظ بيانات الطبيب بنجاح!', 'success');
+    }
+
+    // Update avatar preview when gender changes
+    document.addEventListener('DOMContentLoaded', function() {
+      const genderSelect = document.getElementById('doctorGender');
+      if (genderSelect) {
+        genderSelect.addEventListener('change', function() {
+          if (!currentDoctorPhotoData) {
+            const defaultAvatar = this.value === 'female' 
+              ? 'https://via.placeholder.com/150x150/e91e63/ffffff?text=👩‍⚕️'
+              : 'https://via.placeholder.com/150x150/3498db/ffffff?text=👨‍⚕️';
+            document.getElementById('doctorAvatarPreview').src = defaultAvatar;
+          }
+        });
+      }
+    });
+  </script>
+  
+  <!-- Doctor Profile Modal -->
+  <div class="modal fade" id="doctorProfileModal" tabindex="-1" aria-labelledby="doctorProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="doctorProfileModalLabel">تعديل الملف الطبي</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="doctorProfileForm">
+            <div class="row">
+              <div class="col-md-4 text-center">
+                <div class="mb-3">
+                  <div class="avatar-container" style="position: relative; display: inline-block;">
+                    <img id="doctorAvatarPreview" src="https://via.placeholder.com/150x150/3498db/ffffff?text=👨‍⚕️" 
+                         alt="Doctor Avatar" 
+                         style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid #3498db; object-fit: cover;">
+                    <button type="button" class="btn btn-sm btn-primary" 
+                            style="position: absolute; bottom: 5px; right: 5px; border-radius: 50%; width: 40px; height: 40px;"
+                            onclick="document.getElementById('doctorPhotoInput').click()">
+                      <i class="fas fa-camera"></i>
+                    </button>
+                  </div>
+                  <input type="file" id="doctorPhotoInput" accept="image/*" style="display: none;" onchange="previewDoctorPhoto(this)">
+                  <div class="mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="removeDoctorPhoto()">
+                      <i class="fas fa-trash"></i> إزالة الصورة
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorName" class="form-label">اسم الطبيب *</label>
+                      <input type="text" class="form-control" id="doctorName" required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorSpecialization" class="form-label">التخصص</label>
+                      <input type="text" class="form-control" id="doctorSpecialization" placeholder="مثال: طب عام، أسنان، عيون">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorPhone" class="form-label">رقم الهاتف</label>
+                      <input type="tel" class="form-control" id="doctorPhone" placeholder="رقم الهاتف">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorEmail" class="form-label">البريد الإلكتروني</label>
+                      <input type="email" class="form-control" id="doctorEmail" placeholder="البريد الإلكتروني">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorGender" class="form-label">الجنس</label>
+                      <select class="form-select" id="doctorGender">
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorBirthDate" class="form-label">تاريخ الميلاد</label>
+                      <input type="date" class="form-control" id="doctorBirthDate">
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="doctorAddress" class="form-label">العنوان</label>
+                  <textarea class="form-control" id="doctorAddress" rows="2" placeholder="عنوان الطبيب"></textarea>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorIdNumber" class="form-label">رقم الهوية</label>
+                      <input type="text" class="form-control" id="doctorIdNumber" placeholder="رقم الهوية الوطنية">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="doctorHireDate" class="form-label">تاريخ التعيين</label>
+                      <input type="date" class="form-control" id="doctorHireDate">
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="doctorNotes" class="form-label">ملاحظات</label>
+                  <textarea class="form-control" id="doctorNotes" rows="3" placeholder="ملاحظات إضافية"></textarea>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn btn-primary" onclick="saveDoctorProfile()">حفظ التغييرات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+  ">
+    © 2025 جميع الحقوق محفوظة - عبدالرحمن السندوبي
+  </footer>
+
+  <script>
+    // Initialize language support
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+        
+        // Set HTML direction and language based on current language
+        const currentLang = window.languageManager.getCurrentLanguage();
+        const htmlElement = document.getElementById('mainHtml');
+        const bootstrapCSS = document.getElementById('bootstrapCSS');
+        
+        if (htmlElement) {
+          if (currentLang === 'en') {
+            htmlElement.setAttribute('lang', 'en');
+            htmlElement.setAttribute('dir', 'ltr');
+            document.body.style.direction = 'ltr';
+            document.body.style.textAlign = 'left';
+            // Switch to LTR Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+            }
+          } else {
+            htmlElement.setAttribute('lang', 'ar');
+            htmlElement.setAttribute('dir', 'rtl');
+            document.body.style.direction = 'rtl';
+            document.body.style.textAlign = 'right';
+            // Switch to RTL Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+            }
+          }
+        }
+        
+        // Update page language after initialization
+        setTimeout(() => {
+          if (window.languageManager.updatePageLanguage) {
+            window.languageManager.updatePageLanguage();
+          }
+        }, 200);
+      }
+      
+      // Initialize currency manager
+      if (window.currencyManager) {
+        window.currencyManager.init();
+      }
+      
+      // Initialize date format utils
+      if (window.dateFormatUtils) {
+        window.dateFormatUtils.loadLanguageSettings();
+      }
+      
+      console.log('🌐 Settings page initialized with language support');
+      
+              // Listen for language changes
+        document.addEventListener('languageChanged', function() {
+          const currentLang = window.languageManager.getCurrentLanguage();
+          const htmlElement = document.getElementById('mainHtml');
+          const bootstrapCSS = document.getElementById('bootstrapCSS');
+          
+          if (htmlElement) {
+            if (currentLang === 'en') {
+              htmlElement.setAttribute('lang', 'en');
+              htmlElement.setAttribute('dir', 'ltr');
+              document.body.style.direction = 'ltr';
+              document.body.style.textAlign = 'left';
+              // Switch to LTR Bootstrap
+              if (bootstrapCSS) {
+                bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+              }
+            } else {
+              htmlElement.setAttribute('lang', 'ar');
+              htmlElement.setAttribute('dir', 'rtl');
+              document.body.style.direction = 'rtl';
+              document.body.style.textAlign = 'right';
+              // Switch to RTL Bootstrap
+              if (bootstrapCSS) {
+                bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+              }
+            }
+          }
+          
+          // Update page language after direction change
+          setTimeout(() => {
+            if (window.languageManager.updatePageLanguage) {
+              window.languageManager.updatePageLanguage();
+            }
+            // Refresh working hours table to update day names and labels
+            loadWorkingHours();
+            // Refresh users list to update role names and labels
+            loadUsers();
+            // Update currency dropdown options for new language
+            updateCurrencyDropdownOptions();
+          }, 100);
+        });
+    });
+  </script>
+</body>
+</html> 

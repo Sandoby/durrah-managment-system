@@ -1,0 +1,271 @@
+/* Most Effective Electron Input Focus Fixes CSS */
+
+/* Critical input focus styles */
+input, textarea, select {
+  /* Ensure inputs are always interactive */
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  
+  /* Prevent input blocking */
+  position: relative !important;
+  z-index: 1 !important;
+  
+  /* Ensure proper styling */
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #333 !important;
+  border: 2px solid #ddd !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  
+  /* Prevent focus issues */
+  outline: none !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Enhanced focus states */
+input:focus, textarea:focus, select:focus {
+  outline: 3px solid #007bff !important;
+  outline-offset: 2px !important;
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+  transform: scale(1.02) !important;
+  z-index: 9999 !important;
+}
+
+/* Specific input type fixes */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus {
+  outline: 3px solid #007bff !important;
+  outline-offset: 2px !important;
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Bootstrap form control overrides */
+.form-control:focus {
+  outline: 3px solid #007bff !important;
+  outline-offset: 2px !important;
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+  transform: scale(1.02) !important;
+  z-index: 9999 !important;
+}
+
+.form-floating input:focus,
+.form-floating textarea:focus {
+  outline: 3px solid #007bff !important;
+  outline-offset: 2px !important;
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+  z-index: 9999 !important;
+}
+
+/* Prevent input blocking by overlays */
+input, textarea, select {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Ensure inputs are above modals and overlays */
+.modal input,
+.modal textarea,
+.modal select {
+  z-index: 9999 !important;
+}
+
+/* Fix for disabled inputs */
+input:disabled, textarea:disabled, select:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* Fix for readonly inputs */
+input[readonly], textarea[readonly] {
+  background-color: #f8f9fa !important;
+  opacity: 0.8 !important;
+  cursor: text !important;
+  pointer-events: auto !important;
+}
+
+/* Prevent text selection issues */
+input, textarea, select {
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: text !important;
+  -khtml-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Fix for input sizing */
+input, textarea, select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Fix for textarea resizing */
+textarea {
+  resize: vertical !important;
+  min-height: 60px !important;
+}
+
+/* Fix for select dropdowns */
+select {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  -moz-appearance: auto !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 0.5rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1.5em 1.5em !important;
+  padding-right: 2.5rem !important;
+}
+
+/* Fix for input groups */
+.input-group input,
+.input-group textarea,
+.input-group select {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+  z-index: 9999 !important;
+}
+
+/* Fix for form validation states */
+input.is-valid:focus,
+textarea.is-valid:focus,
+select.is-valid:focus {
+  outline: 3px solid #198754 !important;
+  outline-offset: 2px !important;
+  border-color: #198754 !important;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25) !important;
+}
+
+input.is-invalid:focus,
+textarea.is-invalid:focus,
+select.is-invalid:focus {
+  outline: 3px solid #dc3545 !important;
+  outline-offset: 2px !important;
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+/* Fix for autocomplete */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #333 !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Fix for placeholder text */
+input::placeholder,
+textarea::placeholder {
+  color: #6c757d !important;
+  opacity: 1 !important;
+}
+
+/* Fix for input sizing on mobile */
+@media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 12px 16px !important;
+  }
+}
+
+/* Fix for high contrast mode */
+@media (prefers-contrast: high) {
+  input:focus, textarea:focus, select:focus {
+    outline: 3px solid #000 !important;
+    outline-offset: 2px !important;
+    border-color: #000 !important;
+  }
+}
+
+/* Fix for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  input, textarea, select {
+    transition: none !important;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    transform: none !important;
+  }
+}
+
+/* Fix for dark mode */
+@media (prefers-color-scheme: dark) {
+  input, textarea, select {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    border-color: #495057 !important;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: #007bff !important;
+  }
+  
+  input::placeholder,
+  textarea::placeholder {
+    color: #adb5bd !important;
+  }
+}
+
+/* Critical fix for Electron input blocking */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Ensure inputs are always accessible */
+input, textarea, select {
+  /* Force hardware acceleration */
+  -webkit-transform: translateZ(0) !important;
+  transform: translateZ(0) !important;
+  
+  /* Prevent input blocking */
+  will-change: auto !important;
+  
+  /* Ensure proper stacking */
+  isolation: isolate !important;
+}
+
+/* Fix for input focus in Electron */
+input:focus, textarea:focus, select:focus {
+  /* Force focus to be visible */
+  outline: 3px solid #007bff !important;
+  outline-offset: 2px !important;
+  
+  /* Ensure input is above everything */
+  z-index: 999999 !important;
+  
+  /* Force hardware acceleration for focus */
+  -webkit-transform: translateZ(0) scale(1.02) !important;
+  transform: translateZ(0) scale(1.02) !important;
+} 

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="indexTitle">عيادات الدرة - نظام إدارة العيادات</title>
+  <link href="electron-fixes.css" rel="stylesheet">
+  <script src="electron-input-fix.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%);
+      background-image: 
+        linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    
+    .redirect-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    
+    .spinner {
+      border: 4px solid rgba(0,0,0,0.1);
+      border-left: 4px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="redirect-container">
+    <h1 id="clinicNameDisplay" data-translate="clinicName">🏥 عيادات الدرة</h1>
+    <p data-translate="clinicManagementSystem">نظام إدارة العيادات الطبية</p>
+    <div class="spinner"></div>
+    <p data-translate="loading">جاري التحميل...</p>
+    
+    <!-- AdSense Ad Unit -->
+    <div class="ad-section" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+      <h6 class="text-muted mb-3"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8438551296809978"
+           data-ad-slot="7685319170"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+
+  <script>
+    // Update clinic name from settings
+    function updateClinicName() {
+      try {
+        const clinicName = localStorage.getItem('clinicName') || 'عيادات الدرة';
+        const clinicNameDisplay = document.getElementById('clinicNameDisplay');
+        if (clinicNameDisplay) {
+          clinicNameDisplay.textContent = `🏥 ${clinicName}`;
+        }
+      } catch (error) {
+        console.error('Error updating clinic name:', error);
+        // Fallback to default name
+        const clinicNameDisplay = document.getElementById('clinicNameDisplay');
+        if (clinicNameDisplay) {
+          clinicNameDisplay.textContent = '🏥 عيادات الدرة';
+        }
+      }
+    }
+    
+    // Check if user is logged in and redirect accordingly
+    function checkAuthAndRedirect() {
+      try {
+        console.log('🔍 Checking authentication status...');
+        
+        // Check if logout is in progress
+        if (sessionStorage.getItem('isLoggingOut') === 'true') {
+          console.log('🚪 Logout in progress, redirecting to login...');
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        const currentUser = sessionStorage.getItem('currentUser');
+        
+        if (currentUser) {
+          try {
+            const user = JSON.parse(currentUser);
+            console.log('👤 Found user session:', user.username);
+            
+            // Check if session is still valid (less than 8 hours old)
+            if (user.loginTime) {
+              const loginTime = new Date(user.loginTime);
+              const now = new Date();
+              const timeDiff = now.getTime() - loginTime.getTime();
+              const eightHours = 8 * 60 * 60 * 1000;
+              
+              if (timeDiff < eightHours) {
+                // Session is valid, redirect to appropriate dashboard
+                console.log('✅ Valid session found, redirecting to dashboard...');
+                redirectBasedOnRole(user.role);
+                return;
+              } else {
+                console.log('⏰ Session expired, clearing...');
+                sessionStorage.removeItem('currentUser');
+              }
+            } else {
+              console.log('⚠️ No login time in session, clearing...');
+              sessionStorage.removeItem('currentUser');
+            }
+          } catch (parseError) {
+            console.error('❌ Error parsing user session:', parseError);
+            sessionStorage.removeItem('currentUser');
+          }
+        } else {
+          console.log('👤 No user session found');
+        }
+        
+        // No valid session, redirect to login
+        console.log('🔄 Redirecting to login page...');
+        try {
+          window.location.href = 'login.html';
+        } catch (error) {
+          console.error('❌ Error redirecting to login:', error);
+          // Try alternative redirect method
+          window.location.replace('login.html');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error checking auth:', error);
+        // On error, redirect to login
+        try {
+          window.location.href = 'login.html';
+        } catch (redirectError) {
+          console.error('❌ Error in error redirect:', redirectError);
+          window.location.replace('login.html');
+        }
+      }
+    }
+    
+    function redirectBasedOnRole(role) {
+      console.log('🎯 Redirecting based on role:', role);
+      switch(role) {
+        case 'admin':
+          window.location.href = 'start-menu.html';
+          break;
+        case 'doctor':
+          window.location.href = 'doctor-dashboard.html';
+          break;
+        case 'receptionist':
+        case 'nurse':
+          window.location.href = 'patients.html';
+          break;
+        default:
+          window.location.href = 'start-menu.html';
+      }
+    }
+    
+    // Update clinic name and start the check after a short delay
+    updateClinicName();
+    
+    // Initialize language manager
+    if (window.languageManager) {
+      window.languageManager.init();
+    }
+    
+    setTimeout(checkAuthAndRedirect, 1000);
+    
+    // Fallback redirect after 3 seconds to ensure we don't get stuck
+    setTimeout(() => {
+      console.log('⏰ Fallback redirect to login...');
+      try {
+        window.location.href = 'login.html';
+      } catch (error) {
+        console.error('❌ Error in fallback redirect:', error);
+        // Try alternative redirect method
+        window.location.replace('login.html');
+      }
+    }, 3000);
+    
+    // Additional debugging
+    console.log('🔍 Index.html loaded successfully');
+    console.log('🔍 Current URL:', window.location.href);
+    console.log('🔍 Document ready state:', document.readyState);
+  </script>
+  
+  <!-- Footer -->
+  <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+  ">
+    © 2025 جميع الحقوق محفوظة - عبدالرحمن السندوبي
+  </footer>
+</body>
+</html>

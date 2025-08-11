@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="patientsListTitle">قائمة المرضى - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <script src="doctor-data-utils.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      padding: 36px 0;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    .patient-card {
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .patient-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      border: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      border: none;
+    }
+
+    .sync-button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .sync-button:hover {
+      background: #229954;
+    }
+
+    .search-box {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 12px 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-box:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stats-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .stats-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="patientsList">👥 قائمة المرضى</h1>
+                      <p class="mb-0" data-translate="patientsManagementDesc">إدارة بيانات المرضى والمواعيد</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <a href="doctor-dashboard.html" class="btn btn-light me-2" id="returnToDashboard" style="display: none;">
+            <i class="fas fa-arrow-left"></i> العودة للوحة التحكم
+          </a>
+          <a href="choose_doctor.html" class="btn btn-light me-2" id="returnToChooseDoctor" style="display: none;">
+            <i class="fas fa-arrow-left"></i> العودة لاختيار الطبيب
+          </a>
+          <div class="logout-button"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-primary">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stats-number text-primary" id="totalPatients">0</div>
+          <div class="text-muted" data-translate="totalPatients">إجمالي المرضى</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-success">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stats-number text-success" id="totalAppointments">0</div>
+          <div class="text-muted" data-translate="totalAppointments">إجمالي المواعيد</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-warning">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stats-number text-warning" id="totalRevenue">0</div>
+          <div class="text-muted" data-translate="totalRevenue">إجمالي الإيرادات</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-info">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stats-number text-info" id="todayAppointments">0</div>
+          <div class="text-muted" data-translate="todayAppointments">مواعيد اليوم</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="card">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fas fa-search"></i>
+              </span>
+              <input type="text" class="form-control search-box" id="searchBox" placeholder="البحث عن مريض..." data-translate-placeholder="searchPatient">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select" id="filterStatus">
+              <option value="" data-translate="allStatuses">جميع الحالات</option>
+              <option value="active" data-translate="active">نشط</option>
+              <option value="completed" data-translate="completed">مكتمل</option>
+              <option value="pending" data-translate="pending">في انتظار الدفع</option>
+            </select>
+          </div>
+          <div class="col-md-3 text-end">
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addPatientModal">
+              <i class="fas fa-user-plus"></i> <span data-translate="addPatient">إضافة مريض جديد</span>
+            </button>
+            <button class="sync-button" onclick="syncData()">
+              <i class="fas fa-sync-alt"></i> <span data-translate="sync">مزامنة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patients List -->
+    <div class="row" id="patientList">
+      <!-- Patients will be loaded here -->
+    </div>
+
+    <!-- AdSense Ad Unit -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h6 class="mb-0"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+          </div>
+          <div class="card-body text-center">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8438551296809978"
+                 data-ad-slot="7685319170"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar Section -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h5 class="mb-0" data-translate="appointmentsCalendar">📅 تقويم المواعيد</h5>
+      </div>
+      <div class="card-body">
+        <div id="calendar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Patient Modal -->
+  <div class="modal fade" id="addPatientModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="addPatientForm">
+          <div class="modal-header">
+            <h5 class="modal-title" data-translate="addPatient">إضافة مريض جديد</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="patientName" class="form-label" data-translate="patientName">اسم المريض *</label>
+              <input type="text" class="form-control" id="patientName" required>
+            </div>
+            <div class="mb-3">
+              <label for="patientPhone" class="form-label" data-translate="patientPhone">رقم الهاتف *</label>
+              <input type="tel" class="form-control" id="patientPhone" required>
+            </div>
+            <div class="mb-3">
+              <label for="patientAge" class="form-label" data-translate="patientAge">العمر</label>
+              <input type="number" class="form-control" id="patientAge" min="0" max="150">
+            </div>
+            <div class="mb-3">
+              <label for="patientGender" class="form-label" data-translate="patientGender">الجنس</label>
+              <select class="form-select" id="patientGender">
+                <option value="" data-translate="selectGender">اختر الجنس</option>
+                <option value="male" data-translate="male">ذكر</option>
+                <option value="female" data-translate="female">أنثى</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="patientNotes" class="form-label" data-translate="patientNotes">ملاحظات</label>
+              <textarea class="form-control" id="patientNotes" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="patientTotalCost" class="form-label" data-translate="totalCost">التكلفة الإجمالية</label>
+              <input type="number" class="form-control" id="patientTotalCost" min="0" step="0.01">
+            </div>
+            <!-- Doctor Selection for Admin Users -->
+            <div class="mb-3" id="modalDoctorSelection" style="display: none;">
+              <label for="modalDoctorSelect" class="form-label" data-translate="responsibleDoctor">👨‍⚕️ الطبيب المسؤول *</label>
+              <select class="form-select" id="modalDoctorSelect" required>
+                                  <option value="" data-translate="selectDoctor">-- اختر الطبيب --</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success" data-translate="add">➕ إضافة</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="electron-input-fix.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+
+  <script>
+    // Global variables
+    let patients = [];
+    let isAdmin = false;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('👥 Patients page loading...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+      }
+      
+      // Check authentication
+      if (window.authManager) {
+        const currentUser = window.authManager.getCurrentUser();
+        if (!currentUser) {
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        isAdmin = currentUser.role === 'admin';
+        
+        // Show appropriate navigation button based on user role
+        setupNavigationButtons(currentUser.role);
+        
+        // Setup admin-specific modal features
+        if (isAdmin) {
+          setupAdminModal();
+        }
+      }
+      
+      // Initialize doctor data manager
+      if (!window.doctorDataManager) {
+        console.error('❌ Doctor Data Manager not loaded');
+        return;
+      }
+      
+      // Update page header to show correct context
+      updatePageHeader();
+      
+      // Load patients
+      loadPatients();
+      
+      // Initialize calendar
+      initCalendar();
+      
+      // Setup modal events
+      setupModalEvents();
+      
+      // Add patient form
+      document.getElementById("addPatientForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        addPatient();
+      });
+      
+      // Global click handler for patient cards
+      document.addEventListener('click', function(e) {
+        const patientCard = e.target.closest('.patient-card[data-patient-id]');
+        if (patientCard) {
+          const patientId = patientCard.getAttribute('data-patient-id');
+          if (patientId) {
+            goToProfile(parseInt(patientId));
+          }
+        }
+      });
+    });
+
+    // Setup admin-specific modal features
+    function setupAdminModal() {
+      const modalDoctorSelection = document.getElementById('modalDoctorSelection');
+      const modalDoctorSelect = document.getElementById('modalDoctorSelect');
+      
+      if (modalDoctorSelection && modalDoctorSelect) {
+        // Check if admin is viewing a specific doctor's patients
+        const selectedDoctorId = localStorage.getItem('selectedDoctorId');
+        
+        if (selectedDoctorId) {
+          // Admin is viewing a specific doctor - hide doctor selection
+          modalDoctorSelection.style.display = 'none';
+          
+          // Get doctor name for display
+          const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+          const selectedDoctor = doctors.find(d => d.id === selectedDoctorId);
+          
+          if (selectedDoctor) {
+            // Update modal title to show selected doctor
+            const modalTitle = document.querySelector('#addPatientModal .modal-title');
+            if (modalTitle) {
+              modalTitle.textContent = `إضافة مريض جديد - ${selectedDoctor.name}`;
+            }
+            
+            console.log(`✅ Admin modal setup for specific doctor: ${selectedDoctor.name}`);
+          }
+        } else {
+          // Admin viewing all patients - show doctor selection
+          modalDoctorSelection.style.display = 'block';
+          
+          // Populate doctor dropdown
+          populateDoctorDropdown();
+          
+          console.log('✅ Admin modal setup for all patients');
+        }
+      } else {
+        console.error('❌ Modal elements not found');
+      }
+    }
+
+    // Populate doctor dropdown for admin users
+    function populateDoctorDropdown() {
+      const modalDoctorSelect = document.getElementById('modalDoctorSelect');
+      if (!modalDoctorSelect) {
+        console.error('❌ Modal doctor select not found');
+        return;
+      }
+      
+      try {
+        // Clear existing options
+        modalDoctorSelect.innerHTML = '<option value="" data-translate="selectDoctor">-- اختر الطبيب --</option>';
+        
+        // Get all doctors
+        const doctors = window.doctorDataManager.getAllDoctors();
+        
+        if (doctors && doctors.length > 0) {
+          doctors.forEach(doctor => {
+            const option = document.createElement('option');
+            option.value = doctor.id;
+            option.textContent = doctor.name;
+            modalDoctorSelect.appendChild(option);
+          });
+          
+          console.log(`✅ Populated ${doctors.length} doctors in dropdown`);
+        } else {
+          console.warn('⚠️ No doctors found');
+          modalDoctorSelect.innerHTML = '<option value="" data-translate="selectDoctor">-- لا يوجد أطباء --</option>';
+        }
+      } catch (error) {
+        console.error('❌ Error populating doctor dropdown:', error);
+        modalDoctorSelect.innerHTML = '<option value="" data-translate="selectDoctor">-- خطأ في تحميل الأطباء --</option>';
+      }
+    }
+
+    // Handle modal opening for admin users
+    function handleModalOpen() {
+      if (isAdmin) {
+        // Ensure doctor dropdown is populated when modal opens
+        setTimeout(() => {
+          populateDoctorDropdown();
+        }, 100);
+      }
+    }
+
+    // Add modal event listeners
+    function setupModalEvents() {
+      const modal = document.getElementById('addPatientModal');
+      if (modal) {
+        modal.addEventListener('show.bs.modal', function() {
+          handleModalOpen();
+        });
+        
+        modal.addEventListener('hidden.bs.modal', function() {
+          // Reset form when modal is closed
+          const form = document.getElementById('addPatientForm');
+          if (form) {
+            form.reset();
+          }
+        });
+      }
+      
+      // Add direct click handler for the Add button
+      const addButton = document.querySelector('#addPatientModal button[type="submit"]');
+      if (addButton) {
+        addButton.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          console.log('📝 Add button clicked - calling addPatient()');
+          addPatient();
+        });
+        console.log('✅ Add button click handler set up');
+      } else {
+        console.error('❌ Add button not found');
+      }
+    }
+
+    // Load patients
+    function loadPatients() {
+      console.log('🔍 Loading patients...');
+      
+      try {
+        // Get patients from doctor data manager
+        patients = window.doctorDataManager.getCurrentDoctorPatients();
+        
+        console.log('✅ Loaded', patients.length, 'patients');
+        
+        // Check context and show appropriate message
+        const contextInfo = window.doctorDataManager.getContextInfo();
+        const selectedDoctorId = localStorage.getItem('selectedDoctorId');
+        
+        if (patients.length === 0) {
+          if (isAdmin && selectedDoctorId) {
+            // Admin viewing specific doctor with no patients
+            const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            const selectedDoctor = doctors.find(d => d.id === selectedDoctorId);
+            if (selectedDoctor) {
+              console.log(`⚠️ Admin viewing ${selectedDoctor.name} - no patients found`);
+              showEmptyStateMessage(`لا يوجد مرضى للطبيب ${selectedDoctor.name}`);
+            } else {
+              showEmptyStateMessage();
+            }
+          } else if (!isAdmin) {
+            // Doctor with no patients
+            console.log('⚠️ Doctor has no patients - showing empty state');
+            showEmptyStateMessage();
+          } else {
+            // Admin viewing all patients (should not happen on patients.html)
+            showEmptyStateMessage();
+          }
+          return;
+        }
+        
+        // Render patients
+        renderPatients();
+        
+        // Update statistics
+        updateStatistics();
+        
+      } catch (error) {
+        console.error('❌ Error loading patients:', error);
+        patients = [];
+      }
+    }
+
+    // Update page header to show correct context
+    function updatePageHeader() {
+      const contextInfo = window.doctorDataManager.getContextInfo();
+      const currentUser = window.authManager.getCurrentUser();
+      
+      if (currentUser && currentUser.role === 'admin') {
+        // Check if admin has selected a specific doctor
+        const selectedDoctorId = localStorage.getItem('selectedDoctorId');
+        if (selectedDoctorId) {
+          // Admin is viewing a specific doctor's patients
+          const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+          const selectedDoctor = doctors.find(d => d.id === selectedDoctorId);
+          
+          if (selectedDoctor) {
+            // Update page title to show selected doctor
+            const pageTitle = document.querySelector('h1');
+            if (pageTitle) {
+              pageTitle.textContent = `قائمة مرضى ${selectedDoctor.name} - عيادات الدرة`;
+            }
+            
+            // Update statistics cards title
+            const statsTitle = document.querySelector('.stats-section h5');
+            if (statsTitle) {
+              statsTitle.textContent = `إحصائيات ${selectedDoctor.name}`;
+            }
+            
+            console.log('✅ Updated page header for selected doctor:', selectedDoctor.name);
+          }
+        } else {
+          // Admin viewing all patients
+          const pageTitle = document.querySelector('h1');
+          if (pageTitle) {
+            pageTitle.textContent = 'قائمة المرضى - عيادات الدرة';
+          }
+          
+          const statsTitle = document.querySelector('.stats-section h5');
+          if (statsTitle) {
+            statsTitle.textContent = 'إحصائيات المرضى';
+          }
+          
+          console.log('✅ Updated page header for admin view (all patients)');
+        }
+      } else {
+        // Doctor viewing their own patients
+        const pageTitle = document.querySelector('h1');
+        if (pageTitle) {
+          pageTitle.textContent = 'قائمة المرضى - عيادات الدرة';
+        }
+        
+        const statsTitle = document.querySelector('.stats-section h5');
+        if (statsTitle) {
+          statsTitle.textContent = 'إحصائيات المرضى';
+        }
+        
+        console.log('✅ Updated page header for doctor view');
+      }
+    }
+
+    // Show empty state message when no patients are found
+    function showEmptyStateMessage(customMessage = null) {
+      const patientList = document.getElementById('patientList');
+      if (patientList) {
+        const message = customMessage || 'لم يتم العثور على أي مرضى. قم بإضافة مريض جديد للبدء.';
+        
+        patientList.innerHTML = `
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body text-center">
+                <i class="fas fa-users text-muted" style="font-size: 3rem;"></i>
+                <h5 class="mt-3">لا توجد مرضى</h5>
+                <p class="text-muted">
+                  ${message}
+                </p>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPatientModal">
+                  <i class="fas fa-user-plus"></i> إضافة مريض جديد
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Search box
+      document.getElementById("searchBox").addEventListener("input", function() {
+        const statusFilter = document.getElementById("filterStatus").value;
+        renderPatients(this.value, statusFilter);
+      });
+      
+      // Status filter
+      document.getElementById("filterStatus").addEventListener("change", function() {
+        const searchFilter = document.getElementById("searchBox").value;
+        renderPatients(searchFilter, this.value);
+      });
+      
+      // Add patient form
+      document.getElementById("addPatientForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        addPatient();
+      });
+      
+      // Global click handler for patient cards
+      document.addEventListener('click', function(e) {
+        const patientCard = e.target.closest('.patient-card[data-patient-id]');
+        if (patientCard) {
+          const patientId = patientCard.getAttribute('data-patient-id');
+          if (patientId) {
+            goToProfile(parseInt(patientId));
+          }
+        }
+      });
+    }
+
+    // Setup navigation buttons based on user role
+    function setupNavigationButtons(userRole) {
+      const returnToDashboard = document.getElementById('returnToDashboard');
+      const returnToChooseDoctor = document.getElementById('returnToChooseDoctor');
+      
+      // Hide both buttons first
+      if (returnToDashboard) returnToDashboard.style.display = 'none';
+      if (returnToChooseDoctor) returnToChooseDoctor.style.display = 'none';
+      
+      // Show appropriate button based on role
+      if (userRole === 'receptionist' || userRole === 'nurse') {
+        if (returnToChooseDoctor) {
+          returnToChooseDoctor.style.display = 'inline-block';
+          console.log(`👥 ${userRole} detected - showing "Return to Choose Doctor" button`);
+        }
+      } else if (userRole === 'doctor' || userRole === 'admin') {
+        if (returnToDashboard) {
+          returnToDashboard.style.display = 'inline-block';
+          console.log(`👨‍⚕️ ${userRole} detected - showing "Return to Dashboard" button`);
+        }
+      }
+    }
+
+    // Render patients
+    function renderPatients(filter = "", statusFilter = "") {
+      console.log('🎨 Rendering patients...');
+      
+      const list = document.getElementById("patientList");
+      list.innerHTML = "";
+
+      let filteredPatients = patients.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()));
+      
+      // Apply status filter
+      if (statusFilter) {
+        filteredPatients = filteredPatients.filter(patient => {
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientPayments(patient.id);
+          const remaining = totalCost - totalPaid;
+          
+          switch (statusFilter) {
+            case 'active':
+              return remaining > 0;
+            case 'completed':
+              return remaining <= 0;
+            case 'pending':
+              return remaining > 0;
+            default:
+              return true;
+          }
+        });
+      }
+
+      console.log('🎨 Filtered patients:', filteredPatients.length);
+
+      filteredPatients.forEach(patient => {
+        const totalCost = parseFloat(patient.totalCost) || 0;
+        const totalPaid = calculatePatientPayments(patient.id);
+        const remaining = totalCost - totalPaid;
+        
+        // Determine status badge
+        let statusBadge = '';
+        if (remaining <= 0) {
+          statusBadge = `<span class="badge bg-success">${window.languageManager ? window.languageManager.getText('completed') : 'مكتمل'}</span>`;
+        } else if (remaining > 0) {
+          statusBadge = `<span class="badge bg-warning">${window.languageManager ? window.languageManager.getText('awaitingPayment') : 'في انتظار الدفع'}</span>`;
+        }
+        
+        // Add doctor info for admin users
+        let doctorInfo = '';
+        if (isAdmin && patient.doctorName) {
+          doctorInfo = `<p class="card-text"><small class="text-muted">👨‍⚕️ ${window.languageManager ? window.languageManager.getText('doctor') : 'الطبيب'}: ${patient.doctorName}</small></p>`;
+        }
+        
+        const card = document.createElement("div");
+        card.className = "col-md-4 mb-3";
+        card.innerHTML = `
+          <div class="card patient-card shadow-sm" data-patient-id="${patient.id}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title mb-0">👤 ${patient.name}</h5>
+                ${statusBadge}
+              </div>
+              <p class="card-text">📞 ${patient.phone}</p>
+              ${patient.age ? `<p class="card-text">🎂 ${window.languageManager ? window.languageManager.getText('patientAge') : 'العمر'}: ${patient.age} ${window.languageManager ? window.languageManager.getText('years') : 'سنة'}</p>` : ''}
+              ${patient.gender ? `<p class="card-text">👥 ${window.languageManager ? window.languageManager.getText('patientGender') : 'الجنس'}: ${patient.gender === 'male' ? (window.languageManager ? window.languageManager.getText('male') : 'ذكر') : (window.languageManager ? window.languageManager.getText('female') : 'أنثى')}</p>` : ''}
+              ${doctorInfo}
+              <p class="card-text">💰 ${window.languageManager ? window.languageManager.getText('totalCost') : 'إجمالي التكلفة'}: ${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(totalCost) : totalCost + ' ج.م'}</p>
+              <p class="card-text">💸 ${window.languageManager ? window.languageManager.getText('totalPaid') : 'المدفوع'}: ${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid + ' ج.م'}</p>
+              <p class="card-text">⚖️ ${window.languageManager ? window.languageManager.getText('remaining') : 'المتبقي'}: ${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(remaining) : remaining + ' ج.م'}</p>
+              <p class="card-text">💬 ${patient.notes || (window.languageManager ? window.languageManager.getText('noNotes') : "لا توجد ملاحظات")}</p>
+            </div>
+          </div>`;
+        
+        list.appendChild(card);
+      });
+    }
+
+    // Calculate patient payments
+    function calculatePatientPayments(patientId) {
+      const payments = window.doctorDataManager.getCurrentDoctorPayments();
+      const patientPayments = payments.filter(pay => pay.patientId == patientId);
+      return patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+    }
+
+    // Update statistics
+    function updateStatistics() {
+      const patients = window.doctorDataManager.getCurrentDoctorPatients();
+      const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+      const payments = window.doctorDataManager.getCurrentDoctorPayments();
+      
+      const totalPatients = patients.length;
+      const totalAppointments = appointments.length;
+      const totalRevenue = payments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+      const todayAppointments = window.doctorDataManager.calculateTodayAppointments(appointments);
+      
+      document.getElementById('totalPatients').textContent = totalPatients;
+      document.getElementById('totalAppointments').textContent = totalAppointments;
+      document.getElementById('totalRevenue').textContent = window.currencyManager ? 
+        window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toLocaleString('ar-SA') + ' ج.م';
+      
+      // Update statistics labels to follow language
+      if (window.languageManager) {
+          window.languageManager.updatePageLanguage();
+      }
+      document.getElementById('todayAppointments').textContent = todayAppointments;
+    }
+
+    // Add new patient
+    function addPatient() {
+      console.log('🚀 addPatient() function called');
+      try {
+        // Get form data
+        const patientName = document.getElementById('patientName').value.trim();
+        const patientPhone = document.getElementById('patientPhone').value.trim();
+        const patientAge = document.getElementById('patientAge').value;
+        const patientGender = document.getElementById('patientGender').value;
+        const patientNotes = document.getElementById('patientNotes').value.trim();
+        const patientTotalCost = parseFloat(document.getElementById('patientTotalCost').value) || 0;
+        
+        // Validate required fields
+        if (!patientName) {
+          alert('يرجى إدخال اسم المريض');
+          document.getElementById('patientName').focus();
+          return;
+        }
+        
+        if (!patientPhone) {
+          alert('يرجى إدخال رقم هاتف المريض');
+          document.getElementById('patientPhone').focus();
+          return;
+        }
+        
+        // Validate phone number format
+        const phoneRegex = /^[\+]?[0-9\s\-\(\)]{8,}$/;
+        if (!phoneRegex.test(patientPhone)) {
+          alert('يرجى إدخال رقم هاتف صحيح');
+          document.getElementById('patientPhone').focus();
+          return;
+        }
+        
+        const patientData = {
+          name: patientName,
+          phone: patientPhone,
+          age: patientAge || null,
+          gender: patientGender || null,
+          notes: patientNotes || '',
+          totalCost: patientTotalCost
+        };
+        
+        // Handle admin user - get selected doctor
+        if (isAdmin) {
+          // Check if admin is viewing a specific doctor's patients
+          const currentSelectedDoctorId = localStorage.getItem('selectedDoctorId');
+          
+          if (currentSelectedDoctorId) {
+            // Admin is viewing a specific doctor's patients - use that doctor
+            patientData.doctorId = currentSelectedDoctorId;
+            
+            // Get doctor name for display
+            const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            const selectedDoctor = doctors.find(d => d.id == currentSelectedDoctorId);
+            if (selectedDoctor) {
+              patientData.doctorName = selectedDoctor.name;
+            }
+          } else {
+            // Admin is viewing all patients - must select from dropdown
+            const selectedDoctorId = document.getElementById('modalDoctorSelect').value;
+            if (!selectedDoctorId) {
+              alert('يرجى اختيار الطبيب المسؤول');
+              document.getElementById('modalDoctorSelect').focus();
+              return;
+            }
+            patientData.doctorId = selectedDoctorId;
+            
+            // Get doctor name for display
+            const doctors = window.doctorDataManager.getAllDoctors();
+            const selectedDoctor = doctors.find(d => d.id == selectedDoctorId);
+            if (selectedDoctor) {
+              patientData.doctorName = selectedDoctor.name;
+            }
+          }
+        }
+        
+        console.log('📝 Adding patient:', patientData);
+        console.log('🔍 Doctor Data Manager available:', !!window.doctorDataManager);
+        
+        // Add patient using doctor data manager
+        const success = window.doctorDataManager.addPatient(patientData);
+        console.log('📝 addPatient result:', success);
+        
+        if (success) {
+          // Show success message
+          const successMessage = isAdmin ? 
+            `✅ تم إضافة المريض "${patientName}" بنجاح للطبيب "${patientData.doctorName}"` :
+            `✅ تم إضافة المريض "${patientName}" بنجاح!`;
+          
+          alert(successMessage);
+          
+          // Close modal using Bootstrap
+          const modalElement = document.getElementById('addPatientModal');
+          if (modalElement) {
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+              modal.hide();
+            } else {
+              // Fallback: hide modal manually
+              modalElement.classList.remove('show');
+              modalElement.style.display = 'none';
+              document.body.classList.remove('modal-open');
+              const backdrop = document.querySelector('.modal-backdrop');
+              if (backdrop) {
+                backdrop.remove();
+              }
+            }
+          }
+          
+          // Reset form
+          const form = document.getElementById('addPatientForm');
+          if (form) {
+            form.reset();
+          }
+          
+          // Reload patients
+          loadPatients();
+          
+          console.log('✅ Patient added successfully');
+        } else {
+          alert('❌ حدث خطأ أثناء إضافة المريض. يرجى المحاولة مرة أخرى.');
+          console.error('❌ Failed to add patient');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error in addPatient:', error);
+        alert('❌ حدث خطأ غير متوقع أثناء إضافة المريض. يرجى المحاولة مرة أخرى.');
+      }
+    }
+
+    // Go to patient profile
+    function goToProfile(patientId) {
+      const contextInfo = window.doctorDataManager.getContextInfo();
+      const doctorId = contextInfo.doctorId;
+      
+      if (doctorId) {
+        window.location.href = `profile.html?id=${patientId}&doctor=${doctorId}`;
+      } else {
+        window.location.href = `profile.html?id=${patientId}`;
+      }
+    }
+
+    // Initialize calendar
+    function initCalendar() {
+      const calendarEl = document.getElementById('calendar');
+      if (!calendarEl) return;
+      
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'en' : 'ar',
+        direction: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'ltr' : 'rtl',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: function(info, successCallback, failureCallback) {
+          loadCalendarEvents(successCallback, failureCallback);
+        },
+        eventClick: function(info) {
+          handleAppointmentClick(info);
+        },
+        height: 400
+      });
+      
+      calendar.render();
+    }
+
+    // Load calendar events
+    function loadCalendarEvents(successCallback, failureCallback) {
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        
+        const events = appointments.map(apt => ({
+          id: apt.id,
+          title: `${apt.patientName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'مريض غير محدد')} - ${apt.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة')}`,
+          start: `${apt.date}T${apt.time || '09:00'}:00`,
+          extendedProps: {
+            patientId: apt.patientId,
+            doctorId: apt.doctorId,
+            patientName: apt.patientName,
+            notes: apt.notes
+          },
+          backgroundColor: '#28a745',
+          borderColor: '#20c997',
+          textColor: '#fff'
+        }));
+        
+        console.log('📋 Calendar events loaded:', events.length);
+        successCallback(events);
+        
+      } catch (error) {
+        console.error('❌ Error loading calendar events:', error);
+        failureCallback(error);
+      }
+    }
+
+    // Handle appointment click
+    function handleAppointmentClick(info) {
+      const event = info.event;
+      const patientId = event.extendedProps.patientId;
+      const doctorId = event.extendedProps.doctorId;
+      
+      const details = `
+التاريخ: ${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(event.start) : event.start.toLocaleDateString()}
+الوقت: ${window.dateFormatUtils ? window.dateFormatUtils.formatTime(event.start) : event.start.toLocaleTimeString()}
+المريض: ${event.extendedProps.patientName}
+السبب: ${event.title.split(' - ')[1]}
+الملاحظات: ${event.extendedProps.notes || (window.languageManager ? window.languageManager.getText('noNotes') : 'لا توجد ملاحظات')}
+      `;
+      
+      if (confirm(`تفاصيل الموعد:\n${details}\n\nهل تريد فتح ملف المريض؟`)) {
+        goToProfile(patientId);
+      }
+    }
+
+    // Sync data function
+    function syncData() {
+      console.log('🔄 Syncing data...');
+      
+      // Reload patients
+      loadPatients();
+      
+      // Refresh calendar
+      const calendarEl = document.getElementById('calendar');
+      if (calendarEl && calendarEl.fullCalendar) {
+        calendarEl.fullCalendar('refetchEvents');
+      }
+      
+      alert('✅ تمت مزامنة البيانات بنجاح!');
+    }
+
+    // Listen for storage changes
+    window.addEventListener('storage', function(e) {
+      if (e.key && (e.key.includes('patients_') || e.key.includes('appointments_') || e.key.includes('payments_'))) {
+        console.log('📦 Storage changed, reloading data...');
+        loadPatients();
+      }
+    });
+  </script>
+</body>
+</html> 

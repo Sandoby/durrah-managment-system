@@ -1,0 +1,5348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="mainMenuTitle">القائمة الرئيسية - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet" id="bootstrapCSS">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <script src="doctor-data-utils.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .main-container {
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    
+    .header-section {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .clinic-info {
+      text-align: center;
+    }
+    
+    .clinic-logo {
+      max-width: 120px;
+      max-height: 120px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .clinic-name {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .datetime-info {
+      background: rgba(0,0,0,0.05);
+      border-radius: 15px;
+      padding: 15px 25px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .status-indicator {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    
+    .status-open {
+      background: rgba(40, 167, 69, 0.8);
+      color: white;
+    }
+    
+    .status-closed {
+      background: rgba(220, 53, 69, 0.8);
+      color: white;
+    }
+    
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 20px;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .content-grid {
+        gap: 15px;
+      }
+    }
+    
+    .left-column, .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+    
+    /* Fix RTL layout issues */
+    [dir="rtl"] .content-grid {
+      direction: rtl;
+    }
+    
+    [dir="ltr"] .content-grid {
+      direction: ltr;
+    }
+    
+    /* Ensure proper alignment for both languages */
+    [dir="rtl"] .text-end {
+      text-align: left !important;
+    }
+    
+    [dir="ltr"] .text-end {
+      text-align: right !important;
+    }
+    
+    /* Fix grid layout for RTL */
+    [dir="rtl"] .content-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    [dir="ltr"] .content-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    /* Ensure columns don't shift in RTL */
+    [dir="rtl"] .left-column {
+      grid-column: 1;
+    }
+    
+    [dir="rtl"] .right-column {
+      grid-column: 2;
+    }
+    
+    [dir="ltr"] .left-column {
+      grid-column: 1;
+    }
+    
+    [dir="ltr"] .right-column {
+      grid-column: 2;
+    }
+    
+    .quick-actions, .stats-section {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    /* Quick Actions Grid Layout */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .quick-action-card {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 30px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    }
+    
+    .quick-action-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .quick-action-card:hover::before {
+      left: 100%;
+    }
+    
+    .quick-action-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(52, 152, 219, 0.4);
+      color: white;
+    }
+    
+    .quick-action-card:active {
+      transform: translateY(-2px);
+    }
+    
+    .quick-action-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .quick-action-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    
+    /* Membership Status Section */
+    .membership-status-section {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      margin-top: 30px;
+    }
+    
+    .membership-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 20px;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .membership-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .membership-icon {
+      font-size: 2.5rem;
+      color: #ffd700;
+    }
+    
+    .membership-details {
+      flex: 1;
+    }
+    
+    .membership-type {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .membership-status {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+    
+    .membership-expiry {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .membership-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .membership-actions .btn {
+      flex: 1;
+      min-width: 120px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .membership-actions .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .action-btn {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .action-btn:hover::before {
+      left: 100%;
+    }
+    
+    .action-btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(52, 152, 219, 0.4);
+      color: white;
+    }
+
+    .action-btn:active {
+      transform: translateY(-2px);
+    }
+    
+    .action-icon {
+      font-size: 2rem;
+    }
+    
+    /* Subscription status button styles */
+    .action-btn.btn-success {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    }
+    
+    .action-btn.btn-warning {
+      background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+    }
+    
+    .action-btn.btn-info {
+      background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);
+    }
+    
+    .action-btn.btn-success:hover {
+      box-shadow: 0 15px 35px rgba(40, 167, 69, 0.4);
+    }
+    
+    .action-btn.btn-warning:hover {
+      box-shadow: 0 15px 35px rgba(255, 193, 7, 0.4);
+    }
+    
+    .action-btn.btn-info:hover {
+      box-shadow: 0 15px 35px rgba(23, 162, 184, 0.4);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-card {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: visible;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Full Control Music Player Styles */
+    .music-player {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+      backdrop-filter: blur(30px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      z-index: 1000;
+      width: 320px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .music-player:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .music-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .music-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-status {
+      font-size: 11px;
+      color: #666;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(52, 152, 219, 0.1);
+      font-weight: 500;
+    }
+
+    .music-status.playing {
+      background: rgba(40, 167, 69, 0.1);
+      color: #28a745;
+    }
+
+    .playlist-selector {
+      margin-bottom: 15px;
+    }
+
+    .track-select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-size: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .track-select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+    }
+
+    .track-select:hover {
+      border-color: #667eea;
+    }
+
+    .progress-container {
+      margin-bottom: 15px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    .progress-handle {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      left: 0%;
+      transition: left 0.1s ease;
+    }
+
+    .time-display {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .music-btn.secondary {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .music-btn:active {
+      transform: scale(0.98);
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .volume-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+      min-width: 50px;
+    }
+
+    .volume-slider {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.1);
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .volume-slider:hover {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      border: 2px solid white;
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .volume-value {
+      font-size: 11px;
+      color: #666;
+      font-weight: 500;
+      min-width: 35px;
+      text-align: center;
+    }
+
+    .music-info {
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .music-info .status {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .music-info .description {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    .music-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      color: #667eea;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      z-index: 1001;
+      backdrop-filter: blur(20px);
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.95));
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .music-toggle.playing {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      animation: gentle-pulse 2s infinite;
+    }
+
+        @keyframes gentle-pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .stat-card:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(52, 152, 219, 0.3);
+    }
+    
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+      overflow: visible;
+      white-space: normal;
+      max-width: 100%;
+      word-wrap: break-word;
+      line-height: 1.2;
+      min-height: 2.4rem;
+    }
+    
+    /* Responsive font sizing for stat numbers */
+    @media (max-width: 768px) {
+      .stat-number {
+        font-size: 1.5rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stat-number {
+        font-size: 1.2rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+    }
+    
+    /* Handle very long currency values */
+    .stat-number[id="totalRevenue"] {
+      font-size: 1.6rem;
+      line-height: 1.1;
+      min-height: 1.8rem;
+    }
+    
+    @media (max-width: 768px) {
+      .stat-number[id="totalRevenue"] {
+        font-size: 1.3rem;
+        min-height: 1.6rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stat-number[id="totalRevenue"] {
+        font-size: 1rem;
+        min-height: 1.4rem;
+      }
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    
+    .recent-activity {
+      background: rgba(0,0,0,0.05);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .activity-title {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+    
+    .activity-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      color: #555;
+    }
+    
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    
+    .activity-icon {
+      margin-left: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .activity-text {
+      flex: 1;
+    }
+    
+    .activity-time {
+      font-size: 0.8rem;
+      color: #888;
+    }
+    
+    .no-activity {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+      padding: 20px;
+    }
+    
+    .refresh-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .refresh-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: rotate(180deg);
+    }
+    
+    .stats-section {
+      position: relative;
+    }
+    
+    .modal-xl {
+      max-width: 95vw;
+    }
+    
+    #calendar {
+      min-height: 500px;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .fc-toolbar {
+      margin-bottom: 1rem !important;
+    }
+
+    .fc-toolbar-title {
+      font-size: 1.5rem !important;
+      font-weight: bold !important;
+      color: #333 !important;
+    }
+
+    .fc-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 8px 16px !important;
+      margin: 0 2px !important;
+    }
+
+    .fc-button:hover {
+      transform: translateY(-1px) !important;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+    }
+
+    .fc-button:focus {
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.25) !important;
+    }
+
+    .fc-event {
+      border-radius: 6px !important;
+      border: none !important;
+      padding: 2px 4px !important;
+      margin: 1px 0 !important;
+      font-size: 0.85rem !important;
+      cursor: pointer !important;
+    }
+
+    .fc-event:hover {
+      transform: scale(1.02) !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    }
+
+    .fc-daygrid-event {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .fc-day-today {
+      background-color: rgba(102, 126, 234, 0.1) !important;
+    }
+
+    .fc-day:hover {
+      background-color: rgba(0,0,0,0.05) !important;
+      cursor: pointer !important;
+    }
+
+    .user-selection {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .role-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .role-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .role-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .role-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .role-desc {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Custom Calendar Styles */
+    .custom-calendar-container {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid #e9ecef;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      border-radius: 12px;
+      color: white;
+    }
+
+    .calendar-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .calendar-grid {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    .weekday {
+      padding: 15px 10px;
+      text-align: center;
+      font-weight: bold;
+      color: #495057;
+      font-size: 0.9rem;
+      border-right: 1px solid #dee2e6;
+    }
+
+    .weekday:last-child {
+      border-right: none;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      min-height: 400px;
+    }
+
+    .calendar-day {
+      padding: 10px;
+      text-align: center;
+      border-right: 1px solid #f1f3f4;
+      border-bottom: 1px solid #f1f3f4;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .calendar-day:hover {
+      background-color: #f8f9fa;
+      transform: scale(1.02);
+    }
+
+    .calendar-day.today {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      font-weight: bold;
+      color: #1976d2;
+    }
+
+    .calendar-day.other-month {
+      color: #adb5bd;
+      background-color: #f8f9fa;
+    }
+
+    .calendar-day.has-appointments {
+      background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    }
+
+    .day-number {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .appointment-indicator {
+      width: 6px;
+      height: 6px;
+      background: #28a745;
+      border-radius: 50%;
+      margin: 2px;
+    }
+
+    .appointments-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .appointments-title {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .appointments-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .appointment-item {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #28a745;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .appointment-item:hover {
+      background: #e9ecef;
+      transform: translateX(5px);
+    }
+
+    .appointment-time {
+      font-weight: bold;
+      color: #28a745;
+      font-size: 0.9rem;
+    }
+
+    .appointment-patient {
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 5px 0;
+    }
+
+    .appointment-doctor {
+      font-weight: 500;
+      color: #17a2b8;
+      font-size: 0.85rem;
+      margin: 3px 0;
+    }
+
+    .appointment-reason {
+      color: #6c757d;
+      font-size: 0.85rem;
+    }
+
+    /* Modal specific styles */
+    #calendarModal .modal-xl {
+      max-width: 95% !important;
+    }
+
+    #calendarModal .modal-content {
+      border-radius: 15px !important;
+      border: none !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    #calendarModal .modal-header {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+      color: white !important;
+      border-radius: 15px 15px 0 0 !important;
+      border-bottom: 2px solid #e9ecef !important;
+    }
+
+    #calendarModal .modal-title {
+      color: white !important;
+      font-weight: bold !important;
+    }
+
+    #calendarModal .btn-close {
+      filter: invert(1) !important;
+    }
+
+    #calendarModal .modal-footer {
+      background: #f8f9fa !important;
+      border-radius: 0 0 15px 15px !important;
+      border-top: 2px solid #e9ecef !important;
+    }
+
+    /* Form controls styling */
+    #calendarModal .form-select, 
+    #calendarModal .form-control {
+      border-radius: 8px !important;
+      border: 2px solid #e9ecef !important;
+      transition: all 0.3s ease !important;
+      font-weight: 500 !important;
+    }
+
+    #calendarModal .form-select:focus, 
+    #calendarModal .form-control:focus {
+      border-color: #3498db !important;
+      box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25) !important;
+    }
+
+    #calendarModal .form-label {
+      color: #495057 !important;
+      margin-bottom: 0.5rem !important;
+      font-weight: bold !important;
+    }
+
+    #calendarModal .border-primary {
+      border-color: #3498db !important;
+    }
+
+    #calendarModal .border-success {
+      border-color: #28a745 !important;
+    }
+
+    #calendarModal .border-info {
+      border-color: #17a2b8 !important;
+    }
+
+    #calendarModal .text-primary {
+      color: #3498db !important;
+    }
+
+    #calendarModal .text-success {
+      color: #28a745 !important;
+    }
+
+    #calendarModal .text-info {
+      color: #17a2b8 !important;
+    }
+
+    /* Button styling */
+    #calendarModal .btn {
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      transition: all 0.3s ease !important;
+      border: none !important;
+      padding: 8px 16px !important;
+    }
+
+    #calendarModal .btn:hover {
+      transform: translateY(-1px) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    #calendarModal .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+      color: white !important;
+    }
+
+    #calendarModal .btn-primary:hover {
+      background: linear-gradient(135deg, #2980b9 0%, #1f5f8b 100%) !important;
+    }
+
+    #calendarModal .btn-info {
+      background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+      color: white !important;
+    }
+
+    #calendarModal .btn-info:hover {
+      background: linear-gradient(135deg, #138496 0%, #117a8b 100%) !important;
+    }
+
+    #calendarModal .btn-secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+      color: white !important;
+    }
+
+    #calendarModal .btn-secondary:hover {
+      background: linear-gradient(135deg, #5a6268 0%, #495057 100%) !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .modal-xl {
+        max-width: 98% !important;
+        margin: 10px !important;
+      }
+      
+      .calendar-container {
+        padding: 10px !important;
+      }
+      
+      .fc-toolbar-title {
+        font-size: 1.2rem !important;
+      }
+    }
+
+    /* Ads System Styles */
+    .ad-container {
+      margin: 15px 0;
+      transition: all 0.3s ease;
+    }
+
+    .ad-banner {
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .ad-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .ad-sponsored {
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .ad-sponsored:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
+
+    .ad-upgrade {
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .ad-upgrade:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+    }
+
+    .ad-label {
+      background: rgba(0,0,0,0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Ad placement styles */
+    .header-ad {
+      margin-bottom: 20px;
+    }
+
+    .sidebar-ad {
+      margin-bottom: 15px;
+    }
+
+    .footer-ad {
+      margin-top: 20px;
+    }
+
+    .content-ad {
+      margin: 15px 0;
+    }
+
+    /* Responsive ads */
+    @media (max-width: 768px) {
+      .ad-container {
+        margin: 10px 0;
+      }
+      
+      .ad-banner,
+      .ad-sponsored,
+      .ad-upgrade {
+        padding: 12px !important;
+      }
+    }
+
+    /* Free Membership Ads Styles */
+    .free-membership-ad {
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .ad-container {
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .ad-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .ad-sponsored {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border: none;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-sponsored:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .ad-popup {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      border: none;
+      color: white;
+      animation: slideInDown 0.5s ease-out;
+    }
+
+    .ad-sidebar {
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      border: none;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-sidebar:hover {
+      transform: translateX(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .ad-video {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-video:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .ad-interstitial {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .ad-upgrade {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border: none;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .ad-upgrade:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .ad-label {
+      background: rgba(0,0,0,0.3);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    /* Animations for ads */
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive ads */
+    @media (max-width: 768px) {
+      .ad-container {
+        margin: 5px 0;
+      }
+      
+      .ad-banner,
+      .ad-sponsored,
+      .ad-popup,
+      .ad-sidebar,
+      .ad-video,
+      .ad-interstitial,
+      .ad-upgrade {
+        font-size: 0.9rem;
+      }
+      
+      .ad-popup {
+        max-width: 90%;
+        margin: 0 auto;
+      }
+    }
+
+    /* Free membership specific styles */
+    .free-membership-ad .btn {
+      transition: all 0.3s ease;
+    }
+
+    .free-membership-ad .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Full Control Music Player -->
+  <div id="musicPlayer" class="music-player" style="display: none;">
+    <div class="music-header">
+      <div class="music-title">
+        <i class="fas fa-music"></i>
+        مشغل الموسيقى
+      </div>
+      <div class="music-status" id="musicStatus">متوقف</div>
+    </div>
+    
+    <div class="playlist-selector">
+      <select id="trackSelector" class="track-select">
+        <option value="0">🎷 موسيقى الجاز الهادئة</option>
+        <option value="1">🎵 موسيقى الجاز الناعمة</option>
+        <option value="2">🎹 موسيقى البيانو الجاز</option>
+        <option value="3">🌿 موسيقى الجاز الطبيعة</option>
+        <option value="4">💙 موسيقى الجاز التأملية</option>
+      </select>
+    </div>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-handle" id="progressHandle"></div>
+      </div>
+      <div class="time-display">
+        <span id="currentTime">00:00</span>
+        <span id="totalTime">00:00</span>
+      </div>
+    </div>
+    
+    <div class="music-controls">
+      <button class="music-btn secondary" id="prevBtn">
+        <i class="fas fa-step-backward"></i>
+      </button>
+      <button class="music-btn" id="playPauseBtn">
+        <i class="fas fa-play" id="playIcon"></i>
+      </button>
+      <button class="music-btn secondary" id="nextBtn">
+        <i class="fas fa-step-forward"></i>
+      </button>
+    </div>
+    
+    <div class="volume-control">
+      <span class="volume-label">الصوت</span>
+      <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="40">
+      <span class="volume-value" id="volumeValue">40%</span>
+    </div>
+    
+    <div class="music-info">
+      <div class="status" id="currentSong">🎷 موسيقى الجاز</div>
+      <div class="description">موسيقى خلفية احترافية للعيادة</div>
+    </div>
+  </div>
+  
+  <!-- Music Toggle Button -->
+  <button id="musicToggle" class="music-toggle">
+    <i class="fas fa-music"></i>
+  </button>
+
+  <div class="main-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <div class="clinic-info">
+            <img id="clinicLogo" src="#" alt="Clinic Logo" class="clinic-logo" style="display: none;">
+            <h1 id="clinicName" class="clinic-name" data-translate="clinicName">عيادات الدرة</h1>
+            <div class="datetime-info">
+              <div id="currentDateTime">جاري التحميل...</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 text-end">
+          <div class="status-bar">
+            <div class="status-indicator" id="clinicStatus">
+              <span id="statusText">🟢 مفتوح</span>
+            </div>
+            <div class="user-info mt-2" id="userInfo" style="display: none;">
+              <!-- User info will be added here -->
+            </div>
+            <button class="btn btn-outline-danger btn-sm mt-2" onclick="logoutUser()" id="logoutBtn" style="display: none;">
+              <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Selection Section -->
+    <div class="user-selection">
+      <h2 data-translate="selectUserType">اختر نوع المستخدم للمتابعة</h2>
+      <div class="role-grid">
+        <div class="role-card" onclick="navigateToRole('admin')">
+          <span class="role-icon">👨‍💼</span>
+          <div class="role-title" data-translate="systemManager">مدير النظام</div>
+          <div class="role-desc" data-translate="systemManagerDesc">إدارة كاملة للعيادة والمستخدمين</div>
+        </div>
+        <div class="role-card" onclick="navigateToRole('doctor')">
+          <span class="role-icon">👨‍⚕️</span>
+          <div class="role-title" data-translate="doctor">طبيب</div>
+          <div class="role-desc" data-translate="doctorDesc">إدارة المرضى والمواعيد</div>
+        </div>
+        <div class="role-card" onclick="navigateToRole('receptionist')">
+          <span class="role-icon">👩‍💼</span>
+          <div class="role-title" data-translate="receptionist">موظف استقبال</div>
+          <div class="role-desc" data-translate="receptionistDesc">إدارة المواعيد والاستقبال</div>
+        </div>
+        <div class="role-card" onclick="navigateToRole('nurse')">
+          <span class="role-icon">👩‍⚕️</span>
+          <div class="role-title" data-translate="nurse">ممرض/ممرضة</div>
+          <div class="role-desc" data-translate="nurseDesc">مساعدة الأطباء ومتابعة المرضى</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <h5 class="section-title" data-translate="quickActions">⚡ الإجراءات السريعة</h5>
+          <div class="quick-actions-grid">
+            <!-- View Appointments -->
+            <div class="quick-action-card" onclick="showAppointmentsCalendar()">
+              <div class="quick-action-icon">
+                <i class="fas fa-calendar"></i>
+              </div>
+              <div class="quick-action-text">عرض المواعيد</div>
+            </div>
+            
+            <!-- User Management -->
+            <div class="quick-action-card" onclick="showUserManagement()">
+              <div class="quick-action-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="quick-action-text">إدارة المستخدمين</div>
+            </div>
+            
+            <!-- Backup -->
+            <div class="quick-action-card" onclick="backupData()">
+              <div class="quick-action-icon">
+                <i class="fas fa-save"></i>
+              </div>
+              <div class="quick-action-text">نسخ احتياطي</div>
+            </div>
+            
+            <!-- Export Data -->
+            <div class="quick-action-card" onclick="exportData()">
+              <div class="quick-action-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <div class="quick-action-text">تصدير البيانات</div>
+            </div>
+            
+            <!-- Financial Management -->
+            <div class="quick-action-card" onclick="window.location.href='financial-management.html'">
+              <div class="quick-action-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <div class="quick-action-text">إدارة المالية</div>
+            </div>
+            
+            <!-- Import Backup -->
+            <div class="quick-action-card" onclick="window.location.href='restore-data.html'">
+              <div class="quick-action-icon">
+                <i class="fas fa-cloud-download-alt"></i>
+              </div>
+              <div class="quick-action-text">استيراد نسخة احتياطية</div>
+            </div>
+            
+            <!-- Settings -->
+            <div class="quick-action-card" onclick="window.location.href='settings.html'">
+              <div class="quick-action-icon">
+                <i class="fas fa-cog"></i>
+              </div>
+              <div class="quick-action-text">الإعدادات</div>
+            </div>
+            
+            <!-- All Patients -->
+            <div class="quick-action-card" onclick="showAllPatients()">
+              <div class="quick-action-icon">
+                <i class="fas fa-user-injured"></i>
+              </div>
+              <div class="quick-action-text" data-translate="allPatients">جميع المرضى</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Membership Status Section -->
+        <div class="membership-status-section">
+          <h5 class="section-title" data-translate="membershipStatus">⭐ حالة الاشتراك</h5>
+          <div class="membership-card">
+            <div class="membership-info">
+              <div class="membership-icon">
+                <i class="fas fa-crown"></i>
+              </div>
+              <div class="membership-details">
+                <div class="membership-type" id="membershipType">الخطة المجانية</div>
+                <div class="membership-status" id="membershipStatus">نشط</div>
+                <div class="membership-expiry" id="membershipExpiry">ينتهي في: غير محدد</div>
+              </div>
+            </div>
+            <div class="membership-actions">
+              <button class="btn btn-primary btn-sm" onclick="showSubscriptionStatus()">
+                <i class="fas fa-star"></i> تفاصيل الاشتراك
+              </button>
+              <button class="btn btn-success btn-sm" onclick="upgradeMembership()">
+                <i class="fas fa-arrow-up"></i> ترقية
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AdSense Ad Unit -->
+        <div class="ad-section" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+          <h6 class="text-muted mb-3"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-8438551296809978"
+               data-ad-slot="7685319170"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Statistics Dashboard -->
+        <div class="stats-section">
+          <button class="refresh-btn" onclick="refreshStats()" data-translate-title="refreshStats" title="تحديث الإحصائيات">🔄</button>
+          <h3 class="text-center mb-4" data-translate="clinicStats">📊 إحصائيات العيادة</h3>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">👨‍⚕️</span>
+              <div class="stat-number" id="totalDoctors">0</div>
+              <div class="stat-label" data-translate="totalDoctors">إجمالي الأطباء</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">👥</span>
+              <div class="stat-number" id="totalPatients">0</div>
+              <div class="stat-label" data-translate="totalPatients">إجمالي المرضى</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📅</span>
+              <div class="stat-number" id="todayAppointments">0</div>
+              <div class="stat-label" data-translate="todayAppointments">مواعيد اليوم</div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">💰</span>
+              <div class="stat-number" id="totalRevenue">0 ج.م</div>
+              <div class="stat-label" data-translate="totalRevenue">إجمالي الإيرادات</div>
+            </div>
+          </div>
+          
+          <div class="recent-activity">
+            <div class="activity-title" data-translate="recentActivitiesTitle">🕒 النشاط الأخير</div>
+                          <div id="recentActivityList">
+                <div class="no-activity" data-translate="noRecentActivity">لا يوجد نشاط حديث</div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal -->
+  <div class="modal fade" id="calendarModal" tabindex="-1" aria-labelledby="calendarModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="calendarModalLabel">
+            <i class="fas fa-calendar-alt me-2"></i>📅 <span data-translate="synchronizedAppointmentsCalendar">تقويم المواعيد المتزامن</span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Calendar Controls -->
+          <div class="row mb-4">
+            <div class="col-md-4 mb-2">
+              <label class="form-label fw-bold text-primary">
+                <i class="fas fa-user-md me-1"></i><span data-translate="selectDoctor">اختر الطبيب:</span>
+              </label>
+              <select class="form-select border-primary" id="calendarDoctorFilter">
+                <option value=""><span data-translate="allDoctors">جميع الأطباء</span></option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-2">
+              <label class="form-label fw-bold text-success">
+                <i class="fas fa-clock me-1"></i><span data-translate="appointmentStatus">حالة الموعد:</span>
+              </label>
+              <select class="form-select border-success" id="calendarStatusFilter">
+                <option value=""><span data-translate="allAppointments">جميع المواعيد</span></option>
+                <option value="scheduled"><span data-translate="scheduled">مجدول</span></option>
+                <option value="completed"><span data-translate="completed">مكتمل</span></option>
+                <option value="cancelled"><span data-translate="cancelled">ملغي</span></option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-2">
+              <label class="form-label fw-bold text-info">
+                <i class="fas fa-calendar-month me-1"></i><span data-translate="month">الشهر:</span>
+              </label>
+              <input type="month" class="form-control border-info" id="calendarMonth">
+            </div>
+          </div>
+          
+          <!-- Custom Calendar Container -->
+          <div class="custom-calendar-container">
+            <!-- Calendar Header -->
+            <div class="calendar-header">
+              <button class="btn btn-outline-primary" onclick="previousMonth()">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+              <h4 id="calendarTitle" class="calendar-title">أغسطس 2025</h4>
+              <button class="btn btn-outline-primary" onclick="nextMonth()">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+            </div>
+            
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+              <!-- Week days header -->
+              <div class="calendar-weekdays">
+                <div class="weekday">الأحد</div>
+                <div class="weekday">الاثنين</div>
+                <div class="weekday">الثلاثاء</div>
+                <div class="weekday">الأربعاء</div>
+                <div class="weekday">الخميس</div>
+                <div class="weekday">الجمعة</div>
+                <div class="weekday">السبت</div>
+              </div>
+              
+              <!-- Calendar days -->
+              <div id="calendarDays" class="calendar-days">
+                <!-- Days will be generated here -->
+              </div>
+            </div>
+            
+            <!-- Appointments List -->
+            <div class="appointments-section">
+              <h5 class="appointments-title">
+                <i class="fas fa-list me-2"></i><span data-translate="selectedAppointments">المواعيد المحددة</span>
+              </h5>
+              <div id="appointmentsList" class="appointments-list">
+                <!-- Appointments will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-info" onclick="debouncedRefresh()">
+            <i class="fas fa-sync-alt me-1"></i><span data-translate="refreshCalendar">تحديث التقويم</span>
+          </button>
+          <button type="button" class="btn btn-warning" onclick="syncWithOtherCalendars()" title="مزامنة مع التقويمات الأخرى">
+            <i class="fas fa-link me-1"></i>مزامنة التقويمات
+          </button>
+          <button type="button" class="btn btn-primary" onclick="showAddAppointmentModal()">
+            <i class="fas fa-plus me-1"></i><span data-translate="addNewAppointment">إضافة موعد جديد</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i><span data-translate="close">إغلاق</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal fade" id="addAppointmentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            <i class="fas fa-calendar-plus me-2"></i>إضافة موعد جديد
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addAppointmentForm">
+            <div class="mb-3">
+              <label for="appointmentDate" class="form-label fw-bold">
+                <i class="fas fa-calendar me-1"></i>التاريخ *
+              </label>
+              <input type="date" class="form-control" id="appointmentDate" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentTime" class="form-label fw-bold">
+                <i class="fas fa-clock me-1"></i>الوقت *
+              </label>
+              <input type="time" class="form-control" id="appointmentTime" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentPatient" class="form-label fw-bold">
+                <i class="fas fa-user me-1"></i>المريض *
+              </label>
+              <select class="form-select" id="appointmentPatient" required>
+                <option value="">-- اختر المريض --</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentDoctor" class="form-label fw-bold">
+                <i class="fas fa-user-md me-1"></i>الطبيب *
+              </label>
+              <select class="form-select" id="appointmentDoctor" required>
+                <option value="">-- اختر الطبيب --</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentReason" class="form-label fw-bold">
+                <i class="fas fa-stethoscope me-1"></i>سبب الزيارة
+              </label>
+              <input type="text" class="form-control" id="appointmentReason" placeholder="مثال: فحص دوري، علاج، استشارة...">
+            </div>
+            <div class="mb-3">
+              <label for="appointmentNotes" class="form-label fw-bold">
+                <i class="fas fa-notes-medical me-1"></i>ملاحظات
+              </label>
+              <textarea class="form-control" id="appointmentNotes" rows="3" placeholder="أي ملاحظات إضافية..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" onclick="createAppointment()">
+            <i class="fas fa-plus me-1"></i>إضافة الموعد
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times me-1"></i>إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Management Modal -->
+  <div class="modal fade" id="userManagementModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">👥 إدارة المستخدمين</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="alert alert-info">
+                <strong>إحصائيات المستخدمين:</strong>
+                <span id="userStats">جاري التحميل...</span>
+              </div>
+            </div>
+          </div>
+          <div class="user-list" id="userList">
+            <!-- Users will be loaded here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" onclick="showAddUserForm()">
+            <i class="fas fa-plus"></i> إضافة مستخدم جديد
+          </button>
+
+          <button type="button" class="btn btn-danger" onclick="resetUserSystem()">
+            <i class="fas fa-trash-alt"></i> إعادة تعيين النظام
+          </button>
+          <button type="button" class="btn btn-info" onclick="loadUserList()">
+            <i class="fas fa-refresh"></i> تحديث القائمة
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">➕ إضافة مستخدم جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addUserForm">
+            <div class="mb-3">
+              <label class="form-label">اسم المستخدم *</label>
+              <input type="text" class="form-control" id="newUserName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">كلمة المرور *</label>
+              <input type="password" class="form-control" id="newUserPassword" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">نوع المستخدم *</label>
+              <select class="form-select" id="newUserRole" required>
+                <option value="">اختر النوع</option>
+                <option value="admin">مدير النظام</option>
+                <option value="doctor">طبيب</option>
+                <option value="receptionist">موظف استقبال</option>
+                <option value="nurse">ممرض/ممرضة</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control" id="newUserEmail">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">رقم الهاتف</label>
+              <input type="tel" class="form-control" id="newUserPhone">
+            </div>
+            <div class="mb-3" id="specializationField" style="display: none;">
+              <label class="form-label">التخصص *</label>
+              <select class="form-select" id="newUserSpecialization">
+                <option value="">اختر التخصص</option>
+                <option value="طب عام">طب عام</option>
+                <option value="طب أسنان">طب أسنان</option>
+                <option value="طب عيون">طب عيون</option>
+                <option value="طب قلب">طب قلب</option>
+                <option value="طب أطفال">طب أطفال</option>
+                <option value="طب نساء وتوليد">طب نساء وتوليد</option>
+                <option value="طب جلدية">طب جلدية</option>
+                <option value="طب نفسي">طب نفسي</option>
+                <option value="طب عظام">طب عظام</option>
+                <option value="طب باطنة">طب باطنة</option>
+                <option value="طب جراحة">طب جراحة</option>
+                <option value="طب أنف وأذن وحنجرة">طب أنف وأذن وحنجرة</option>
+                <option value="طب مخ وأعصاب">طب مخ وأعصاب</option>
+                <option value="طب أشعة">طب أشعة</option>
+                <option value="طب مختبرات">طب مختبرات</option>
+                <option value="طب صيدلة">طب صيدلة</option>
+                <option value="طب تمريض">طب تمريض</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+            <div class="mb-3" id="customSpecializationField" style="display: none;">
+              <label class="form-label">تخصص مخصص *</label>
+              <input type="text" class="form-control" id="newUserCustomSpecialization" placeholder="أدخل التخصص المخصص...">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onclick="saveNewUser()">
+            <i class="fas fa-save"></i> حفظ المستخدم
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Change Modal -->
+  <div class="modal fade" id="passwordChangeModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">⚠️ تغيير كلمة المرور مطلوب</h5>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-warning">
+            <strong>تنبيه أمني:</strong> أنت تستخدم كلمة مرور افتراضية. يجب تغييرها قبل المتابعة لضمان أمان حسابك.
+          </div>
+          <form id="passwordChangeForm">
+            <div class="mb-3">
+              <label class="form-label">كلمة المرور الجديدة *</label>
+              <input type="password" class="form-control" id="newPassword" required minlength="6">
+              <div class="form-text">يجب أن تحتوي على 6 أحرف على الأقل</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">تأكيد كلمة المرور *</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onclick="changeDefaultPassword()">
+            <i class="fas fa-save"></i> تغيير كلمة المرور
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Patients Modal -->
+  <div class="modal fade" id="allPatientsModal" tabindex="-1" aria-labelledby="allPatientsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="allPatientsModalLabel">
+            <i class="fas fa-user-injured"></i> <span data-translate="allPatientsInClinic">جميع المرضى في العيادة</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Search and Filter Section -->
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" class="form-control" id="patientSearchInput" data-translate-placeholder="searchPatientByName" placeholder="البحث عن مريض بالاسم..." onkeyup="filterPatients()">
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="doctorFilterSelect" onchange="filterPatients()">
+                <option value="" data-translate="allDoctors">جميع الأطباء</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="statusFilterSelect" onchange="filterPatients()">
+                <option value="" data-translate="allStatuses">جميع الحالات</option>
+                <option value="active" data-translate="active">نشط</option>
+                <option value="completed" data-translate="completed">مكتمل</option>
+                <option value="pending" data-translate="pending">في انتظار الدفع</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Statistics Row -->
+          <div class="row mb-3">
+            <div class="col-md-3">
+              <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                  <h6 data-translate="totalPatients">إجمالي المرضى</h6>
+                  <h4 id="totalPatientsCount">0</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                  <h6 data-translate="completedPayments">مكتمل الدفع</h6>
+                  <h4 id="completedPatientsCount">0</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                  <h6 data-translate="pendingPayments">في انتظار الدفع</h6>
+                  <h4 id="pendingPatientsCount">0</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                  <h6 data-translate="totalRevenue">إجمالي الإيرادات</h6>
+                  <h4 id="totalRevenueAmount">0</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patients List -->
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th data-translate="patientName">اسم المريض</th>
+                  <th data-translate="patientPhone">رقم الهاتف</th>
+                  <th data-translate="responsibleDoctor">الطبيب المسؤول</th>
+                  <th data-translate="totalCost">التكلفة الإجمالية</th>
+                  <th data-translate="totalPaid">المدفوع</th>
+                  <th data-translate="remaining">المتبقي</th>
+                  <th data-translate="status">الحالة</th>
+                  <th data-translate="actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="allPatientsTableBody">
+                <!-- Patients will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-times"></i> <span data-translate="close">إغلاق</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="exportPatientsList()">
+            <i class="fas fa-download"></i> <span data-translate="exportList">تصدير القائمة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="calendar-sync.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script src="electron-input-fix.js"></script>
+  <script src="language-manager.js"></script>
+  
+  <!-- Dual-Option System Scripts -->
+  <script src="dual-option-manager.js"></script>
+  <script src="initial-setup-modal.js"></script>
+  <script src="license-code-generator.js"></script>
+  <script src="license-loader.js"></script>
+  <script src="dual-option-integration.js"></script>
+  
+  <!-- Ads System -->
+  <script src="ads-system.js"></script>
+  <!-- Ads Monetization Setup -->
+  <script src="setup-ads-monetization.js"></script>
+  
+  <script>
+    console.log('🚀 Starting start-menu initialization...');
+
+    // Display current user info
+    function displayCurrentUser() {
+      try {
+        console.log('👤 Displaying current user info...');
+        
+        if (!window.authManager) {
+          console.error('❌ Auth manager not available');
+          return;
+        }
+        
+        const userInfo = window.authManager.getUserDisplayInfo();
+        if (userInfo) {
+          const userInfoDiv = document.getElementById('userInfo');
+          const logoutBtn = document.getElementById('logoutBtn');
+          
+          if (userInfoDiv) {
+            userInfoDiv.innerHTML = `
+              <small class="text-muted">
+                ${userInfo.roleIcon} ${userInfo.roleText}<br>
+                <strong>${userInfo.username}</strong>
+              </small>
+            `;
+            userInfoDiv.style.display = 'block';
+            console.log('✅ User info displayed:', userInfo);
+          } else {
+            console.warn('⚠️ User info div not found');
+          }
+          
+          if (logoutBtn) {
+            logoutBtn.style.display = 'inline-block';
+            console.log('✅ Logout button displayed');
+          } else {
+            console.warn('⚠️ Logout button not found');
+          }
+        } else {
+          console.log('ℹ️ No user info available');
+          // Hide user info and logout button if no user
+          const userInfoDiv = document.getElementById('userInfo');
+          const logoutBtn = document.getElementById('logoutBtn');
+          
+          if (userInfoDiv) userInfoDiv.style.display = 'none';
+          if (logoutBtn) logoutBtn.style.display = 'none';
+        }
+      } catch (error) {
+        console.error('❌ Error displaying current user:', error);
+      }
+    }
+
+    // Logout function
+    function logoutUser() {
+      if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+        window.authManager.logout();
+      }
+    }
+
+    // Initialize dual-option system
+    function initializeDualOptionSystem() {
+      console.log('🔧 Initializing dual-option system...');
+      
+      // Check if dual-option system is already initialized
+      if (window.dualOptionManager) {
+        console.log('✅ Dual-option manager already initialized');
+        
+        // Check if this is the first time or if user needs to choose a plan
+        const currentMode = window.dualOptionManager.getCurrentMode();
+        console.log('Current mode:', currentMode);
+        
+        // Update subscription status button
+        updateSubscriptionStatusButton();
+        
+        // Always show the initial setup modal if user hasn't completed setup
+        if (!localStorage.getItem('durrah_initial_setup_completed')) {
+          console.log('🎯 Showing initial setup modal for new user');
+          setTimeout(() => {
+            if (window.initialSetupModal) {
+              window.initialSetupModal.showInitialSetupModal();
+            } else {
+              console.warn('⚠️ Initial setup modal not available');
+            }
+          }, 1000);
+        } else {
+          // Check if user is in trial mode and trial has expired
+          if (currentMode.mode === 'trial') {
+            const trialStart = localStorage.getItem('durrah_trial_start');
+            if (trialStart) {
+              const trialDays = 30;
+              const trialEnd = new Date(trialStart);
+              trialEnd.setDate(trialEnd.getDate() + trialDays);
+              
+              if (new Date() > trialEnd) {
+                console.log('⚠️ Trial expired, showing trial expired modal');
+                setTimeout(() => {
+                  if (window.dualOptionManager) {
+                    window.dualOptionManager.showTrialExpiredModal();
+                  }
+                }, 1000);
+              }
+            }
+          }
+          
+          // If user is in ad-supported mode, check if they want to upgrade
+          if (currentMode.mode === 'ad_supported') {
+            console.log('📊 User is in ad-supported mode');
+            // You can add upgrade prompts here if needed
+          }
+          
+          // If user is in premium mode, everything is good
+          if (currentMode.isPremium) {
+            console.log('⭐ User is in premium mode');
+          }
+        }
+      } else {
+        console.warn('⚠️ Dual-option manager not available');
+      }
+    }
+
+    // Initialize page when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('📋 DOM Content Loaded - Initializing page...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+        
+        // Set HTML direction and language based on current language
+        const currentLang = window.languageManager.getCurrentLanguage();
+        const htmlElement = document.getElementById('mainHtml');
+        const bootstrapCSS = document.getElementById('bootstrapCSS');
+        
+        if (htmlElement) {
+          if (currentLang === 'en') {
+            htmlElement.setAttribute('lang', 'en');
+            htmlElement.setAttribute('dir', 'ltr');
+            document.body.style.direction = 'ltr';
+            document.body.style.textAlign = 'left';
+            // Switch to LTR Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+            }
+          } else {
+            htmlElement.setAttribute('lang', 'ar');
+            htmlElement.setAttribute('dir', 'rtl');
+            document.body.style.direction = 'rtl';
+            document.body.style.textAlign = 'right';
+            // Switch to RTL Bootstrap
+            if (bootstrapCSS) {
+              bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+            }
+          }
+        }
+      }
+      
+      // Check if this is first-time setup
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFirstSetup = urlParams.get('firstSetup') === 'true';
+      
+      if (isFirstSetup) {
+        console.log('🚀 First-time setup mode');
+        handleFirstTimeSetup();
+        return;
+      }
+      
+      // Check if we're in logout process
+      if (sessionStorage.getItem('isLoggingOut') === 'true') {
+        console.log('🚪 Logout in progress, skipping auth check');
+        return;
+      }
+      
+      // Normal authentication flow
+      if (!window.authManager.requireAuth(['admin'])) {
+        return; // Will redirect to login
+      }
+      
+      // Check if password change is required
+      if (checkPasswordChangeRequired()) {
+        return; // Stop initialization until password is changed
+      }
+      
+      // Initialize user management
+      window.authManager.initializeUserManagement();
+      
+      // Add user info to header - ensure this is called after authentication
+      setTimeout(() => {
+        displayCurrentUser();
+      }, 100);
+      
+      // Initialize page with delay to ensure all dependencies are loaded
+      setTimeout(() => {
+        initializePage();
+      }, 200);
+      
+      // Initialize dual-option system
+      initializeDualOptionSystem();
+      
+      // Update membership status display
+      setTimeout(() => {
+        updateMembershipStatus();
+      }, 300);
+      
+      // Calendar filter event listeners
+      setupCalendarEventListeners();
+      
+      // Initialize calendar sync system
+      if (window.calendarSync) {
+        console.log('✅ Calendar sync system available');
+        // Auto-sync calendars after a short delay to ensure all systems are loaded
+        setTimeout(() => {
+          if (typeof syncWithOtherCalendars === 'function') {
+            console.log('🔄 Auto-syncing calendars on page load...');
+            syncWithOtherCalendars();
+          }
+        }, 2000);
+      } else {
+        console.warn('⚠️ Calendar sync system not available');
+      }
+      
+      // Add visibility change listener to refresh clinic name when returning to the page
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) {
+          // Page became visible, refresh clinic name
+          setTimeout(() => {
+            refreshClinicName();
+          }, 100);
+        }
+      });
+      
+      // Add user type change listener for specialization field
+      const userRoleSelect = document.getElementById('newUserRole');
+      if (userRoleSelect) {
+        userRoleSelect.addEventListener('change', function() {
+          const specializationField = document.getElementById('specializationField');
+          const customSpecializationField = document.getElementById('customSpecializationField');
+          
+          if (this.value === 'doctor') {
+            specializationField.style.display = 'block';
+            document.getElementById('newUserSpecialization').required = true;
+          } else {
+            specializationField.style.display = 'none';
+            customSpecializationField.style.display = 'none';
+            document.getElementById('newUserSpecialization').required = false;
+            document.getElementById('newUserCustomSpecialization').required = false;
+          }
+        });
+      }
+      
+      // Add specialization dropdown change listener
+      const specializationSelect = document.getElementById('newUserSpecialization');
+      if (specializationSelect) {
+        specializationSelect.addEventListener('change', function() {
+          const customSpecializationField = document.getElementById('customSpecializationField');
+          if (this.value === 'أخرى') {
+            customSpecializationField.style.display = 'block';
+            document.getElementById('newUserCustomSpecialization').required = true;
+          } else {
+            customSpecializationField.style.display = 'none';
+            document.getElementById('newUserCustomSpecialization').required = false;
+          }
+        });
+      }
+      
+      // Listen for language changes
+        document.addEventListener('languageChanged', function() {
+          const currentLang = window.languageManager.getCurrentLanguage();
+          const htmlElement = document.getElementById('mainHtml');
+          const bootstrapCSS = document.getElementById('bootstrapCSS');
+          
+          if (htmlElement) {
+            if (currentLang === 'en') {
+              htmlElement.setAttribute('lang', 'en');
+              htmlElement.setAttribute('dir', 'ltr');
+              document.body.style.direction = 'ltr';
+              document.body.style.textAlign = 'left';
+              // Switch to LTR Bootstrap
+              if (bootstrapCSS) {
+                bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
+              }
+            } else {
+              htmlElement.setAttribute('lang', 'ar');
+              htmlElement.setAttribute('dir', 'rtl');
+              document.body.style.direction = 'rtl';
+              document.body.style.textAlign = 'right';
+              // Switch to RTL Bootstrap
+              if (bootstrapCSS) {
+                bootstrapCSS.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css';
+              }
+            }
+          }
+          
+          // Update subscription status button when language changes
+          updateSubscriptionStatusButton();
+        });
+    });
+
+    // Initialize page
+    function initializePage() {
+      console.log('🔧 Running page initialization...');
+      try {
+        // Check if returning from settings and refresh clinic name
+        if (sessionStorage.getItem('returningFromSettings') === 'true') {
+          console.log('🔄 Returning from settings - refreshing clinic name...');
+          refreshClinicName();
+          // Clear the flag
+          sessionStorage.removeItem('returningFromSettings');
+        }
+        
+        // Load clinic settings with timeout
+        setTimeout(() => {
+          try {
+            loadClinicSettings();
+            // Also refresh clinic name specifically to ensure it's up to date
+            refreshClinicName();
+          } catch (error) {
+            console.error('❌ Error loading clinic settings:', error);
+            // Set default clinic name if there's an error
+            const clinicNameElement = document.getElementById('clinicName');
+            if (clinicNameElement) {
+              clinicNameElement.textContent = 'عيادات الدرة';
+            }
+          }
+        }, 100);
+        
+        // Update date and time
+        updateDateTime();
+        
+        // Update clinic status
+        updateClinicStatus();
+        
+        // Calculate statistics with delay to ensure data is loaded
+        setTimeout(() => {
+          try {
+            // Check if doctorDataManager is available, if not, retry after a short delay
+            if (!window.doctorDataManager) {
+              console.log('⏳ DoctorDataManager not ready, retrying in 500ms...');
+              setTimeout(() => {
+                calculateStats();
+              }, 500);
+            } else {
+              calculateStats();
+            }
+          } catch (error) {
+            console.error('❌ Error calculating stats:', error);
+          }
+        }, 200);
+        
+        // Update subscription status button
+        updateSubscriptionStatusButton();
+        
+        // Update time every second
+        setInterval(updateDateTime, 1000);
+        
+        // Update status every minute
+        setInterval(updateClinicStatus, 60000);
+        
+        // Update stats every 5 minutes
+        setInterval(calculateStats, 300000);
+        
+        // Initialize automatic calendar sync
+        initializeAutomaticCalendarSync();
+        
+        console.log('✅ Page initialization completed successfully');
+      } catch (error) {
+        console.error('❌ Error during page initialization:', error);
+        // Set default clinic name if there's an error
+        const clinicNameElement = document.getElementById('clinicName');
+        if (clinicNameElement) {
+          clinicNameElement.textContent = 'عيادات الدرة';
+        }
+      }
+    }
+
+    // Update subscription status button
+    function updateSubscriptionStatusButton() {
+      const button = document.getElementById('subscriptionStatusBtn');
+      if (!button || !window.dualOptionManager) return;
+
+      const currentMode = window.dualOptionManager.getCurrentMode();
+      const icon = button.querySelector('.action-icon');
+      const text = button.querySelector('span:last-child');
+      
+      // Get language-aware text
+      const getText = (key, fallback) => window.languageManager ? window.languageManager.getText(key) : fallback;
+      
+      if (currentMode.isPremium) {
+        icon.textContent = '⭐';
+        text.textContent = getText('subscriptionStatus', 'حالة الاشتراك');
+        button.classList.remove('btn-warning', 'btn-info');
+        button.classList.add('btn-success');
+      } else if (currentMode.mode === 'ad_supported') {
+        icon.textContent = '📊';
+        text.textContent = getText('subscriptionStatus', 'حالة الاشتراك');
+        button.classList.remove('btn-success', 'btn-info');
+        button.classList.add('btn-warning');
+      } else if (currentMode.mode === 'trial') {
+        icon.textContent = '🆓';
+        text.textContent = getText('subscriptionStatus', 'حالة الاشتراك');
+        button.classList.remove('btn-success', 'btn-warning');
+        button.classList.add('btn-info');
+      }
+    }
+
+    // Load clinic settings and update display
+    function loadClinicSettings() {
+      try {
+        console.log('🏥 Loading clinic settings...');
+        
+        // Get clinic info from settings with fallback
+        let clinicInfo;
+        if (typeof getClinicInfo === 'function') {
+          clinicInfo = getClinicInfo();
+          console.log('✅ Clinic info loaded from getClinicInfo function:', clinicInfo);
+        } else {
+          // Fallback if getClinicInfo is not available
+          clinicInfo = {
+            name: localStorage.getItem('clinicName') || 'عيادات الدرة',
+            phone: localStorage.getItem('clinicPhone') || '+966-XX-XXXXXXX',
+            email: localStorage.getItem('clinicEmail') || 'info@clinic.com',
+            address: localStorage.getItem('clinicAddress') || 'عنوان العيادة',
+            description: localStorage.getItem('clinicDescription') || 'وصف العيادة',
+            logo: localStorage.getItem('clinicLogo') || null
+          };
+          console.log('✅ Clinic info loaded from localStorage fallback:', clinicInfo);
+        }
+        
+        // Update clinic name display
+        const clinicNameElement = document.getElementById('clinicName');
+        if (clinicNameElement) {
+          const clinicName = clinicInfo.name || clinicInfo?.name || 'عيادات الدرة';
+          clinicNameElement.textContent = clinicName;
+          console.log('✅ Clinic name updated:', clinicName);
+        } else {
+          console.warn('⚠️ Clinic name element not found');
+        }
+        
+        // Update clinic logo
+        if (clinicInfo.logo) {
+          const logoElement = document.getElementById('clinicLogo');
+          if (logoElement) {
+            logoElement.src = clinicInfo.logo;
+            logoElement.style.display = 'inline-block';
+            console.log('✅ Clinic logo updated:', clinicInfo.logo);
+          }
+        }
+        
+        // Update page title
+        if (document.title.includes('عيادات الدرة')) {
+          const clinicName = clinicInfo.name || clinicInfo?.name || 'عيادات الدرة';
+          document.title = document.title.replace('عيادات الدرة', clinicName);
+          console.log('✅ Page title updated:', document.title);
+        }
+        
+        console.log('✅ Clinic settings loaded successfully');
+      } catch (error) {
+        console.error('❌ Error loading clinic settings:', error);
+        // Set default clinic name if there's an error
+        const clinicNameElement = document.getElementById('clinicName');
+        if (clinicNameElement) {
+          clinicNameElement.textContent = 'عيادات الدرة';
+          console.log('✅ Default clinic name set due to error');
+        }
+      }
+    }
+
+    // Refresh clinic name specifically (for when returning from settings)
+    function refreshClinicName() {
+      try {
+        console.log('🔄 Refreshing clinic name...');
+        
+        // Try to get clinic name from multiple sources
+        let clinicName = null;
+        
+        // Method 1: Try getClinicInfo function first
+        if (typeof getClinicInfo === 'function') {
+          try {
+            const clinicInfo = getClinicInfo();
+            clinicName = clinicInfo.name || clinicInfo?.name;
+            console.log('✅ Got clinic name from getClinicInfo:', clinicName);
+          } catch (error) {
+            console.warn('⚠️ Error getting clinic info from function:', error);
+          }
+        }
+        
+        // Method 2: Fallback to localStorage
+        if (!clinicName) {
+          clinicName = localStorage.getItem('clinicName');
+          console.log('✅ Got clinic name from localStorage:', clinicName);
+        }
+        
+        // Method 3: Default fallback
+        if (!clinicName) {
+          clinicName = 'عيادات الدرة';
+          console.log('✅ Using default clinic name:', clinicName);
+        }
+        
+        const clinicNameElement = document.getElementById('clinicName');
+        if (clinicNameElement) {
+          clinicNameElement.textContent = clinicName;
+          console.log('✅ Clinic name refreshed successfully:', clinicName);
+        } else {
+          console.warn('⚠️ Clinic name element not found during refresh');
+        }
+      } catch (error) {
+        console.error('❌ Error refreshing clinic name:', error);
+        // Set default clinic name if there's an error
+        const clinicNameElement = document.getElementById('clinicName');
+        if (clinicNameElement) {
+          clinicNameElement.textContent = 'عيادات الدرة';
+        }
+      }
+    }
+
+    // Update date and time
+    function updateDateTime() {
+      try {
+        const now = new Date();
+        const dateOptions = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        };
+        const timeOptions = { 
+          hour: '2-digit', 
+          minute: '2-digit', 
+          second: '2-digit' 
+        };
+        
+        const dateStr = window.dateFormatUtils ? window.dateFormatUtils.formatDate(now, dateOptions) : now.toLocaleDateString('ar-EG', { ...dateOptions, calendar: 'gregory' });
+        const timeStr = window.dateFormatUtils ? window.dateFormatUtils.formatTime(now, timeOptions) : now.toLocaleTimeString('ar-EG', timeOptions);
+        
+        const dateTimeElement = document.getElementById('currentDateTime');
+        if (dateTimeElement) {
+          dateTimeElement.innerHTML = `<strong>📅 ${dateStr}</strong><br><strong>🕐 ${timeStr}</strong>`;
+        } else {
+          console.warn('⚠️ currentDateTime element not found');
+        }
+      } catch (error) {
+        console.error('❌ Error updating date and time:', error);
+        const dateTimeElement = document.getElementById('currentDateTime');
+        if (dateTimeElement) {
+          dateTimeElement.innerHTML = '<strong>📅 جاري التحميل...</strong>';
+        }
+      }
+    }
+
+    // Update clinic status based on working hours from settings
+    function updateClinicStatus() {
+      try {
+        const now = new Date();
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        const currentTime = `${String(currentHour).padStart(2, '0')}:${String(currentMinute).padStart(2, '0')}`;
+        const day = now.getDay(); // 0 = Sunday, 6 = Saturday
+        
+        // Get working hours from clinic settings
+        let workingHours;
+        try {
+          workingHours = typeof getWorkingHours === 'function' ? getWorkingHours() : {};
+        } catch (error) {
+          console.error('❌ Error getting working hours:', error);
+          workingHours = {};
+        }
+        
+        const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+        const currentDayName = dayNames[day];
+        const todayHours = workingHours[currentDayName];
+        
+        let isOpen = false;
+        
+        if (todayHours && !todayHours.closed) {
+          const openTime = todayHours.open;
+          const closeTime = todayHours.close;
+          
+          // Convert times to minutes for comparison
+          const currentMinutes = currentHour * 60 + currentMinute;
+          const openMinutes = parseInt(openTime.split(':')[0]) * 60 + parseInt(openTime.split(':')[1]);
+          const closeMinutes = parseInt(closeTime.split(':')[0]) * 60 + parseInt(closeTime.split(':')[1]);
+          
+          isOpen = currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+        }
+        
+        const statusElement = document.getElementById('clinicStatus');
+        const statusTextElement = document.getElementById('statusText');
+        
+        if (statusElement && statusTextElement) {
+          if (isOpen) {
+            statusElement.className = 'status-indicator status-open';
+            statusTextElement.textContent = '🟢 مفتوح';
+          } else {
+            statusElement.className = 'status-indicator status-closed';
+            statusTextElement.textContent = '🔴 مغلق';
+          }
+        } else {
+          console.warn('⚠️ Status elements not found');
+        }
+        
+        console.log('🏥 Clinic status check:', {
+          currentTime,
+          currentDay: currentDayName,
+          todayHours,
+          isOpen
+        });
+      } catch (error) {
+        console.error('❌ Error updating clinic status:', error);
+        const statusElement = document.getElementById('clinicStatus');
+        const statusTextElement = document.getElementById('statusText');
+        
+        if (statusElement && statusTextElement) {
+          statusElement.className = 'status-indicator status-closed';
+          statusTextElement.textContent = '🔴 غير محدد';
+        }
+      }
+    }
+
+
+
+    // Calculate and display statistics using doctor-data-utils
+    function calculateStats() {
+      console.log('📊 Calculating statistics using doctor-data-utils...');
+      
+      try {
+        // Check if doctor data manager is available
+        if (!window.doctorDataManager) {
+          console.error('❌ Doctor Data Manager not loaded');
+          // Set default values
+          document.getElementById('totalDoctors').textContent = '0';
+          document.getElementById('totalPatients').textContent = '0';
+          document.getElementById('todayAppointments').textContent = '0';
+          document.getElementById('totalRevenue').textContent = window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(0) : '0.00 ج.م';
+          
+          // Show error in activity list
+          const activityList = document.getElementById('recentActivityList');
+          if (activityList) {
+            activityList.innerHTML = '<div class="no-activity">خطأ في تحميل البيانات - نظام إدارة البيانات غير متاح</div>';
+          }
+          return;
+        }
+        
+        // Initialize the doctor data manager if not already done
+        if (typeof window.doctorDataManager.initialize === 'function') {
+          window.doctorDataManager.initialize();
+        }
+        
+        // Get all data using the new system with error handling
+        let doctors = [];
+        let allPatients = [];
+        let allAppointments = [];
+        let allPayments = [];
+        
+        try {
+          doctors = window.doctorDataManager.getAllDoctors() || [];
+        } catch (error) {
+          console.error('❌ Error loading doctors:', error);
+          doctors = [];
+        }
+        
+        try {
+          allPatients = window.doctorDataManager.getAllPatients() || [];
+        } catch (error) {
+          console.error('❌ Error loading patients:', error);
+          allPatients = [];
+        }
+        
+        try {
+          allAppointments = window.doctorDataManager.getAllAppointments() || [];
+        } catch (error) {
+          console.error('❌ Error loading appointments:', error);
+          allAppointments = [];
+        }
+        
+        try {
+          allPayments = window.doctorDataManager.getAllPayments() || [];
+        } catch (error) {
+          console.error('❌ Error loading payments:', error);
+          allPayments = [];
+        }
+        
+        console.log('📊 Data loaded:', {
+          doctors: doctors.length,
+          patients: allPatients.length,
+          appointments: allAppointments.length,
+          payments: allPayments.length
+        });
+        
+        // Calculate statistics
+        const totalDoctors = doctors.length;
+        const totalPatients = allPatients.length;
+        const todayAppointments = window.doctorDataManager.calculateTodayAppointments ? 
+          window.doctorDataManager.calculateTodayAppointments(allAppointments) : 0;
+        const totalRevenue = allPayments.reduce((sum, payment) => sum + (parseFloat(payment.amount) || 0), 0);
+        
+        // Build activity list
+        let allActivities = [];
+        
+        // Add payment activities
+        allPayments.forEach(payment => {
+          const doctor = doctors.find(d => d.id == payment.doctorId);
+          const doctorName = doctor ? doctor.name : (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد');
+          
+          allActivities.push({
+            type: 'payment',
+            text: `${window.languageManager ? window.languageManager.getText('paymentActivity') : 'دفع'}: ${payment.patientName} - ${window.currencyManager ? 
+              window.currencyManager.formatAmount(payment.amount) : payment.amount + ' ج.م'} (${doctorName})`,
+            date: payment.date,
+            time: new Date(payment.date).getTime()
+          });
+        });
+        
+        // Add appointment activities
+        allAppointments.forEach(appointment => {
+          const doctor = doctors.find(d => d.id == appointment.doctorId);
+          const doctorName = doctor ? doctor.name : (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد');
+          
+          allActivities.push({
+            type: 'appointment',
+            text: `${window.languageManager ? window.languageManager.getText('appointmentActivity') : 'موعد'}: ${appointment.patientName} مع ${doctorName}`,
+            date: appointment.date,
+            time: new Date(appointment.date).getTime()
+          });
+        });
+        
+        // Add patient creation activities
+        allPatients.forEach(patient => {
+          const doctor = doctors.find(d => d.id == patient.doctorId);
+          const doctorName = doctor ? doctor.name : (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد');
+          
+          if (patient.createdAt) {
+            allActivities.push({
+              type: 'patient',
+              text: `${window.languageManager ? window.languageManager.getText('addNewPatient') : 'إضافة مريض جديد'}: ${patient.name} (${doctorName})`,
+              date: patient.createdAt.split('T')[0],
+              time: new Date(patient.createdAt).getTime()
+            });
+          }
+        });
+        
+        // Sort activities by time (newest first)
+        allActivities.sort((a, b) => b.time - a.time);
+        
+        // Update statistics display with error handling
+        const totalDoctorsElement = document.getElementById('totalDoctors');
+        const totalPatientsElement = document.getElementById('totalPatients');
+        const todayAppointmentsElement = document.getElementById('todayAppointments');
+        const totalRevenueElement = document.getElementById('totalRevenue');
+        
+        if (totalDoctorsElement) totalDoctorsElement.textContent = totalDoctors;
+        if (totalPatientsElement) totalPatientsElement.textContent = totalPatients;
+        if (todayAppointmentsElement) todayAppointmentsElement.textContent = todayAppointments;
+        if (totalRevenueElement) {
+          totalRevenueElement.textContent = window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toFixed(2) + ' ج.م';
+        }
+        
+        // Update statistics labels to follow language
+        if (window.languageManager && typeof window.languageManager.updatePageLanguage === 'function') {
+            window.languageManager.updatePageLanguage();
+        }
+        
+        console.log('📊 Statistics updated:', {
+          doctors: doctors.length,
+          patients: totalPatients,
+          todayAppointments: todayAppointments,
+          revenue: totalRevenue.toFixed(2)
+        });
+        
+        // Update recent activity
+        updateRecentActivity(allActivities);
+        
+      } catch (error) {
+        console.error('❌ Error calculating statistics:', error);
+        
+        // Set default values on error
+        const totalDoctorsElement = document.getElementById('totalDoctors');
+        const totalPatientsElement = document.getElementById('totalPatients');
+        const todayAppointmentsElement = document.getElementById('todayAppointments');
+        const totalRevenueElement = document.getElementById('totalRevenue');
+        
+        if (totalDoctorsElement) totalDoctorsElement.textContent = '0';
+        if (totalPatientsElement) totalPatientsElement.textContent = '0';
+        if (todayAppointmentsElement) todayAppointmentsElement.textContent = '0';
+        if (totalRevenueElement) {
+          totalRevenueElement.textContent = window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(0) : '0.00 ج.م';
+        }
+        
+        // Show error in activity list
+        const activityList = document.getElementById('recentActivityList');
+        if (activityList) {
+          activityList.innerHTML = '<div class="no-activity">خطأ في تحميل الإحصائيات</div>';
+        }
+      }
+    }
+
+    function updateRecentActivity(allActivities) {
+      const activityList = document.getElementById('recentActivityList');
+      
+      if (allActivities.length === 0) {
+        activityList.innerHTML = '<div class="no-activity">لا يوجد نشاط حديث</div>';
+        return;
+      }
+      
+      // Sort activities by time (most recent first)
+      allActivities.sort((a, b) => b.time - a.time);
+      
+      // Get last 5 activities
+      const recentActivities = allActivities.slice(0, 5);
+      
+      let activityHTML = '';
+      recentActivities.forEach(activity => {
+        const icon = getActivityIcon(activity.type);
+        const timeAgo = getTimeAgo(activity.time);
+        
+        activityHTML += `
+          <div class="activity-item">
+            <span class="activity-icon">${icon}</span>
+            <div class="activity-text">${activity.text}</div>
+            <div class="activity-time">${timeAgo}</div>
+          </div>
+        `;
+      });
+      
+      activityList.innerHTML = activityHTML;
+    }
+
+    function getActivityIcon(type) {
+      switch(type) {
+        case 'payment': return '💰';
+        case 'appointment': return '📅';
+        case 'patient': return '👤';
+        case 'invoice': return '📄';
+        default: return '📝';
+      }
+    }
+
+    function getTimeAgo(timestamp) {
+      const now = new Date().getTime();
+      const diff = now - timestamp;
+      
+      const minutes = Math.floor(diff / (1000 * 60));
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      
+      if (window.languageManager && window.languageManager.getCurrentLanguage() === 'en') {
+        if (minutes < 60) {
+          return `${minutes} minutes ago`;
+        } else if (hours < 24) {
+          return `${hours} hours ago`;
+        } else {
+          return `${days} days ago`;
+        }
+      } else {
+        if (minutes < 60) {
+          return `منذ ${minutes} دقيقة`;
+        } else if (hours < 24) {
+          return `منذ ${hours} ساعة`;
+        } else {
+          return `منذ ${days} يوم`;
+        }
+      }
+    }
+
+    function refreshStats() {
+      console.log('🔄 Refreshing statistics...');
+      calculateStats();
+      
+      // Add visual feedback
+      const refreshBtn = document.querySelector('.refresh-btn');
+      refreshBtn.style.transform = 'rotate(360deg)';
+      setTimeout(() => {
+        refreshBtn.style.transform = 'rotate(0deg)';
+      }, 500);
+    }
+
+    // Calendar Functions using doctor-data-utils
+    function openCalendar() {
+      console.log('🔍 Opening calendar modal...');
+      
+      const modalElement = document.getElementById('calendarModal');
+      if (!modalElement) {
+        console.error('❌ Calendar modal element not found!');
+        alert('خطأ: لم يتم العثور على نافذة التقويم');
+        return;
+      }
+      
+      try {
+        // Initialize doctor data manager if needed
+        if (!window.doctorDataManager) {
+          console.error('❌ Doctor Data Manager not loaded');
+          alert('خطأ: نظام إدارة البيانات غير متاح');
+          return;
+        }
+        
+        // Initialize the doctor data manager
+        window.doctorDataManager.initialize();
+        
+        // Populate doctor filter first
+        populateDoctorFilter();
+        
+        // Populate appointment form dropdowns
+        populateAppointmentForm();
+        
+        // Show the modal
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+        
+        // Initialize calendar after modal is shown
+        setTimeout(() => {
+          initializeCalendar();
+        }, 100);
+        
+        console.log('✅ Calendar modal opened successfully');
+      } catch (error) {
+        console.error('❌ Error opening calendar modal:', error);
+        alert('خطأ في فتح نافذة التقويم: ' + error.message);
+      }
+    }
+
+    // Custom Calendar Variables
+    let currentDate = new Date();
+    let currentMonth = currentDate.getMonth();
+    let currentYear = currentDate.getFullYear();
+    let appointments = [];
+
+    function initializeCalendar() {
+      console.log('🔍 Initializing custom calendar...');
+      
+      try {
+        // Load appointments
+        loadAppointments();
+        
+        // Generate calendar
+        generateCalendar();
+        
+        // Update appointments list
+        updateAppointmentsList();
+        
+        console.log('✅ Custom calendar initialized successfully');
+        
+      } catch (error) {
+        console.error('❌ Error initializing calendar:', error);
+        const calendarEl = document.getElementById('calendarDays');
+        if (calendarEl) {
+          calendarEl.innerHTML = '<div class="alert alert-warning text-center">لا يمكن تحميل التقويم حالياً</div>';
+        }
+      }
+    }
+
+    function generateCalendar() {
+      const calendarDays = document.getElementById('calendarDays');
+      const calendarTitle = document.getElementById('calendarTitle');
+      
+      if (!calendarDays || !calendarTitle) return;
+      
+      // Update title
+      const monthNames = [
+        'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+        'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+      ];
+      calendarTitle.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+      
+      // Clear calendar
+      calendarDays.innerHTML = '';
+      
+      // Get first day of month and calculate start date for grid
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const lastDay = new Date(currentMonth + 1, 0);
+      
+      // Calculate the start date (first day of the week that contains the first day of month)
+      // In Arabic calendar, week starts with Sunday (0)
+      const firstDayOfWeek = firstDay.getDay(); // 0 = Sunday, 1 = Monday, etc.
+      const startDate = new Date(firstDay);
+      startDate.setDate(startDate.getDate() - firstDayOfWeek);
+      
+      // Generate calendar grid (6 weeks × 7 days = 42 cells)
+      for (let i = 0; i < 42; i++) {
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + i);
+        
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        
+        // Check if it's today
+        const today = new Date();
+        if (date.toDateString() === today.toDateString()) {
+          dayElement.classList.add('today');
+        }
+        
+        // Check if it's other month
+        if (date.getMonth() !== currentMonth) {
+          dayElement.classList.add('other-month');
+        }
+        
+        // Check if it has appointments - use YYYY-MM-DD format
+        const dateStr = date.getFullYear() + '-' + 
+                       String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                       String(date.getDate()).padStart(2, '0');
+        
+        console.log(`Checking date: ${dateStr} for appointments`);
+        const dayAppointments = appointments.filter(apt => apt.date === dateStr);
+        if (dayAppointments.length > 0) {
+          dayElement.classList.add('has-appointments');
+          console.log(`Found ${dayAppointments.length} appointments for ${dateStr}`);
+        }
+        
+        // Add day number
+        const dayNumber = document.createElement('div');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = date.getDate();
+        dayElement.appendChild(dayNumber);
+        
+        // Add appointment indicators
+        if (dayAppointments.length > 0) {
+          const indicatorsContainer = document.createElement('div');
+          indicatorsContainer.style.display = 'flex';
+          indicatorsContainer.style.justifyContent = 'center';
+          indicatorsContainer.style.flexWrap = 'wrap';
+          
+          const indicatorCount = Math.min(dayAppointments.length, 3);
+          for (let j = 0; j < indicatorCount; j++) {
+            const indicator = document.createElement('div');
+            indicator.className = 'appointment-indicator';
+            indicatorsContainer.appendChild(indicator);
+          }
+          
+          dayElement.appendChild(indicatorsContainer);
+        }
+        
+        // Add click event
+        dayElement.addEventListener('click', () => {
+          selectDate(dateStr);
+        });
+        
+        // Add double-click event to add appointment
+        dayElement.addEventListener('dblclick', () => {
+          showAddAppointmentModal(dateStr);
+        });
+        
+        calendarDays.appendChild(dayElement);
+      }
+      
+      // After generating the custom calendar, also notify the calendar sync system
+      // This ensures that any FullCalendar instances on other pages are updated
+      if (window.calendarSync && typeof window.calendarSync.refreshAllCalendars === 'function') {
+        console.log('🔄 Notifying calendar sync system after custom calendar generation...');
+        // Use a small delay to ensure the custom calendar is fully rendered
+        setTimeout(() => {
+          window.calendarSync.refreshAllCalendars();
+        }, 100);
+      }
+    }
+
+    function loadAppointments() {
+      try {
+        console.log('🔄 Loading appointments...');
+        
+        if (!window.doctorDataManager) {
+          console.error('❌ Doctor Data Manager not available');
+          appointments = [];
+          return;
+        }
+        
+        // Force reinitialize doctor data manager to ensure latest data
+        try {
+          window.doctorDataManager.initialize();
+          console.log('✅ Doctor data manager initialized');
+        } catch (error) {
+          console.warn('⚠️ Error initializing doctor data manager:', error);
+        }
+        
+        const selectedDoctorId = document.getElementById('calendarDoctorFilter')?.value || null;
+        
+        if (selectedDoctorId) {
+          appointments = window.doctorDataManager.getDoctorAppointments(selectedDoctorId);
+          console.log(`📅 Loaded ${appointments.length} appointments for doctor ${selectedDoctorId}`);
+        } else {
+          appointments = window.doctorDataManager.getAllAppointments();
+          console.log(`📅 Loaded ${appointments.length} appointments for all doctors`);
+        }
+        
+        // Ensure appointments is always an array
+        if (!Array.isArray(appointments)) {
+          console.warn('⚠️ Appointments is not an array, converting...');
+          appointments = [];
+        }
+        
+        console.log(`📅 Total appointments loaded: ${appointments.length}`);
+        
+        // Debug: Log all appointment dates
+        appointments.forEach((apt, index) => {
+          console.log(`Appointment ${index + 1}: ${apt.patientName} - Date: ${apt.date} - Time: ${apt.time}`);
+        });
+        
+      } catch (error) {
+        console.error('❌ Error loading appointments:', error);
+        appointments = [];
+      }
+    }
+
+    function updateAppointmentsList() {
+      const appointmentsList = document.getElementById('appointmentsList');
+      if (!appointmentsList) return;
+      
+      appointmentsList.innerHTML = '';
+      
+      if (appointments.length === 0) {
+        appointmentsList.innerHTML = '<div class="text-center text-muted">لا توجد مواعيد</div>';
+        return;
+      }
+      
+      // Sort appointments by date and time
+      const sortedAppointments = appointments.sort((a, b) => {
+        const dateA = new Date(`${a.date}T${a.time || '00:00'}`);
+        const dateB = new Date(`${b.date}T${b.time || '00:00'}`);
+        return dateA - dateB;
+      });
+      
+      sortedAppointments.forEach(appointment => {
+        const appointmentElement = document.createElement('div');
+        appointmentElement.className = 'appointment-item';
+        appointmentElement.innerHTML = `
+          <div class="appointment-time">${appointment.time || '00:00'}</div>
+          <div class="appointment-patient">${appointment.patientName || 'مريض غير محدد'}</div>
+          <div class="appointment-doctor">${appointment.doctorName || 'طبيب غير محدد'}</div>
+          <div class="appointment-reason">${appointment.reason || 'زيارة عامة'}</div>
+        `;
+        
+        appointmentElement.addEventListener('click', () => {
+          showAppointmentDetails(appointment);
+        });
+        
+        appointmentsList.appendChild(appointmentElement);
+      });
+    }
+
+    function selectDate(dateStr) {
+      console.log('📅 Selected date:', dateStr);
+      // You can add functionality here to show appointments for the selected date
+      const dayAppointments = appointments.filter(apt => apt.date === dateStr);
+      if (dayAppointments.length > 0) {
+        alert(`مواعيد ${dateStr}:\n${dayAppointments.map(apt => 
+          `${apt.time || '00:00'} - ${apt.patientName || 'مريض غير محدد'} - ${apt.doctorName || 'طبيب غير محدد'}`
+        ).join('\n')}`);
+      }
+    }
+
+    function showAppointmentDetails(appointment) {
+      const details = `
+التاريخ: ${appointment.date}
+الوقت: ${appointment.time || '00:00'}
+المريض: ${appointment.patientName || 'مريض غير محدد'}
+الطبيب: ${appointment.doctorName || 'طبيب غير محدد'}
+السبب: ${appointment.reason || 'زيارة عامة'}
+الملاحظات: ${appointment.notes || 'لا توجد ملاحظات'}
+      `;
+      
+      if (confirm(`تفاصيل الموعد:\n${details}\n\nهل تريد فتح ملف المريض؟`)) {
+        window.location.href = `profile.html?id=${appointment.patientId}&doctor=${appointment.doctorId}`;
+      }
+    }
+
+    function previousMonth() {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      generateCalendar();
+    }
+
+    function nextMonth() {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      generateCalendar();
+    }
+
+    // Appointment Creation Functions
+    function populateAppointmentForm() {
+      populatePatientDropdown();
+      populateDoctorDropdown();
+      
+      // Add event listener for doctor dropdown change
+      const doctorSelect = document.getElementById('appointmentDoctor');
+      if (doctorSelect) {
+        // Remove existing event listener to prevent duplicates
+        doctorSelect.removeEventListener('change', handleDoctorChange);
+        // Add new event listener
+        doctorSelect.addEventListener('change', handleDoctorChange);
+      }
+    }
+
+    function handleDoctorChange() {
+      const doctorSelect = document.getElementById('appointmentDoctor');
+      const selectedDoctorId = doctorSelect ? doctorSelect.value : null;
+      
+      console.log('👨‍⚕️ Doctor selection changed:', selectedDoctorId);
+      
+      // Repopulate patient dropdown with selected doctor's patients
+      populatePatientDropdown(selectedDoctorId);
+    }
+
+    function populatePatientDropdown(selectedDoctorId = null) {
+      const patientSelect = document.getElementById('appointmentPatient');
+      if (!patientSelect) {
+        console.error('❌ Patient select element not found');
+        return;
+      }
+      
+      // Clear existing options
+      patientSelect.innerHTML = '<option value="">-- اختر المريض --</option>';
+      
+      try {
+        let patients = [];
+        
+        if (selectedDoctorId) {
+          // Get patients for specific doctor
+          patients = window.doctorDataManager.getDoctorPatients(selectedDoctorId);
+          console.log(`📋 Loading patients for doctor ${selectedDoctorId}: ${patients.length} patients`);
+        } else {
+          // Get all patients (for initial load)
+          patients = window.doctorDataManager.getAllPatients();
+          console.log(`📋 Loading all patients: ${patients.length} patients`);
+        }
+        
+        // Add patient options
+        patients.forEach(patient => {
+          const option = document.createElement('option');
+          option.value = patient.id;
+          option.textContent = patient.name;
+          patientSelect.appendChild(option);
+          console.log(`📋 Added patient option: ${patient.name} (ID: ${patient.id})`);
+        });
+        
+        console.log(`📋 Populated patient dropdown with ${patients.length} patients`);
+        
+      } catch (error) {
+        console.error('❌ Error populating patient dropdown:', error);
+      }
+    }
+
+    function populateDoctorDropdown() {
+      const doctorSelect = document.getElementById('appointmentDoctor');
+      if (!doctorSelect) {
+        console.error('❌ Doctor select element not found');
+        return;
+      }
+      
+      // Clear existing options
+      doctorSelect.innerHTML = '<option value="">-- اختر الطبيب --</option>';
+      
+      try {
+        // Get all doctors
+        const allDoctors = window.doctorDataManager.getAllDoctors();
+        console.log('👨‍⚕️ Found doctors:', allDoctors);
+        
+        // Add doctor options
+        allDoctors.forEach(doctor => {
+          const option = document.createElement('option');
+          option.value = doctor.id;
+          option.textContent = doctor.name;
+          doctorSelect.appendChild(option);
+          console.log(`👨‍⚕️ Added doctor option: ${doctor.name} (ID: ${doctor.id})`);
+        });
+        
+        console.log(`👨‍⚕️ Populated doctor dropdown with ${allDoctors.length} doctors`);
+        
+      } catch (error) {
+        console.error('❌ Error populating doctor dropdown:', error);
+      }
+    }
+
+    function createAppointment() {
+      console.log('📅 Creating new appointment...');
+      
+      // Get form values
+      const date = document.getElementById('appointmentDate').value;
+      const time = document.getElementById('appointmentTime').value;
+      const patientId = document.getElementById('appointmentPatient').value;
+      const doctorId = document.getElementById('appointmentDoctor').value;
+      const reason = document.getElementById('appointmentReason').value;
+      const notes = document.getElementById('appointmentNotes').value;
+      
+      // Validation
+      if (!date || !time || !patientId || !doctorId) {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+        return;
+      }
+      
+      // Get patient name
+      let patient = null;
+      if (doctorId) {
+        // Get patient from specific doctor's patients
+        const doctorPatients = window.doctorDataManager.getDoctorPatients(doctorId);
+        patient = doctorPatients.find(p => p.id == patientId);
+      } else {
+        // Fallback to all patients
+        const allPatients = window.doctorDataManager.getAllPatients();
+        patient = allPatients.find(p => p.id == patientId);
+      }
+      
+      if (!patient) {
+        alert('المريض غير موجود');
+        return;
+      }
+      
+      // Get doctor name
+      const allDoctors = window.doctorDataManager.getAllDoctors();
+      const doctor = allDoctors.find(d => d.id == doctorId);
+      if (!doctor) {
+        alert('الطبيب غير موجود');
+        return;
+      }
+      
+      // Create appointment data
+      const appointmentData = {
+        date: date,
+        time: time,
+        patientId: parseInt(patientId),
+        patientName: patient.name,
+        doctorId: doctorId,
+        doctorName: doctor.name,
+        reason: reason || 'زيارة عامة',
+        notes: notes || '',
+        createdAt: new Date().toISOString()
+      };
+      
+      console.log('📋 Appointment data:', appointmentData);
+      
+      try {
+        // Add appointment using doctor data manager
+        const success = window.doctorDataManager.addAppointment(appointmentData);
+        
+        if (success) {
+          alert('✅ تم إضافة الموعد بنجاح!');
+          
+          // Close modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('addAppointmentModal'));
+          modal.hide();
+          
+          // Reset form
+          document.getElementById('addAppointmentForm').reset();
+          
+          // Trigger custom event for appointment creation
+          const appointmentEvent = new CustomEvent('appointmentCreated', {
+            detail: { 
+              timestamp: new Date().toISOString(),
+              appointment: appointmentData
+            }
+          });
+          window.dispatchEvent(appointmentEvent);
+          
+          // Trigger storage event to notify other tabs/pages
+          const storageEvent = new StorageEvent('storage', {
+            key: `appointments_${appointmentData.doctorId}`,
+            newValue: new Date().toISOString(),
+            url: window.location.href
+          });
+          window.dispatchEvent(storageEvent);
+          
+          // Use debounced refresh to prevent loops
+          console.log('🔄 Scheduling calendar refresh after appointment creation...');
+          debouncedRefresh();
+          
+        } else {
+          alert('❌ حدث خطأ أثناء إضافة الموعد');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error creating appointment:', error);
+        alert('❌ حدث خطأ أثناء إضافة الموعد: ' + error.message);
+      }
+    }
+
+
+
+    function populateDoctorFilter() {
+      const filter = document.getElementById('calendarDoctorFilter');
+      if (!filter) return;
+      
+      // Clear existing options
+      filter.innerHTML = '<option value="">جميع الأطباء</option>';
+      
+      // Add doctor options using doctor-data-utils
+      const doctors = window.doctorDataManager.getAllDoctors();
+      doctors.forEach(doctor => {
+        const option = document.createElement('option');
+        option.value = doctor.id;
+        option.textContent = doctor.name;
+        filter.appendChild(option);
+      });
+    }
+
+    function showAddAppointmentModal(date) {
+      const selectedDate = date || new Date().toISOString().split('T')[0];
+      
+      // Set the selected date in the modal
+      document.getElementById('appointmentDate').value = selectedDate;
+      
+      // Populate the form dropdowns
+      populateAppointmentForm();
+      
+      // Show the modal
+      const modal = new bootstrap.Modal(document.getElementById('addAppointmentModal'));
+      modal.show();
+    }
+
+
+
+    // Function to manually sync with other calendar instances
+    function syncWithOtherCalendars() {
+      console.log('🔄 Manually syncing with other calendars...');
+      
+      if (window.calendarSync && typeof window.calendarSync.refreshAllCalendars === 'function') {
+        window.calendarSync.refreshAllCalendars();
+        console.log('✅ Manual calendar sync completed');
+      } else {
+        console.warn('⚠️ Calendar sync system not available');
+      }
+    }
+    
+
+
+    function setupCalendarEventListeners() {
+      // Calendar filter event listeners
+      document.addEventListener('change', function(e) {
+        if (e.target.id === 'calendarDoctorFilter') {
+          console.log('🔄 Doctor filter changed:', e.target.value);
+          // Refresh calendar with new doctor filter
+          loadAppointments();
+          generateCalendar();
+          updateAppointmentsList();
+        }
+        
+        if (e.target.id === 'calendarStatusFilter') {
+          console.log('🔄 Status filter changed:', e.target.value);
+          // Filter appointments by status
+          updateAppointmentsList();
+        }
+        
+        if (e.target.id === 'calendarMonth') {
+          console.log('🔄 Month filter changed:', e.target.value);
+          if (e.target.value) {
+            const [year, month] = e.target.value.split('-');
+            currentYear = parseInt(year);
+            currentMonth = parseInt(month) - 1;
+            generateCalendar();
+          }
+        }
+      });
+    }
+
+    // Role Navigation Functions
+    function navigateToRole(role) {
+      console.log('🔄 Navigating to role:', role);
+      
+      // Get current user to check if it's a doctor with their own ID
+      const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+      
+      switch(role) {
+        case 'admin':
+          window.location.href = 'settings.html';
+          break;
+        case 'doctor':
+          // Check if the current user is a doctor with their own ID
+          if (currentUser.userId && currentUser.role === 'doctor') {
+            // Set the selected doctor ID to the current user's ID
+            localStorage.setItem("selectedDoctorId", currentUser.userId);
+            window.location.href = 'doctor-dashboard.html';
+          } else {
+            // If no specific doctor ID, go to choose doctor page
+            window.location.href = 'choose_doctor.html';
+          }
+          break;
+        case 'receptionist':
+        case 'nurse':
+          // Receptionists and nurses always go to choose doctor page
+          window.location.href = 'choose_doctor.html';
+          break;
+        default:
+          alert('نوع المستخدم غير محدد');
+      }
+    }
+
+    // Quick Actions Functions
+    function showUserManagement() {
+      try {
+        console.log('🔍 showUserManagement called');
+        console.log('authManager available:', !!window.authManager);
+        
+        // Get current user from authManager
+        const currentUser = window.authManager ? window.authManager.currentUser : null;
+        
+        console.log('Current user from authManager:', currentUser);
+        
+        if (!currentUser) {
+          console.log('❌ No current user from authManager, trying sessionStorage...');
+          // Fallback to sessionStorage if authManager is not available
+          const sessionUser = sessionStorage.getItem('currentUser');
+          console.log('Session user:', sessionUser);
+          
+          if (sessionUser) {
+            const user = JSON.parse(sessionUser);
+            console.log('Parsed session user:', user);
+            
+            if (user.role === 'admin') {
+              console.log('✅ Admin user detected from sessionStorage');
+              loadUserList();
+              const modal = new bootstrap.Modal(document.getElementById('userManagementModal'));
+              modal.show();
+              return;
+            } else {
+              console.log('❌ User is not admin:', user.role);
+              alert('❌ الوصول مرفوض\n\nهذه الميزة متاحة للمدير فقط.');
+              return;
+            }
+          } else {
+            console.log('❌ No user found in sessionStorage');
+            alert('❌ يجب تسجيل الدخول أولاً');
+            window.location.href = 'login.html';
+            return;
+          }
+        }
+        
+        // Check if user is admin using authManager
+        console.log('Checking user role:', currentUser.role);
+        if (currentUser.role === 'admin') {
+          console.log('✅ Admin user detected from authManager');
+          loadUserList();
+          const modal = new bootstrap.Modal(document.getElementById('userManagementModal'));
+          modal.show();
+        } else {
+          console.log('❌ User is not admin:', currentUser.role);
+          alert('❌ الوصول مرفوض\n\nهذه الميزة متاحة للمدير فقط.');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error showing user management:', error);
+        alert('حدث خطأ في عرض إدارة المستخدمين');
+      }
+    }
+
+    // User Management Functions
+    function loadUserList() {
+      console.log('📋 Loading user list...');
+      
+      // Ensure we have users initialized
+      window.authManager.initializeUserManagement();
+      
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      const userList = document.getElementById('userList');
+      const userStats = document.getElementById('userStats');
+      
+      // Update statistics
+      const roleCount = {
+        admin: systemUsers.filter(u => u.role === 'admin').length,
+        doctor: systemUsers.filter(u => u.role === 'doctor').length,
+        receptionist: systemUsers.filter(u => u.role === 'receptionist').length,
+        nurse: systemUsers.filter(u => u.role === 'nurse').length
+      };
+      
+      userStats.innerHTML = `
+        المديرين: ${roleCount.admin} | 
+        الأطباء: ${roleCount.doctor} | 
+        موظفي الاستقبال: ${roleCount.receptionist} | 
+        الممرضين: ${roleCount.nurse} | 
+        المجموع: ${systemUsers.length}
+      `;
+      
+      if (systemUsers.length === 0) {
+        userList.innerHTML = `
+          <div class="alert alert-warning text-center">
+            <i class="fas fa-users"></i>
+            <h5>لا يوجد مستخدمين</h5>
+            <p>قم بإضافة المستخدمين الأول للنظام</p>
+          </div>
+        `;
+        return;
+      }
+      
+      let userHTML = '<div class="row">';
+      systemUsers.forEach(user => {
+        const roleText = getRoleText(user.role);
+        const roleIcon = getRoleIcon(user.role);
+        const statusBadge = user.active !== false ? 
+          '<span class="badge bg-success">نشط</span>' : 
+          '<span class="badge bg-danger">معطل</span>';
+        
+        userHTML += `
+          <div class="col-md-6 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-title">
+                      ${roleIcon} ${user.name}
+                      ${statusBadge}
+                    </h6>
+                    <p class="card-text">
+                      <small class="text-muted">${roleText}</small><br>
+                      📧 ${user.email || 'غير محدد'}<br>
+                      📞 ${user.phone || 'غير محدد'}
+                    </p>
+                  </div>
+                  <div class="btn-group-vertical" role="group">
+                    <button class="btn btn-sm btn-outline-primary" onclick="editUser('${user.id}')">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${user.id}')">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      userHTML += '</div>';
+      
+      userList.innerHTML = userHTML;
+    }
+
+    function getRoleText(role) {
+      const roleTexts = {
+        admin: 'مدير النظام',
+        doctor: 'طبيب',
+        receptionist: 'موظف استقبال',
+        nurse: 'ممرض/ممرضة'
+      };
+      return roleTexts[role] || 'غير محدد';
+    }
+
+    function getRoleIcon(role) {
+      const roleIcons = {
+        admin: '👨‍💼',
+        doctor: '👨‍⚕️',
+        receptionist: '👩‍💼',
+        nurse: '👩‍⚕️'
+      };
+      return roleIcons[role] || '👤';
+    }
+
+    function showAddUserForm() {
+      const modal = new bootstrap.Modal(document.getElementById('addUserModal'));
+      
+      // Clear form
+      document.getElementById('addUserForm').reset();
+      
+      modal.show();
+    }
+
+    function saveNewUser() {
+      const name = document.getElementById('newUserName').value.trim();
+      const password = document.getElementById('newUserPassword').value;
+      const role = document.getElementById('newUserRole').value;
+      const email = document.getElementById('newUserEmail').value.trim();
+      const phone = document.getElementById('newUserPhone').value.trim();
+      
+      // Check if user is trying to add a doctor and if they can
+      if (role === 'doctor') {
+        if (window.dualOptionManager) {
+          const canAddResult = window.dualOptionManager.checkCanAddDoctor();
+          if (!canAddResult.canAdd) {
+            // Show upgrade modal
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.id = 'doctorLimitModal';
+            modal.innerHTML = `
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title">⚠️ حد الأطباء المسموح</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="alert alert-warning">
+                      <h6><i class="fas fa-exclamation-triangle me-2"></i>لا يمكن إضافة المزيد من الأطباء</h6>
+                      <p class="mb-0">${canAddResult.message}</p>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <h6>📊 الإحصائيات الحالية:</h6>
+                        <p><strong>الأطباء الحاليون:</strong> ${canAddResult.currentDoctors}</p>
+                        <p><strong>الحد الأقصى المسموح:</strong> ${canAddResult.maxDoctors}</p>
+                      </div>
+                      <div class="col-md-6">
+                        <h6>✨ النسخة المميزة تقدم:</h6>
+                        <ul class="list-unstyled">
+                          <li>✓ أطباء غير محدود</li>
+                          <li>✓ مرضى غير محدود</li>
+                          <li>✓ جميع الميزات</li>
+                          <li>✓ بدون إعلانات</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="window.dualOptionManager.showUpgradeModal()">ترقية إلى النسخة المميزة</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                  </div>
+                </div>
+              </div>
+            `;
+            document.body.appendChild(modal);
+            new bootstrap.Modal(modal).show();
+            
+            // Remove modal from DOM after it's hidden
+            modal.addEventListener('hidden.bs.modal', function() {
+              document.body.removeChild(modal);
+            });
+            
+            return;
+          }
+        }
+      }
+      
+      // Get specialization if user is a doctor
+      let specialization = '';
+      if (role === 'doctor') {
+        const specializationSelect = document.getElementById('newUserSpecialization');
+        const customSpecialization = document.getElementById('newUserCustomSpecialization');
+        
+        if (specializationSelect.value === 'أخرى') {
+          specialization = customSpecialization.value.trim();
+          if (!specialization) {
+            alert('يرجى إدخال التخصص المخصص');
+            return;
+          }
+        } else {
+          specialization = specializationSelect.value;
+          if (!specialization) {
+            alert('يرجى اختيار التخصص');
+            return;
+          }
+        }
+      }
+      
+      if (!name || !password || !role) {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+        return;
+      }
+      
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      
+      // Check if username already exists
+      if (systemUsers.find(u => u.name === name)) {
+        alert('اسم المستخدم موجود بالفعل');
+        return;
+      }
+      
+      const newUser = {
+        id: Date.now().toString(),
+        name: name,
+        password: password, // In production, this should be hashed
+        role: role,
+        email: email,
+        phone: phone,
+        specialization: role === 'doctor' ? specialization : '',
+        active: true,
+        createdAt: new Date().toISOString()
+      };
+      
+      systemUsers.push(newUser);
+      localStorage.setItem('systemUsers', JSON.stringify(systemUsers));
+      
+      // If user is a doctor, create comprehensive doctor profile
+      if (role === 'doctor') {
+        const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+        const doctorProfile = {
+          id: newUser.id,
+          name: name,
+          email: email,
+          phone: phone,
+          specialization: specialization,
+          gender: 'male', // Default
+          address: '',
+          birthDate: '',
+          idNumber: '',
+          hireDate: new Date().toISOString().split('T')[0],
+          salary: 0,
+          notes: 'تم إنشاء الحساب من نظام إدارة المستخدمين',
+          avatar: null,
+          active: true,
+          createdAt: new Date().toISOString(),
+          createdBy: 'admin'
+        };
+        doctors.push(doctorProfile);
+        localStorage.setItem('doctors', JSON.stringify(doctors));
+        
+        // Create empty patient list for this doctor
+        localStorage.setItem(`patients_${newUser.id}`, JSON.stringify([]));
+        
+        console.log('✅ Doctor profile created with full details for:', name);
+      }
+      
+      // Reset form
+      document.getElementById('addUserForm').reset();
+      document.getElementById('specializationField').style.display = 'none';
+      document.getElementById('customSpecializationField').style.display = 'none';
+      
+      // Close modal and refresh list
+      bootstrap.Modal.getInstance(document.getElementById('addUserModal')).hide();
+      loadUserList();
+      calculateStats(); // Refresh stats since we added a user
+      
+      // Check if this was first-time setup
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFirstSetup = urlParams.get('firstSetup') === 'true';
+      
+      if (isFirstSetup) {
+        alert('تم إنشاء حساب المدير الأول بنجاح!\n\nسيتم الآن توجيهك إلى صفحة تسجيل الدخول لتسجيل الدخول بالحساب الجديد.');
+        // Remove the firstSetup parameter and redirect to login
+        window.location.href = 'login.html';
+      } else {
+        alert('تم إضافة المستخدم بنجاح');
+      }
+    }
+
+    function editUser(userId) {
+      // Get user data
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const user = systemUsers.find(u => u.id === userId);
+      
+      if (!user) {
+        alert('المستخدم غير موجود');
+        return;
+      }
+      
+      // If it's a doctor, open doctor profile modal
+      if (user.role === 'doctor') {
+        const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+        const doctor = doctors.find(d => d.name === user.name || d.userId === userId);
+        
+        if (doctor) {
+          // Open doctor profile modal
+          openDoctorProfileModal(doctor.id);
+        } else {
+          // Create doctor profile first
+          if (confirm('هذا الطبيب ليس له ملف طبي. هل تريد إنشاء ملف طبي له؟')) {
+            createDoctorProfile(userId, user.name);
+            // After creating, open the modal
+            setTimeout(() => {
+              const newDoctors = JSON.parse(localStorage.getItem('doctors')) || [];
+              const newDoctor = newDoctors.find(d => d.name === user.name || d.userId === userId);
+              if (newDoctor) {
+                openDoctorProfileModal(newDoctor.id);
+              }
+            }, 100);
+          }
+        }
+      } else {
+        alert('تحرير المستخدم - سيتم إضافة هذه الميزة قريباً');
+      }
+    }
+
+    function deleteUser(userId) {
+      if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+        return;
+      }
+      
+      let systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const userToDelete = systemUsers.find(u => u.id === userId);
+      
+      if (!userToDelete) {
+        alert('المستخدم غير موجود');
+        return;
+      }
+      
+      // Remove from system users
+      systemUsers = systemUsers.filter(u => u.id !== userId);
+      localStorage.setItem('systemUsers', JSON.stringify(systemUsers));
+      
+      // If user is a doctor, remove doctor profile and patient data
+      if (userToDelete.role === 'doctor') {
+        let doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+        doctors = doctors.filter(d => d.id !== userId);
+        localStorage.setItem('doctors', JSON.stringify(doctors));
+        
+        // Remove patient data for this doctor
+        localStorage.removeItem(`patients_${userId}`);
+      }
+      
+      loadUserList();
+      calculateStats(); // Refresh stats since we deleted a user
+      
+      alert('تم حذف المستخدم بنجاح');
+    }
+
+    function quickExportData() {
+      try {
+        // Collect all data
+        const exportData = {
+          doctors: JSON.parse(localStorage.getItem('doctors')) || [],
+          invoices: JSON.parse(localStorage.getItem('invoices')) || [],
+          payments: JSON.parse(localStorage.getItem('payments')) || [],
+          clinicSettings: {
+            name: localStorage.getItem('clinicName'),
+            phone: localStorage.getItem('clinicPhone'),
+            email: localStorage.getItem('clinicEmail'),
+            address: localStorage.getItem('clinicAddress')
+          }
+        };
+        
+        // Add patient data for each doctor
+        exportData.doctors.forEach(doctor => {
+          exportData[`patients_${doctor.id}`] = JSON.parse(localStorage.getItem(`patients_${doctor.id}`)) || [];
+        });
+        
+        // Create and download file
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `clinic_data_${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+        
+        alert('تم تصدير البيانات بنجاح');
+      } catch (error) {
+        console.error('Error exporting data:', error);
+        alert('خطأ في تصدير البيانات');
+      }
+    }
+
+    function quickBackup() {
+      quickExportData(); // Same as export for now
+    }
+
+    function quickImportBackup() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = function(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            try {
+              const data = JSON.parse(e.target.result);
+              
+              // Restore data to localStorage
+              Object.keys(data).forEach(key => {
+                if (key === 'clinicSettings') {
+                  // Handle clinic settings
+                  if (data[key].name) localStorage.setItem('clinicName', data[key].name);
+                  if (data[key].phone) localStorage.setItem('clinicPhone', data[key].phone);
+                  if (data[key].email) localStorage.setItem('clinicEmail', data[key].email);
+                  if (data[key].address) localStorage.setItem('clinicAddress', data[key].address);
+                } else {
+                  localStorage.setItem(key, JSON.stringify(data[key]));
+                }
+              });
+              
+              alert('تم استيراد النسخة الاحتياطية بنجاح');
+              location.reload(); // Refresh page to show new data
+            } catch (error) {
+              console.error('Error importing backup:', error);
+              alert('خطأ في استيراد النسخة الاحتياطية');
+            }
+          };
+          reader.readAsText(file);
+        }
+      };
+      input.click();
+    }
+
+    function openFinancialManagement() {
+      // Clear any doctor-specific financial view settings for admin access
+      sessionStorage.removeItem('currentDoctorFinancialView');
+      sessionStorage.removeItem('financialViewMode');
+      
+      // This ensures admin will see combined data from all doctors
+      console.log('🏛️ Opening financial management in admin mode');
+      window.location.href = 'financial-management.html';
+    }
+
+    function quickSettings() {
+      window.location.href = 'settings.html';
+    }
+
+    // Function to show subscription status and allow upgrades
+    function showSubscriptionStatus() {
+      if (window.dualOptionManager) {
+        window.dualOptionManager.showSubscriptionStatus();
+      } else {
+        console.error('❌ Dual option manager not available');
+      }
+    }
+
+    // Show revenue dashboard
+    function showRevenueDashboard() {
+      if (window.adsSystem) {
+        window.adsSystem.showRevenueDashboard();
+      } else {
+        console.error('❌ Ads system not available');
+        alert('نظام الإعلانات غير متاح حالياً');
+      }
+    }
+
+    // Function to show subscription details for premium users
+    function showSubscriptionDetails() {
+      const currentMode = window.dualOptionManager.getCurrentMode();
+      const subscriptionType = currentMode.subscriptionType || 'premium';
+      const typeName = window.dualOptionManager.getSubscriptionTypeName(subscriptionType);
+      const price = window.dualOptionManager.getPlanPrice(subscriptionType);
+      
+      alert(`⭐ تفاصيل الاشتراك المميز\n\nنوع الاشتراك: ${typeName}\nالسعر: ${price}\nالحالة: نشط\n\nشكراً لك على اختيار النسخة المميزة!`);
+    }
+
+    // Function to completely reset the system
+    function resetUserSystem() {
+      if (confirm('⚠️ هذا سيحذف جميع المستخدمين والإعدادات!\n\nهل أنت متأكد؟')) {
+        // Clear all user data
+        localStorage.removeItem('systemUsers');
+        localStorage.removeItem('defaultUsersCreated');
+        localStorage.removeItem('doctors');
+        
+        alert('تم إعادة تعيين النظام. قم بإعادة تحميل الصفحة.');
+        location.reload();
+      }
+    }
+
+    // Check if password change is required
+    function checkPasswordChangeRequired() {
+      try {
+        if (!window.authManager || !window.authManager.currentUser) {
+          return false;
+        }
+        
+        const currentUser = window.authManager.currentUser;
+        
+        // Check if user needs password change
+        if (currentUser.needsPasswordChange) {
+          console.log('⚠️ Password change required for user:', currentUser.username);
+          
+          // Show password change modal
+          const modal = new bootstrap.Modal(document.getElementById('passwordChangeModal'));
+          modal.show();
+          return true;
+        }
+        
+        return false;
+      } catch (error) {
+        console.error('❌ Error checking password change requirement:', error);
+        return false;
+      }
+    }
+
+    // Change default password function
+    function changeDefaultPassword() {
+      try {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        if (!newPassword || !confirmPassword) {
+          alert('يرجى ملء جميع الحقول المطلوبة');
+          return;
+        }
+        
+        if (newPassword.length < 6) {
+          alert('يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل');
+          return;
+        }
+        
+        if (newPassword !== confirmPassword) {
+          alert('كلمة المرور وتأكيد كلمة المرور غير متطابقين');
+          return;
+        }
+        
+        // Change password using auth manager
+        if (window.authManager && window.authManager.currentUser) {
+          const success = window.authManager.changePassword(window.authManager.currentUser.userId, newPassword);
+          
+          if (success) {
+            alert('✅ تم تغيير كلمة المرور بنجاح!');
+            
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('passwordChangeModal'));
+            modal.hide();
+            
+            // Reload page to continue
+            location.reload();
+          } else {
+            alert('❌ حدث خطأ أثناء تغيير كلمة المرور');
+          }
+        } else {
+          alert('❌ خطأ في نظام المصادقة');
+        }
+      } catch (error) {
+        console.error('❌ Error changing password:', error);
+        alert('❌ حدث خطأ أثناء تغيير كلمة المرور: ' + error.message);
+      }
+    }
+
+    // Handle first-time setup
+    function handleFirstTimeSetup() {
+      console.log('🚀 Handling first-time setup...');
+      
+      // Check if admin user exists
+      const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+      const adminUser = systemUsers.find(user => user.role === 'admin');
+      
+      if (!adminUser) {
+        console.log('👤 No admin user found, creating one first...');
+        // Show admin user creation modal first
+        showAdminUserCreationModal();
+      } else {
+        console.log('✅ Admin user exists, showing membership selection...');
+        // Show initial setup modal for membership selection
+        if (window.initialSetupModal) {
+          setTimeout(() => {
+            window.initialSetupModal.showInitialSetupModal();
+          }, 1000);
+        } else {
+          console.warn('⚠️ Initial setup modal not available');
+          // Redirect to settings page for manual setup
+          window.location.href = 'settings.html?firstSetup=true';
+        }
+      }
+    }
+
+    // Show admin user creation modal
+    function showAdminUserCreationModal() {
+      const modal = document.createElement('div');
+      modal.className = 'modal fade';
+      modal.id = 'adminUserCreationModal';
+      modal.setAttribute('data-bs-backdrop', 'static');
+      modal.setAttribute('data-bs-keyboard', 'false');
+      modal.innerHTML = `
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+              <h5 class="modal-title">👤 إنشاء حساب المدير الأول</h5>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle me-2"></i>مرحباً بك في نظام إدارة عيادات الدرة</h6>
+                <p class="mb-0">يجب إنشاء حساب المدير الأول قبل المتابعة. هذا الحساب سيكون لديه صلاحيات كاملة لإدارة النظام.</p>
+              </div>
+              
+              <form id="adminUserForm">
+                <div class="mb-3">
+                  <label for="adminUsername" class="form-label">اسم المستخدم *</label>
+                  <input type="text" class="form-control" id="adminUsername" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="mb-3">
+                  <label for="adminPassword" class="form-label">كلمة المرور *</label>
+                  <input type="password" class="form-control" id="adminPassword" required placeholder="أدخل كلمة المرور" minlength="6">
+                  <div class="form-text">يجب أن تحتوي على 6 أحرف على الأقل</div>
+                </div>
+                <div class="mb-3">
+                  <label for="adminConfirmPassword" class="form-label">تأكيد كلمة المرور *</label>
+                  <input type="password" class="form-control" id="adminConfirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                </div>
+                <div class="mb-3">
+                  <label for="adminEmail" class="form-label">البريد الإلكتروني</label>
+                  <input type="email" class="form-control" id="adminEmail" placeholder="أدخل البريد الإلكتروني">
+                </div>
+                <div class="mb-3">
+                  <label for="adminPhone" class="form-label">رقم الهاتف</label>
+                  <input type="tel" class="form-control" id="adminPhone" placeholder="أدخل رقم الهاتف">
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" onclick="createAdminUser()">
+                <i class="fas fa-save me-2"></i>إنشاء الحساب
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      new bootstrap.Modal(modal).show();
+    }
+
+    // Create admin user
+    function createAdminUser() {
+      const username = document.getElementById('adminUsername').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const confirmPassword = document.getElementById('adminConfirmPassword').value;
+      const email = document.getElementById('adminEmail').value.trim();
+      const phone = document.getElementById('adminPhone').value.trim();
+      
+      // Validation
+      if (!username || !password || !confirmPassword) {
+        alert('يرجى ملء جميع الحقول المطلوبة');
+        return;
+      }
+      
+      if (password.length < 6) {
+        alert('يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('كلمة المرور وتأكيد كلمة المرور غير متطابقين');
+        return;
+      }
+      
+      try {
+        // Get existing users
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+        
+        // Check if username already exists
+        if (systemUsers.find(user => user.name === username)) {
+          alert('اسم المستخدم موجود بالفعل. يرجى اختيار اسم آخر.');
+          return;
+        }
+        
+        // Create admin user
+        const adminUser = {
+          id: Date.now(),
+          name: username,
+          password: password,
+          role: 'admin',
+          email: email || '',
+          phone: phone || '',
+          active: true,
+          createdAt: new Date().toISOString(),
+          needsPasswordChange: false
+        };
+        
+        // Add to system users
+        systemUsers.push(adminUser);
+        localStorage.setItem('systemUsers', JSON.stringify(systemUsers));
+        
+        // Mark as default users created
+        localStorage.setItem('defaultUsersCreated', 'true');
+        
+        console.log('✅ Admin user created successfully:', adminUser);
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('adminUserCreationModal'));
+        modal.hide();
+        
+        // Show success message and redirect to login page
+        alert('✅ تم إنشاء حساب المدير بنجاح!\n\nسيتم توجيهك إلى صفحة تسجيل الدخول.\n\nاسم المستخدم: ' + username + '\nكلمة المرور: ' + password);
+        
+        // Redirect to login page after a short delay
+        setTimeout(() => {
+          window.location.href = 'login.html?newUser=true';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('❌ Error creating admin user:', error);
+        alert('❌ حدث خطأ أثناء إنشاء الحساب: ' + error.message);
+      }
+    }
+
+    // Test ads system
+    function testAdsSystem() {
+      console.log('🧪 Testing ads system...');
+      
+      if (window.adsSystem) {
+        // Check current status
+        const currentMode = localStorage.getItem('durrah_app_mode') || 'trial';
+        const subscriptionStatus = localStorage.getItem('durrah_subscription_status') || 'active';
+        
+        console.log('Current mode:', currentMode);
+        console.log('Subscription status:', subscriptionStatus);
+        console.log('Ads system enabled:', window.adsSystem.isEnabled);
+        
+        // Force enable ads for testing
+        window.adsSystem.forceEnableAds();
+        
+        alert(`🧪 اختبار نظام الإعلانات\n\nالحالة الحالية: ${currentMode}\nحالة الاشتراك: ${subscriptionStatus}\nنظام الإعلانات: ${window.adsSystem.isEnabled ? 'مفعل' : 'معطل'}\n\nتم تفعيل الإعلانات للاختبار!`);
+      } else {
+        alert('❌ نظام الإعلانات غير متاح');
+      }
+    }
+
+
+
+    // Function to show appointments calendar
+    function showAppointmentsCalendar() {
+      try {
+        const modal = new bootstrap.Modal(document.getElementById('calendarModal'));
+        modal.show();
+      } catch (error) {
+        console.error('❌ Error showing appointments calendar:', error);
+        alert('حدث خطأ في عرض تقويم المواعيد');
+      }
+    }
+
+    // Function to show all patients
+    function showAllPatients() {
+      try {
+        console.log('👥 Loading all patients...');
+        
+        // Load all patients data
+        loadAllPatientsData();
+        
+        // Show the modal
+        const modal = new bootstrap.Modal(document.getElementById('allPatientsModal'));
+        modal.show();
+      } catch (error) {
+        console.error('❌ Error showing all patients:', error);
+        alert('حدث خطأ في عرض جميع المرضى');
+      }
+    }
+
+    // Function to load all patients data
+    function loadAllPatientsData() {
+      try {
+        if (!window.doctorDataManager) {
+          console.error('❌ Doctor Data Manager not available');
+          return;
+        }
+
+        // Get all patients from all doctors
+        const allPatients = window.doctorDataManager.getAllPatients();
+        console.log('📊 Loaded', allPatients.length, 'patients');
+
+        // Populate doctor filter
+        populateAllPatientsDoctorFilter();
+
+        // Update statistics
+        updateAllPatientsStatistics(allPatients);
+
+        // Render patients table
+        renderAllPatientsTable(allPatients);
+
+      } catch (error) {
+        console.error('❌ Error loading all patients data:', error);
+      }
+    }
+
+    // Function to populate doctor filter for all patients
+    function populateAllPatientsDoctorFilter() {
+      const filter = document.getElementById('doctorFilterSelect');
+      if (!filter) return;
+      
+      // Get current language
+      const currentLanguage = localStorage.getItem('appLanguage') || 'ar';
+      const t = window.languageManager ? window.languageManager.getCurrentTranslations() : {};
+      
+      // Clear existing options
+      filter.innerHTML = `<option value="">${t.allDoctors || 'جميع الأطباء'}</option>`;
+      
+      // Get all doctors
+      const doctors = window.doctorDataManager.getAllDoctors();
+      doctors.forEach(doctor => {
+        const option = document.createElement('option');
+        option.value = doctor.id;
+        option.textContent = doctor.name;
+        filter.appendChild(option);
+      });
+    }
+
+    // Function to update all patients statistics
+    function updateAllPatientsStatistics(patients) {
+      const totalPatients = patients.length;
+      let completedPatients = 0;
+      let pendingPatients = 0;
+      let totalRevenue = 0;
+
+      patients.forEach(patient => {
+        const totalCost = parseFloat(patient.totalCost) || 0;
+        const totalPaid = calculatePatientTotalPaid(patient.id, patient.doctorId);
+        const remaining = totalCost - totalPaid;
+
+        totalRevenue += totalPaid;
+
+        if (remaining <= 0) {
+          completedPatients++;
+        } else {
+          pendingPatients++;
+        }
+      });
+
+      // Update statistics display
+      document.getElementById('totalPatientsCount').textContent = totalPatients;
+      document.getElementById('completedPatientsCount').textContent = completedPatients;
+      document.getElementById('pendingPatientsCount').textContent = pendingPatients;
+      document.getElementById('totalRevenueAmount').textContent = window.currencyManager ? 
+        window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toLocaleString('ar-SA') + ' ج.م';
+    }
+
+    // Function to calculate patient total paid amount
+    function calculatePatientTotalPaid(patientId, doctorId) {
+      try {
+        const payments = window.doctorDataManager.getDoctorPayments(doctorId);
+        const patientPayments = payments.filter(pay => pay.patientId == patientId);
+        return patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+      } catch (error) {
+        console.error('❌ Error calculating patient total paid:', error);
+        return 0;
+      }
+    }
+
+    // Function to render all patients table
+    function renderAllPatientsTable(patients) {
+      const tbody = document.getElementById('allPatientsTableBody');
+      if (!tbody) return;
+
+      // Get current language and translations
+      const currentLanguage = localStorage.getItem('appLanguage') || 'ar';
+      const t = window.languageManager ? window.languageManager.getCurrentTranslations() : {};
+
+      tbody.innerHTML = '';
+
+      patients.forEach(patient => {
+        const totalCost = parseFloat(patient.totalCost) || 0;
+        const totalPaid = calculatePatientTotalPaid(patient.id, patient.doctorId);
+        const remaining = totalCost - totalPaid;
+
+        // Determine status with language support
+        let statusBadge = '';
+        if (remaining <= 0) {
+          statusBadge = `<span class="badge bg-success">${t.completed || 'مكتمل'}</span>`;
+        } else {
+          statusBadge = `<span class="badge bg-warning">${t.pending || 'في انتظار الدفع'}</span>`;
+        }
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><strong>${patient.name}</strong></td>
+          <td>${patient.phone || '-'}</td>
+          <td><span class="badge bg-info">${patient.doctorName || (t.notSpecified || 'غير محدد')}</span></td>
+          <td>${window.currencyManager ? window.currencyManager.formatAmountWithLocale(totalCost) : totalCost.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+          <td>${window.currencyManager ? window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+          <td>${window.currencyManager ? window.currencyManager.formatAmountWithLocale(remaining) : remaining.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+          <td>${statusBadge}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick="viewPatientProfile(${patient.id}, '${patient.doctorId}')" title="${t.viewProfile || 'عرض الملف'}">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn btn-sm btn-success" onclick="printPatientBill(${patient.id}, '${patient.doctorId}')" title="${t.printInvoice || 'طباعة الفاتورة'}">
+              <i class="fas fa-print"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Function to filter patients
+    function filterPatients() {
+      try {
+        const searchTerm = document.getElementById('patientSearchInput').value.toLowerCase();
+        const doctorFilter = document.getElementById('doctorFilterSelect').value;
+        const statusFilter = document.getElementById('statusFilterSelect').value;
+
+        // Get all patients
+        const allPatients = window.doctorDataManager.getAllPatients();
+
+        // Apply filters
+        let filteredPatients = allPatients.filter(patient => {
+          // Name search filter
+          const nameMatch = patient.name.toLowerCase().includes(searchTerm);
+          
+          // Doctor filter
+          const doctorMatch = !doctorFilter || patient.doctorId === doctorFilter;
+          
+          // Status filter
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientTotalPaid(patient.id, patient.doctorId);
+          const remaining = totalCost - totalPaid;
+          
+          let statusMatch = true;
+          if (statusFilter === 'completed') {
+            statusMatch = remaining <= 0;
+          } else if (statusFilter === 'pending') {
+            statusMatch = remaining > 0;
+          } else if (statusFilter === 'active') {
+            statusMatch = remaining > 0;
+          }
+
+          return nameMatch && doctorMatch && statusMatch;
+        });
+
+        // Update statistics for filtered results
+        updateAllPatientsStatistics(filteredPatients);
+
+        // Render filtered table
+        renderAllPatientsTable(filteredPatients);
+
+      } catch (error) {
+        console.error('❌ Error filtering patients:', error);
+      }
+    }
+
+    // Function to view patient profile
+    function viewPatientProfile(patientId, doctorId) {
+      try {
+        // Close the all patients modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('allPatientsModal'));
+        if (modal) {
+          modal.hide();
+        }
+
+        // Navigate to patient profile
+        window.location.href = `profile.html?id=${patientId}&doctor=${doctorId}`;
+      } catch (error) {
+        console.error('❌ Error viewing patient profile:', error);
+        alert('حدث خطأ في عرض ملف المريض');
+      }
+    }
+
+    // Function to print patient bill
+    function printPatientBill(patientId, doctorId) {
+      try {
+        // Get patient data
+        const allPatients = window.doctorDataManager.getAllPatients();
+        const patient = allPatients.find(p => p.id == patientId && p.doctorId === doctorId);
+        
+        if (!patient) {
+          const errorMsg = window.languageManager ? window.languageManager.getText('patientNotFound') : '❌ لم يتم العثور على بيانات المريض';
+          alert(errorMsg);
+          return;
+        }
+
+        // Get patient payments
+        const payments = window.doctorDataManager.getDoctorPayments(doctorId);
+        const patientPayments = payments.filter(pay => pay.patientId == patientId);
+
+        // Calculate totals
+        const totalCost = parseFloat(patient.totalCost) || 0;
+        const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+        const remaining = totalCost - totalPaid;
+
+        // Get clinic information from settings
+        const clinicInfo = window.getClinicInfo ? window.getClinicInfo() : {
+          name: localStorage.getItem('clinicName') || 'عيادات الدرة',
+          phone: localStorage.getItem('clinicPhone') || '+966-XX-XXXXXXX'
+        };
+
+        // Get current language
+        const currentLanguage = localStorage.getItem('appLanguage') || 'ar';
+        const isRTL = currentLanguage === 'ar';
+        const dir = isRTL ? 'rtl' : 'ltr';
+
+        // Get translations
+        const t = window.languageManager ? window.languageManager.getCurrentTranslations() : {};
+        
+        // Create bill content with language support
+        const billContent = `
+          <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; direction: ${dir};">
+            <div style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px;">
+              <h1 style="color: #2c3e50; margin: 0;">${clinicInfo.name}</h1>
+              <h3 style="color: #7f8c8d; margin: 10px 0;">${t.patientInvoice || 'فاتورة المريض'}</h3>
+              <p style="color: #95a5a6; margin: 5px 0;">${t.printDate || 'تاريخ الطباعة'}: ${new Date().toLocaleDateString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US')}</p>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">${t.patientInformation || 'معلومات المريض'}</h3>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 8px; font-weight: bold; width: 150px;">${t.patientName || 'اسم المريض'}:</td>
+                  <td style="padding: 8px;">${patient.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; font-weight: bold;">${t.patientPhone || 'رقم الهاتف'}:</td>
+                  <td style="padding: 8px;">${patient.phone || (t.notSpecified || 'غير محدد')}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; font-weight: bold;">${t.responsibleDoctor || 'الطبيب المسؤول'}:</td>
+                  <td style="padding: 8px;">${patient.doctorName || (t.notSpecified || 'غير محدد')}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; font-weight: bold;">${t.totalCost || 'التكلفة الإجمالية'}:</td>
+                  <td style="padding: 8px; font-weight: bold; color: #e74c3c;">${window.currencyManager ? window.currencyManager.formatAmountWithLocale(totalCost) : totalCost.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+                </tr>
+              </table>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">${t.paymentDetails || 'تفاصيل المدفوعات'}</h3>
+              ${patientPayments.length > 0 ? `
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+                  <thead>
+                    <tr style="background-color: #f8f9fa;">
+                      <th style="padding: 12px; border: 1px solid #ddd; text-align: center;">${t.date || 'التاريخ'}</th>
+                      <th style="padding: 12px; border: 1px solid #ddd; text-align: center;">${t.amount || 'المبلغ'}</th>
+                      <th style="padding: 12px; border: 1px solid #ddd; text-align: center;">${t.paymentMethod || 'الطريقة'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${patientPayments.map(payment => `
+                      <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">${new Date(payment.date).toLocaleDateString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US')}</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center; font-weight: bold;">${window.currencyManager ? window.currencyManager.formatAmountWithLocale(payment.amount) : parseFloat(payment.amount).toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+                        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">${payment.paymentMethod || (t.cash || 'نقدي')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              ` : `<p style="color: #95a5a6; text-align: center;">${t.noPaymentsRecorded || 'لا توجد مدفوعات مسجلة'}</p>`}
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">${t.accountSummary || 'ملخص الحساب'}</h3>
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: #f8f9fa;">
+                  <td style="padding: 12px; font-weight: bold;">${t.totalPaid || 'إجمالي المدفوع'}:</td>
+                  <td style="padding: 12px; font-weight: bold; color: #27ae60;">${window.currencyManager ? window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; font-weight: bold;">${t.remaining || 'المتبقي'}:</td>
+                  <td style="padding: 12px; font-weight: bold; color: ${remaining > 0 ? '#e74c3c' : '#27ae60'};">${window.currencyManager ? window.currencyManager.formatAmountWithLocale(remaining) : remaining.toLocaleString(currentLanguage === 'ar' ? 'ar-SA' : 'en-US') + ' ج.م'}</td>
+                </tr>
+              </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #333;">
+              <p style="color: #7f8c8d; margin: 5px 0;">${t.thankYouMessage || 'شكراً لثقتكم في'} ${clinicInfo.name}</p>
+              <p style="color: #95a5a6; margin: 5px 0;">${t.forInquiries || 'للاستفسارات'}: ${clinicInfo.phone}</p>
+            </div>
+          </div>
+        `;
+
+        // Open print window
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+          <html dir="${dir}">
+            <head>
+              <title>${t.patientInvoice || 'فاتورة المريض'} - ${patient.name}</title>
+              <style>
+                @media print {
+                  body { margin: 0; padding: 20px; }
+                  .no-print { display: none; }
+                }
+              </style>
+            </head>
+            <body>
+              ${billContent}
+              <div class="no-print" style="text-align: center; margin-top: 20px;">
+                <button onclick="window.print()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">${t.printInvoice || 'طباعة الفاتورة'}</button>
+                <button onclick="window.close()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">${t.close || 'إغلاق'}</button>
+              </div>
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+
+      } catch (error) {
+        console.error('❌ Error printing patient bill:', error);
+        const errorMsg = window.languageManager ? window.languageManager.getText('printError') : 'حدث خطأ في طباعة الفاتورة';
+        alert(errorMsg);
+      }
+    }
+
+    // Function to export patients list
+    function exportPatientsList() {
+      try {
+        const allPatients = window.doctorDataManager.getAllPatients();
+        
+        // Get current language and translations
+        const currentLanguage = localStorage.getItem('appLanguage') || 'ar';
+        const t = window.languageManager ? window.languageManager.getCurrentTranslations() : {};
+        
+        // Get clinic info for filename
+        const clinicInfo = window.getClinicInfo ? window.getClinicInfo() : {
+          name: localStorage.getItem('clinicName') || 'عيادات الدرة'
+        };
+        
+        // Create CSV content with language support
+        let csvContent = `${t.patientName || 'اسم المريض'},${t.patientPhone || 'رقم الهاتف'},${t.responsibleDoctor || 'الطبيب المسؤول'},${t.totalCost || 'التكلفة الإجمالية'},${t.totalPaid || 'المدفوع'},${t.remaining || 'المتبقي'},${t.status || 'الحالة'}\n`;
+        
+        allPatients.forEach(patient => {
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientTotalPaid(patient.id, patient.doctorId);
+          const remaining = totalCost - totalPaid;
+          const status = remaining <= 0 ? (t.completed || 'مكتمل') : (t.pending || 'في انتظار الدفع');
+          
+          csvContent += `"${patient.name}","${patient.phone || ''}","${patient.doctorName || ''}","${totalCost}","${totalPaid}","${remaining}","${status}"\n`;
+        });
+        
+        // Download CSV file with clinic name
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${clinicInfo.name}-${t.patientsList || 'مرضى'}-${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        const successMsg = t.exportSuccess || '✅ تم تصدير قائمة المرضى بنجاح!';
+        alert(successMsg);
+      } catch (error) {
+        console.error('❌ Error exporting patients list:', error);
+        const errorMsg = t.exportError || 'حدث خطأ في تصدير قائمة المرضى';
+        alert(errorMsg);
+      }
+    }
+
+    // Function to backup data
+    function backupData() {
+      try {
+        const backupData = {
+          timestamp: new Date().toISOString(),
+          version: '1.0',
+          data: {
+            doctors: localStorage.getItem('doctors'),
+            systemUsers: localStorage.getItem('systemUsers'),
+            settings: localStorage.getItem('clinicSettings'),
+            // Add more data as needed
+          }
+        };
+        
+        const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `durrah-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('✅ تم إنشاء نسخة احتياطية بنجاح!\nتم تحميل الملف: ' + a.download);
+      } catch (error) {
+        console.error('❌ Error backing up data:', error);
+        alert('حدث خطأ في إنشاء النسخة الاحتياطية');
+      }
+    }
+
+    // Function to export data
+    function exportData() {
+      try {
+        const exportData = {
+          timestamp: new Date().toISOString(),
+          version: '1.0',
+          doctors: JSON.parse(localStorage.getItem('doctors') || '[]'),
+          patients: getAllPatients(),
+          appointments: getAllAppointments(),
+          payments: getAllPayments()
+        };
+        
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `durrah-export-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('✅ تم تصدير البيانات بنجاح!\nتم تحميل الملف: ' + a.download);
+      } catch (error) {
+        console.error('❌ Error exporting data:', error);
+        alert('حدث خطأ في تصدير البيانات');
+      }
+    }
+
+    // Function to upgrade membership
+    function upgradeMembership() {
+      try {
+        if (window.dualOptionManager) {
+          window.dualOptionManager.showUpgradeModal();
+        } else {
+          alert('💎 ترقية الاشتراك\n\nلترقية اشتراكك، يرجى التواصل مع الدعم الفني.');
+        }
+      } catch (error) {
+        console.error('❌ Error showing upgrade modal:', error);
+        alert('حدث خطأ في عرض خيارات الترقية');
+      }
+    }
+
+    // Function to update membership status display
+    function updateMembershipStatus() {
+      try {
+        const membershipTypeElement = document.getElementById('membershipType');
+        const membershipStatusElement = document.getElementById('membershipStatus');
+        const membershipExpiryElement = document.getElementById('membershipExpiry');
+        
+        if (window.dualOptionManager) {
+          const currentMode = window.dualOptionManager.getCurrentMode();
+          const subscriptionType = currentMode.subscriptionType || 'free';
+          const typeName = window.dualOptionManager.getSubscriptionTypeName(subscriptionType);
+          
+          // Get the expiry date and format it properly
+          let expiryDateText = 'غير محدد';
+          if (currentMode.endDate) {
+            try {
+              const endDate = new Date(currentMode.endDate);
+              if (!isNaN(endDate.getTime())) {
+                // Use dateFormatUtils if available, otherwise fallback to locale formatting
+                if (window.dateFormatUtils && typeof window.dateFormatUtils.formatDate === 'function') {
+                  expiryDateText = window.dateFormatUtils.formatDate(endDate, {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    weekday: 'long'
+                  });
+                } else {
+                  // Fallback to locale formatting with Gregorian calendar
+                  const options = { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    weekday: 'long',
+                    calendar: 'gregory' // Force Gregorian calendar
+                  };
+                  expiryDateText = endDate.toLocaleDateString('ar-SA', options);
+                }
+              } else {
+                expiryDateText = 'غير محدد';
+              }
+            } catch (error) {
+              console.warn('⚠️ Error parsing expiry date:', error);
+              expiryDateText = 'غير محدد';
+            }
+          } else if (currentMode.mode === 'ad_supported') {
+            expiryDateText = 'بدون انتهاء (مدعوم بالإعلانات)';
+          } else if (currentMode.mode === 'trial') {
+            expiryDateText = '30 يوم تجريبي';
+          }
+          
+          if (membershipTypeElement) {
+            membershipTypeElement.textContent = typeName;
+          }
+          if (membershipStatusElement) {
+            membershipStatusElement.textContent = 'نشط';
+            membershipStatusElement.style.color = '#28a745';
+          }
+          if (membershipExpiryElement) {
+            membershipExpiryElement.textContent = `ينتهي في: ${expiryDateText}`;
+          }
+        } else {
+          if (membershipTypeElement) membershipTypeElement.textContent = 'الخطة المجانية';
+          if (membershipStatusElement) {
+            membershipStatusElement.textContent = 'نشط';
+            membershipStatusElement.style.color = '#28a745';
+          }
+          if (membershipExpiryElement) membershipExpiryElement.textContent = 'ينتهي في: غير محدد';
+        }
+      } catch (error) {
+        console.error('❌ Error updating membership status:', error);
+      }
+    }
+
+    // Helper function to get all patients
+    function getAllPatients() {
+      try {
+        const doctors = JSON.parse(localStorage.getItem('doctors') || '[]');
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+        const systemDoctors = systemUsers.filter(u => u.role === 'doctor');
+        const allDoctors = [...doctors, ...systemDoctors];
+        
+        let allPatients = [];
+        allDoctors.forEach(doctor => {
+          const doctorId = doctor.id;
+          const patientsKey1 = `patients_${doctorId}`;
+          const patientsKey2 = `patients_doctor_${doctorId}`;
+          
+          const patients1 = JSON.parse(localStorage.getItem(patientsKey1) || '[]');
+          const patients2 = JSON.parse(localStorage.getItem(patientsKey2) || '[]');
+          
+          allPatients = [...allPatients, ...patients1, ...patients2];
+        });
+        
+        return allPatients;
+      } catch (error) {
+        console.error('❌ Error getting all patients:', error);
+        return [];
+      }
+    }
+
+    // Helper function to get all appointments
+    function getAllAppointments() {
+      try {
+        const doctors = JSON.parse(localStorage.getItem('doctors') || '[]');
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+        const systemDoctors = systemUsers.filter(u => u.role === 'doctor');
+        const allDoctors = [...doctors, ...systemDoctors];
+        
+        let allAppointments = [];
+        allDoctors.forEach(doctor => {
+          const doctorId = doctor.id;
+          const appointmentsKey = `appointments_${doctorId}`;
+          const appointments = JSON.parse(localStorage.getItem(appointmentsKey) || '[]');
+          allAppointments = [...allAppointments, ...appointments];
+        });
+        
+        return allAppointments;
+      } catch (error) {
+        console.error('❌ Error getting all appointments:', error);
+        return [];
+      }
+    }
+
+    // Helper function to get all payments
+    function getAllPayments() {
+      try {
+        const doctors = JSON.parse(localStorage.getItem('doctors') || '[]');
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+        const systemDoctors = systemUsers.filter(u => u.role === 'doctor');
+        const allDoctors = [...doctors, ...systemDoctors];
+        
+        let allPayments = [];
+        allDoctors.forEach(doctor => {
+          const doctorId = doctor.id;
+          const paymentsKey1 = `payments_${doctorId}`;
+          const paymentsKey2 = `payments_doctor_${doctorId}`;
+          
+          const payments1 = JSON.parse(localStorage.getItem(paymentsKey1) || '[]');
+          const payments2 = JSON.parse(localStorage.getItem(paymentsKey2) || '[]');
+          
+          allPayments = [...allPayments, ...payments1, ...payments2];
+        });
+        
+        return allPayments;
+      } catch (error) {
+        console.error('❌ Error getting all payments:', error);
+        return [];
+      }
+    }
+
+    console.log('✅ Start menu calendar sync listeners initialized');
+    
+    // Enhanced automatic calendar sync functionality
+    let isRefreshing = false; // Flag to prevent multiple simultaneous refreshes
+    let refreshTimeout = null; // Timeout for debouncing
+    
+    function initializeAutomaticCalendarSync() {
+      console.log('🔄 Initializing automatic calendar sync...');
+      
+      // Immediate sync on page load
+      setTimeout(() => {
+        console.log('🔄 Initial sync on page load...');
+        refreshCalendar();
+      }, 1000);
+      
+      // Set up automatic sync interval (every 30 seconds)
+      setInterval(() => {
+        if (document.visibilityState === 'visible' && !isRefreshing) {
+          console.log('🔄 Auto-sync check (30s interval)...');
+          refreshCalendar();
+        }
+      }, 30000);
+      
+      // Set up storage event listeners for cross-tab communication
+      window.addEventListener('storage', (e) => {
+        console.log('🔄 Storage event detected:', e.key);
+        
+        // Refresh when appointments are updated
+        if (e.key === 'appointments_updated') {
+          console.log('🔄 Appointments updated from another page, refreshing start menu calendar...');
+          debouncedRefresh();
+        }
+        
+        // Refresh when specific doctor appointments change
+        if (e.key && e.key.startsWith('appointments_')) {
+          console.log('🔄 Doctor appointments changed:', e.key, 'refreshing start menu calendar...');
+          debouncedRefresh();
+        }
+        
+        // Refresh when patient data changes
+        if (e.key && (e.key.includes('patients_') || e.key === 'doctors')) {
+          console.log('🔄 Patient/doctor data changed, refreshing start menu calendar...');
+          debouncedRefresh();
+        }
+      });
+      
+      // Listen for custom appointment events
+      window.addEventListener('appointmentCreated', (e) => {
+        console.log('🔄 Appointment created event detected, refreshing start menu calendar...');
+        debouncedRefresh();
+      });
+      
+      window.addEventListener('appointmentUpdated', (e) => {
+        console.log('🔄 Appointment updated event detected, refreshing start menu calendar...');
+        debouncedRefresh();
+      });
+      
+      window.addEventListener('appointmentDeleted', (e) => {
+        console.log('🔄 Appointment deleted event detected, refreshing start menu calendar...');
+        debouncedRefresh();
+      });
+      
+      // Enhanced localStorage change detection
+      const originalSetItem = localStorage.setItem;
+      const originalRemoveItem = localStorage.removeItem;
+      
+      localStorage.setItem = function(key, value) {
+        originalSetItem.apply(this, arguments);
+        
+        // If this is an appointment-related change, trigger a refresh
+        if (key && (key.startsWith('appointments_') || key === 'appointments_updated')) {
+          console.log('🔄 Local appointment data changed:', key, 'triggering refresh...');
+          debouncedRefresh();
+        }
+      };
+      
+      localStorage.removeItem = function(key) {
+        originalRemoveItem.apply(this, arguments);
+        
+        // If this is an appointment-related change, trigger a refresh
+        if (key && key.startsWith('appointments_')) {
+          console.log('🔄 Local appointment data removed:', key, 'triggering refresh...');
+          debouncedRefresh();
+        }
+      };
+      
+      // Set up visibility change listener for when user returns to the page
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !isRefreshing) {
+          console.log('🔄 Page became visible, refreshing calendar...');
+          debouncedRefresh();
+        }
+      });
+      
+      // Set up focus event listener for when window gains focus
+      window.addEventListener('focus', () => {
+        if (!isRefreshing) {
+          console.log('🔄 Window gained focus, refreshing calendar...');
+          debouncedRefresh();
+        }
+      });
+      
+      console.log('✅ Automatic calendar sync initialized successfully');
+    }
+    
+    // Debounced refresh function to prevent multiple simultaneous refreshes
+    function debouncedRefresh() {
+      if (isRefreshing) {
+        console.log('🔄 Refresh already in progress, skipping...');
+        return;
+      }
+      
+      if (refreshTimeout) {
+        clearTimeout(refreshTimeout);
+      }
+      
+      refreshTimeout = setTimeout(() => {
+        refreshCalendar();
+      }, 300);
+    }
+    
+    // Enhanced refresh calendar function with better sync and loop prevention
+    function refreshCalendar() {
+      if (isRefreshing) {
+        console.log('🔄 Refresh already in progress, skipping...');
+        return;
+      }
+      
+      isRefreshing = true;
+      console.log('🔄 Refreshing calendar with enhanced sync...');
+      
+      try {
+        // Force reload appointments from storage
+        console.log('📋 Step 1: Force reloading appointments...');
+        
+        // Clear the appointments array first
+        appointments = [];
+        
+        // Force reinitialize doctor data manager if needed
+        if (window.doctorDataManager && typeof window.doctorDataManager.initialize === 'function') {
+          try {
+            window.doctorDataManager.initialize();
+            console.log('✅ Doctor data manager reinitialized');
+          } catch (error) {
+            console.warn('⚠️ Error reinitializing doctor data manager:', error);
+          }
+        }
+        
+        // Reload appointments with fresh data
+        loadAppointments();
+        
+        console.log(`📅 Loaded ${appointments.length} appointments after refresh`);
+        
+        // Regenerate calendar with fresh data
+        console.log('📅 Step 2: Regenerating calendar...');
+        generateCalendar();
+        
+        // Update appointments list with fresh data
+        console.log('📋 Step 3: Updating appointments list...');
+        updateAppointmentsList();
+        
+        // Also refresh all other calendar instances through the calendar sync system
+        if (window.calendarSync && typeof window.calendarSync.refreshAllCalendars === 'function') {
+          console.log('🔄 Step 4: Triggering global calendar sync...');
+          window.calendarSync.refreshAllCalendars();
+        }
+        
+        // Don't trigger storage events to prevent infinite loops
+        console.log('✅ Calendar refreshed successfully with enhanced sync');
+        
+        // Show success message in console for debugging
+        if (appointments.length > 0) {
+          console.log('📅 Calendar now shows appointments for:', appointments.map(apt => `${apt.patientName} (${apt.date})`));
+        } else {
+          console.log('📅 Calendar refreshed but no appointments found');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error refreshing calendar:', error);
+      } finally {
+        // Reset the refreshing flag after a short delay
+        setTimeout(() => {
+          isRefreshing = false;
+        }, 500);
+      }
+    }
+
+  </script>
+</body>
+</html>

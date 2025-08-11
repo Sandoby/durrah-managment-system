@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظام الترخيص - عيادات الدرة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="adsense-integration.js"></script>
+    <!-- Google AdSense Verification Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+         crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px auto;
+            max-width: 1200px;
+        }
+        .license-card {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .license-card:hover {
+            border-color: #007bff;
+            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+        }
+        .license-card.active {
+            border-color: #28a745;
+            background-color: #f8fff9;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .code-display {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="test-container p-4">
+            <div class="text-center mb-4">
+                <h1 class="text-primary">
+                    <i class="fas fa-key me-2"></i>
+                    اختبار نظام الترخيص
+                </h1>
+                <p class="text-muted">نظام إدارة عيادات الدرة - اختبار رموز الترخيص</p>
+            </div>
+
+            <!-- Current Status -->
+            <div class="test-section">
+                <h4><i class="fas fa-info-circle me-2"></i>الحالة الحالية</h4>
+                <div id="currentStatus" class="alert alert-info">
+                    جاري تحميل الحالة...
+                </div>
+            </div>
+
+            <!-- License Generation -->
+            <div class="test-section">
+                <h4><i class="fas fa-magic me-2"></i>توليد رموز الترخيص</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="license-card p-3">
+                            <h5 class="text-primary">الخطة الشهرية</h5>
+                            <p class="text-muted">$75 شهرياً</p>
+                            <button class="btn btn-primary btn-sm" onclick="generateLicense('monthly')">
+                                <i class="fas fa-plus me-1"></i>
+                                توليد رمز
+                            </button>
+                            <div id="monthlyLicense" class="code-display mt-2" style="display: none;"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="license-card p-3">
+                            <h5 class="text-success">الخطة السنوية</h5>
+                            <p class="text-muted">$750 سنوياً</p>
+                            <button class="btn btn-success btn-sm" onclick="generateLicense('annual')">
+                                <i class="fas fa-plus me-1"></i>
+                                توليد رمز
+                            </button>
+                            <div id="annualLicense" class="code-display mt-2" style="display: none;"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="license-card p-3">
+                            <h5 class="text-warning">الخطة مدى الحياة</h5>
+                            <p class="text-muted">$2000 دفعة واحدة</p>
+                            <button class="btn btn-warning btn-sm" onclick="generateLicense('lifetime')">
+                                <i class="fas fa-plus me-1"></i>
+                                توليد رمز
+                            </button>
+                            <div id="lifetimeLicense" class="code-display mt-2" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License Validation -->
+            <div class="test-section">
+                <h4><i class="fas fa-check-circle me-2"></i>اختبار رمز الترخيص</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" id="licenseInput" class="form-control" placeholder="أدخل رمز الترخيص هنا..." maxlength="50">
+                            <button class="btn btn-primary" onclick="validateLicense()">
+                                <i class="fas fa-search me-1"></i>
+                                اختبار
+                            </button>
+                            <button class="btn btn-info" onclick="testChecksum()">
+                                <i class="fas fa-bug me-1"></i>
+                                اختبار الرمز
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-outline-secondary" onclick="clearLicense()">
+                            <i class="fas fa-trash me-1"></i>
+                            مسح
+                        </button>
+                    </div>
+                </div>
+                <div id="validationResult" class="mt-3"></div>
+            </div>
+
+            <!-- Test Actions -->
+            <div class="test-section">
+                <h4><i class="fas fa-cogs me-2"></i>إجراءات الاختبار</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-primary w-100 mb-2" onclick="testInitialSetup()">
+                            <i class="fas fa-play me-1"></i>
+                            اختبار الإعداد الأولي
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-success w-100 mb-2" onclick="testUpgradeModal()">
+                            <i class="fas fa-crown me-1"></i>
+                            اختبار الترقية
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-warning w-100 mb-2" onclick="testLicenseModal()">
+                            <i class="fas fa-key me-1"></i>
+                            اختبار إدخال الترخيص
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-danger w-100 mb-2" onclick="resetSystem()">
+                            <i class="fas fa-redo me-1"></i>
+                            إعادة تعيين النظام
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Information -->
+            <div class="test-section">
+                <h4><i class="fas fa-database me-2"></i>معلومات النظام</h4>
+                <div id="systemInfo" class="row">
+                    <div class="col-md-6">
+                        <h6>معلومات الترخيص:</h6>
+                        <div id="licenseInfo"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>معلومات التطبيق:</h6>
+                        <div id="appInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="license-code-generator.js"></script>
+    <script src="dual-option-manager.js"></script>
+    <script src="initial-setup-modal.js"></script>
+    <script src="dual-option-integration.js"></script>
+    
+    <script>
+        // Initialize the test page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus();
+            updateSystemInfo();
+        });
+
+        // Generate license code
+        function generateLicense(type) {
+            if (window.licenseCodeGenerator) {
+                const licenseCode = window.licenseCodeGenerator.generateLicenseCode(type);
+                const displayElement = document.getElementById(type + 'License');
+                displayElement.textContent = licenseCode;
+                displayElement.style.display = 'block';
+                
+                // Copy to clipboard
+                navigator.clipboard.writeText(licenseCode).then(() => {
+                    showAlert('تم نسخ رمز الترخيص إلى الحافظة', 'success');
+                });
+            } else {
+                showAlert('خطأ: نظام الترخيص غير متاح', 'danger');
+            }
+        }
+
+        // Validate license code
+        function validateLicense() {
+            const licenseCode = document.getElementById('licenseInput').value.trim();
+            const resultDiv = document.getElementById('validationResult');
+            
+            if (!licenseCode) {
+                showAlert('يرجى إدخال رمز الترخيص', 'warning');
+                return;
+            }
+
+            if (window.licenseCodeGenerator) {
+                const validation = window.licenseCodeGenerator.validateLicenseCode(licenseCode);
+                
+                if (validation.valid) {
+                    const subscriptionInfo = window.licenseCodeGenerator.getSubscriptionInfo(licenseCode);
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <h6><i class="fas fa-check-circle me-2"></i>رمز الترخيص صحيح</h6>
+                            <ul class="mb-0">
+                                <li><strong>نوع الاشتراك:</strong> ${getSubscriptionTypeName(validation.subscriptionType)}</li>
+                                <li><strong>تاريخ الإصدار:</strong> ${validation.issueDate.toLocaleDateString('ar-SA')}</li>
+                                <li><strong>الحالة:</strong> ${subscriptionInfo.isActive ? 'نشط' : 'منتهي الصلاحية'}</li>
+                                <li><strong>الحد الأقصى للأطباء:</strong> ${subscriptionInfo.features.maxDoctors === -1 ? 'غير محدود' : subscriptionInfo.features.maxDoctors}</li>
+                                <li><strong>الحد الأقصى للمرضى:</strong> ${subscriptionInfo.features.maxPatients === -1 ? 'غير محدود' : subscriptionInfo.features.maxPatients}</li>
+                            </ul>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h6><i class="fas fa-times-circle me-2"></i>رمز الترخيص غير صحيح</h6>
+                            <p class="mb-0"><strong>السبب:</strong> ${validation.reason}</p>
+                        </div>
+                    `;
+                }
+            } else {
+                showAlert('خطأ: نظام الترخيص غير متاح', 'danger');
+            }
+        }
+
+        // Clear license input
+        function clearLicense() {
+            document.getElementById('licenseInput').value = '';
+            document.getElementById('validationResult').innerHTML = '';
+        }
+
+        // Test initial setup
+        function testInitialSetup() {
+            if (window.initialSetupModal) {
+                window.initialSetupModal.resetSetup();
+                window.initialSetupModal.showInitialSetupModal();
+            } else {
+                showAlert('خطأ: نظام الإعداد الأولي غير متاح', 'danger');
+            }
+        }
+
+        // Test upgrade modal
+        function testUpgradeModal() {
+            if (window.dualOptionManager) {
+                window.dualOptionManager.showUpgradeModal();
+            } else {
+                showAlert('خطأ: نظام الترقية غير متاح', 'danger');
+            }
+        }
+
+        // Test payment modal
+        function testLicenseModal() {
+            if (window.dualOptionManager) {
+                window.dualOptionManager.showPaymentModal('monthly');
+            } else {
+                showAlert('خطأ: نظام الترخيص غير متاح', 'danger');
+            }
+        }
+
+        // Reset system
+        function resetSystem() {
+            if (confirm('هل أنت متأكد من إعادة تعيين النظام؟ سيتم مسح جميع البيانات.')) {
+                localStorage.clear();
+                showAlert('تم إعادة تعيين النظام بنجاح', 'success');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            }
+        }
+
+        // Update status
+        function updateStatus() {
+            const statusDiv = document.getElementById('currentStatus');
+            if (window.dualOptionManager) {
+                const currentMode = window.dualOptionManager.getCurrentMode();
+                const features = window.dualOptionManager.getFeaturesByMode();
+                
+                statusDiv.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>الوضع الحالي:</strong> ${getModeName(currentMode.mode)}<br>
+                            <strong>نوع الاشتراك:</strong> ${getSubscriptionTypeName(currentMode.subscriptionType)}<br>
+                            <strong>الحالة:</strong> ${currentMode.isPremium ? 'مميز' : currentMode.isAdSupported ? 'مدعوم بالإعلانات' : 'تجريبي'}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>الحد الأقصى للأطباء:</strong> ${features.maxDoctors === -1 ? 'غير محدود' : features.maxDoctors}<br>
+                            <strong>الحد الأقصى للمرضى:</strong> ${features.maxPatients === -1 ? 'غير محدود' : features.maxPatients}<br>
+                            <strong>الإعلانات:</strong> ${features.ads ? 'نعم' : 'لا'}
+                        </div>
+                    </div>
+                `;
+            } else {
+                statusDiv.innerHTML = '<div class="alert alert-warning">نظام إدارة الخيارات غير متاح</div>';
+            }
+        }
+
+        // Update system info
+        function updateSystemInfo() {
+            const licenseInfo = document.getElementById('licenseInfo');
+            const appInfo = document.getElementById('appInfo');
+            
+            // License info
+            const licenseKey = localStorage.getItem('durrah_license_key');
+            const subscriptionType = localStorage.getItem('durrah_subscription_type');
+            const issueDate = localStorage.getItem('durrah_license_issue_date');
+            const expiryDate = localStorage.getItem('durrah_license_expiry_date');
+            
+            licenseInfo.innerHTML = `
+                <ul class="list-unstyled">
+                    <li><strong>رمز الترخيص:</strong> ${licenseKey || 'غير محدد'}</li>
+                    <li><strong>نوع الاشتراك:</strong> ${getSubscriptionTypeName(subscriptionType) || 'غير محدد'}</li>
+                    <li><strong>تاريخ الإصدار:</strong> ${issueDate ? new Date(issueDate).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'غير محدد'}</li>
+                    <li><strong>تاريخ الانتهاء:</strong> ${expiryDate ? new Date(expiryDate).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'غير محدد'}</li>
+                </ul>
+            `;
+            
+            // App info
+            const appMode = localStorage.getItem('durrah_app_mode');
+            const subscriptionTier = localStorage.getItem('durrah_subscription_tier');
+            const trialStart = localStorage.getItem('durrah_trial_start');
+            
+            appInfo.innerHTML = `
+                <ul class="list-unstyled">
+                    <li><strong>وضع التطبيق:</strong> ${getModeName(appMode) || 'غير محدد'}</li>
+                    <li><strong>مستوى الاشتراك:</strong> ${getModeName(subscriptionTier) || 'غير محدد'}</li>
+                    <li><strong>تاريخ بداية التجربة:</strong> ${trialStart ? new Date(trialStart).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'غير محدد'}</li>
+                    <li><strong>إعداد أولي:</strong> ${localStorage.getItem('durrah_initial_setup_shown') ? 'مكتمل' : 'غير مكتمل'}</li>
+                </ul>
+            `;
+        }
+
+        // Helper functions
+        function getSubscriptionTypeName(type) {
+            const names = {
+                'monthly': 'شهري',
+                'annual': 'سنوي',
+                'lifetime': 'مدى الحياة',
+                'trial': 'تجريبي',
+                'free': 'مجاني'
+            };
+            return names[type] || type;
+        }
+
+        function getModeName(mode) {
+            const names = {
+                'trial': 'تجريبي',
+                'ad_supported': 'مدعوم بالإعلانات',
+                'premium_monthly': 'مميز شهري',
+                'premium_annual': 'مميز سنوي',
+                'premium_lifetime': 'مميز مدى الحياة'
+            };
+            return names[mode] || mode;
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            const container = document.querySelector('.test-container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Test checksum validation
+        function testChecksum() {
+            const licenseCode = document.getElementById('licenseInput').value.trim();
+            const resultDiv = document.getElementById('validationResult');
+            
+            if (!licenseCode) {
+                showAlert('يرجى إدخال رمز الترخيص', 'warning');
+                return;
+            }
+
+            if (window.licenseCodeGenerator && window.licenseCodeGenerator.testChecksum) {
+                const testResult = window.licenseCodeGenerator.testChecksum(licenseCode);
+                
+                if (testResult.error) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h6><i class="fas fa-times-circle me-2"></i>خطأ في اختبار الرمز</h6>
+                            <p class="mb-0"><strong>السبب:</strong> ${testResult.error}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert ${testResult.valid ? 'alert-success' : 'alert-danger'}">
+                            <h6><i class="fas fa-${testResult.valid ? 'check' : 'times'}-circle me-2"></i>نتيجة اختبار الرمز</h6>
+                            <ul class="mb-0">
+                                <li><strong>الرمز المدخل:</strong> ${testResult.cleanCode}</li>
+                                <li><strong>الأجزاء:</strong> ${testResult.parts.join(' | ')}</li>
+                                <li><strong>الرمز الأساسي:</strong> ${testResult.baseCode}</li>
+                                <li><strong>الرمز المطلوب:</strong> ${testResult.expectedChecksum}</li>
+                                <li><strong>الرمز الفعلي:</strong> ${testResult.actualChecksum}</li>
+                                <li><strong>التطابق:</strong> ${testResult.valid ? 'نعم' : 'لا'}</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+            } else {
+                showAlert('خطأ: نظام الترخيص غير متاح', 'danger');
+            }
+        }
+    </script>
+</body>
+</html> 

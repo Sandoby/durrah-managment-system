@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="financialManagementTitle">الإدارة المالية - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+      <script src="doctor-data-utils.js"></script>
+    <script src="language-manager.js"></script>
+    <script src="adsense-integration.js"></script>
+    <script src="financial-integration-manager.js"></script>
+    <script src="financial-navigation.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      padding: 36px 0;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      border: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      border: none;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+      border: none;
+    }
+
+    .sync-button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .sync-button:hover {
+      background: #229954;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stats-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .stats-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .payment-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #27ae60;
+    }
+
+    .patient-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #3498db;
+    }
+
+    .chart-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="financialManagement">💰 الإدارة المالية</h1>
+                      <p class="mb-0" data-translate="financialManagementDesc">إدارة الإيرادات والمصروفات والمدفوعات</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <a href="doctor-dashboard.html" class="btn btn-light me-2">
+            <i class="fas fa-arrow-left"></i> العودة للوحة التحكم
+          </a>
+          <div class="logout-button"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-primary">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stats-number text-primary" id="totalRevenue">0</div>
+          <div class="text-muted" data-translate="totalRevenue">إجمالي الإيرادات</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-success">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stats-number text-success" id="monthlyRevenue">0</div>
+          <div class="text-muted" data-translate="monthlyRevenue">إيرادات الشهر</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-warning">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stats-number text-warning" id="totalPatients">0</div>
+          <div class="text-muted" data-translate="totalPatients">إجمالي المرضى</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-info">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stats-number text-info" id="pendingPayments">0</div>
+          <div class="text-muted" data-translate="pendingPayments">مدفوعات معلقة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Ad Unit -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h6 class="mb-0"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+          </div>
+          <div class="card-body text-center">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8438551296809978"
+                 data-ad-slot="7685319170"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Section -->
+    <div class="card">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h5 class="mb-0" data-translate="financialActions">🛠️ إجراءات مالية</h5>
+          </div>
+          <div class="col-md-4 text-end">
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addPaymentModal">
+              <i class="fas fa-plus"></i> <span data-translate="addNewPayment">إضافة دفعة جديدة</span>
+            </button>
+            <button class="sync-button" onclick="syncData()">
+              <i class="fas fa-sync-alt"></i> <span data-translate="sync">مزامنة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial Data -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="recentPayments">💰 آخر المدفوعات</h5>
+          </div>
+          <div class="card-body">
+            <div id="recentPayments">
+              <p class="text-muted" data-translate="loadingPayments">جاري تحميل المدفوعات...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="patientsWithPendingPayments">👥 المرضى مع مدفوعات معلقة</h5>
+          </div>
+          <div class="card-body">
+            <div id="pendingPatients">
+              <p class="text-muted" data-translate="loadingData">جاري تحميل البيانات...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Chart -->
+    <div class="chart-container">
+      <h4 class="text-center mb-3" data-translate="monthlyRevenueChart">📊 إيرادات الشهور</h4>
+      <div id="monthlyChart">
+        <div class="text-center text-muted">
+          <i class="fas fa-chart-bar" style="font-size: 3rem; margin: 20px 0;"></i>
+          <p data-translate="chartsComingSoon">سيتم إضافة الرسوم البيانية قريباً</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Payment Modal -->
+  <div class="modal fade" id="addPaymentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="addPaymentForm">
+          <div class="modal-header">
+            <h5 class="modal-title">إضافة دفعة جديدة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="paymentPatient" class="form-label">المريض *</label>
+              <select class="form-select" id="paymentPatient" required>
+                <option value="">-- اختر المريض --</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="paymentAmount" class="form-label">المبلغ *</label>
+              <input type="number" class="form-control" id="paymentAmount" min="0" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label for="paymentMethod" class="form-label">طريقة الدفع *</label>
+              <select class="form-select" id="paymentMethod" required>
+                <option value="">اختر طريقة الدفع</option>
+                <option value="نقدي">نقدي</option>
+                <option value="بطاقة ائتمان">بطاقة ائتمان</option>
+                <option value="تحويل بنكي">تحويل بنكي</option>
+                <option value="شيك">شيك</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="paymentDate" class="form-label">تاريخ الدفع</label>
+              <input type="date" class="form-control" id="paymentDate">
+            </div>
+            <div class="mb-3">
+              <label for="paymentNotes" class="form-label">ملاحظات</label>
+              <textarea class="form-control" id="paymentNotes" rows="3"></textarea>
+            </div>
+            <!-- Doctor Selection for Admin Users -->
+            <div class="mb-3" id="paymentDoctorSelection" style="display: none;">
+              <label for="paymentDoctorSelect" class="form-label">👨‍⚕️ الطبيب المسؤول *</label>
+              <select class="form-select" id="paymentDoctorSelect" required>
+                <option value="">-- اختر الطبيب --</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">➕ إضافة</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="language-manager.js"></script>
+
+  <script>
+    // Global variables
+    let patients = [];
+    let payments = [];
+    let isAdmin = false;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('💰 Financial page loading...');
+      
+      // Wait a bit for all scripts to load
+      setTimeout(() => {
+        initializeFinancialPage();
+      }, 100);
+    });
+
+    function initializeFinancialPage() {
+      console.log('🚀 Starting financial page initialization...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        try {
+          window.languageManager.init();
+          console.log('✅ Language manager initialized');
+        } catch (error) {
+          console.warn('⚠️ Language manager initialization failed:', error);
+        }
+      } else {
+        console.warn('⚠️ Language manager not available');
+      }
+      
+      // Check authentication
+      if (window.authManager) {
+        try {
+          const currentUser = window.authManager.getCurrentUser();
+          if (!currentUser) {
+            console.log('🚪 No authenticated user, redirecting to login');
+            window.location.href = 'login.html';
+            return;
+          }
+          
+          // Check access restrictions - only doctors and admins can access financial page
+          if (currentUser.role === 'receptionist' || currentUser.role === 'nurse') {
+            alert('⛔ عذراً، لا يمكنك الوصول إلى صفحة الإدارة المالية.\n\nسيتم توجيهك إلى صفحة اختيار الطبيب.');
+            window.location.href = 'choose_doctor.html';
+            return;
+          }
+          
+          isAdmin = currentUser.role === 'admin';
+          console.log('✅ User authenticated:', currentUser.role);
+        } catch (error) {
+          console.error('❌ Authentication check failed:', error);
+        }
+      } else {
+        console.warn('⚠️ Auth manager not available');
+      }
+      
+      // Wait for doctor data manager to be available
+      waitForDoctorDataManager();
+    }
+
+    function waitForDoctorDataManager() {
+      let attempts = 0;
+      const maxAttempts = 20; // Wait up to 2 seconds
+      
+      const checkManager = () => {
+        attempts++;
+        console.log(`🔍 Attempt ${attempts}/${maxAttempts} to find Doctor Data Manager...`);
+        
+        if (window.doctorDataManager) {
+          console.log('✅ Doctor Data Manager found:', window.doctorDataManager);
+          initializeDoctorDataManager();
+        } else if (attempts < maxAttempts) {
+          console.log('⏳ Doctor Data Manager not ready, waiting...');
+          setTimeout(checkManager, 100);
+        } else {
+          console.error('❌ Doctor Data Manager not available after maximum attempts');
+          showError('مدير البيانات غير متاح بعد عدة محاولات');
+        }
+      };
+      
+      checkManager();
+    }
+
+    function initializeDoctorDataManager() {
+      try {
+        // Initialize the doctor data manager
+        if (typeof window.doctorDataManager.initialize === 'function') {
+          window.doctorDataManager.initialize();
+          console.log('✅ Doctor Data Manager initialized successfully');
+        } else {
+          console.log('ℹ️ Doctor Data Manager already initialized');
+        }
+        
+        // Load financial data
+        loadFinancialData();
+        
+        // Set up event listeners
+        setupEventListeners();
+        
+        console.log('✅ Financial page initialized');
+        
+      } catch (error) {
+        console.error('❌ Error initializing Doctor Data Manager:', error);
+        showError('خطأ في تهيئة مدير البيانات: ' + error.message);
+      }
+    }
+
+    function showError(message) {
+      document.getElementById('recentPayments').innerHTML = `<p class="text-danger">❌ ${message}</p>`;
+      document.getElementById('pendingPatients').innerHTML = `<p class="text-danger">❌ ${message}</p>`;
+    }
+
+    // Load financial data
+    function loadFinancialData() {
+      console.log('💰 Loading financial data...');
+      
+      try {
+        // Check if doctor data manager is available
+        if (!window.doctorDataManager) {
+          console.error('❌ Doctor Data Manager not available');
+          document.getElementById('recentPayments').innerHTML = '<p class="text-danger">❌ خطأ: مدير البيانات غير متاح</p>';
+          document.getElementById('pendingPatients').innerHTML = '<p class="text-danger">❌ خطأ: مدير البيانات غير متاح</p>';
+          return;
+        }
+        
+        // Check if admin is on non-aggregation page
+        const contextInfo = window.doctorDataManager.getContextInfo();
+        if (contextInfo.isAdmin && !contextInfo.isAggregationPage) {
+          console.log('⚠️ Admin on non-aggregation page - showing limited financial view');
+          showLimitedFinancialView();
+          return;
+        }
+        
+        // Get data from doctor data manager
+        patients = window.doctorDataManager.getCurrentDoctorPatients();
+        payments = window.doctorDataManager.getCurrentDoctorPayments();
+        
+        console.log('✅ Loaded', patients.length, 'patients and', payments.length, 'payments');
+        console.log('🔍 Patients data:', patients);
+        console.log('🔍 Payments data:', payments);
+        
+        // If no data, show message
+        if (patients.length === 0 && payments.length === 0) {
+          console.log('ℹ️ No data available, showing empty state');
+          showEmptyState();
+          return;
+        }
+        
+        // Update statistics
+        updateStatistics();
+        
+        // Load recent payments
+        loadRecentPayments();
+        
+        // Load pending patients
+        loadPendingPatients();
+        
+        // Update patient dropdown
+        updatePatientDropdown();
+        
+      } catch (error) {
+        console.error('❌ Error loading financial data:', error);
+        document.getElementById('recentPayments').innerHTML = '<p class="text-danger">❌ خطأ في تحميل البيانات: ' + error.message + '</p>';
+        document.getElementById('pendingPatients').innerHTML = '<p class="text-danger">❌ خطأ في تحميل البيانات: ' + error.message + '</p>';
+      }
+    }
+
+    // Show limited financial view for admin on non-aggregation pages
+    function showLimitedFinancialView() {
+      const mainContent = document.querySelector('.main-content');
+      if (mainContent) {
+        mainContent.innerHTML = `
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="fas fa-info-circle text-info" style="font-size: 3rem;"></i>
+                  <h5 class="mt-3">عرض محدود</h5>
+                  <p class="text-muted">
+                    هذه الصفحة مخصصة للأطباء فقط. للوصول إلى جميع البيانات المالية، 
+                    يرجى الانتقال إلى <a href="financial-management.html" class="text-primary">الإدارة المالية الإدارية</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Show empty state when no data is available
+    function showEmptyState() {
+      document.getElementById('recentPayments').innerHTML = `
+        <div class="text-center text-muted py-4">
+          <i class="fas fa-inbox fa-3x mb-3"></i>
+          <p>لا توجد مدفوعات مسجلة</p>
+          <small>قم بإضافة دفعة جديدة لبدء تتبع الإيرادات</small>
+        </div>
+      `;
+      
+      document.getElementById('pendingPatients').innerHTML = `
+        <div class="text-center text-muted py-4">
+          <i class="fas fa-users fa-3x mb-3"></i>
+          <p>لا توجد مدفوعات معلقة</p>
+          <small>جميع المرضى محدثون في المدفوعات</small>
+        </div>
+      `;
+      
+      // Update statistics to show zeros
+      document.getElementById('totalRevenue').textContent = '0 ج.م';
+      document.getElementById('monthlyRevenue').textContent = '0 ج.م';
+      document.getElementById('totalPatients').textContent = '0';
+      document.getElementById('pendingPayments').textContent = '0';
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Add payment form
+      document.getElementById('addPaymentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewPayment();
+      });
+    }
+
+    // Update statistics
+    function updateStatistics() {
+      try {
+        // Calculate total revenue
+        const totalRevenue = payments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+        
+        // Calculate monthly revenue
+        const monthlyRevenue = window.doctorDataManager.calculateMonthlyRevenue(payments);
+        
+        // Calculate pending payments
+        let pendingPayments = 0;
+        patients.forEach(patient => {
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientPayments(patient.id);
+          const remaining = totalCost - totalPaid;
+          if (remaining > 0) {
+            pendingPayments++;
+          }
+        });
+        
+        // Update UI
+        try {
+          document.getElementById('totalRevenue').textContent = window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(totalRevenue) : totalRevenue.toLocaleString('ar-SA') + ' ج.م';
+          document.getElementById('monthlyRevenue').textContent = window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(monthlyRevenue) : monthlyRevenue.toLocaleString('ar-SA') + ' ج.م';
+        } catch (error) {
+          console.warn('⚠️ Currency formatting failed, using fallback:', error);
+          document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString('ar-SA') + ' ج.م';
+          document.getElementById('monthlyRevenue').textContent = monthlyRevenue.toLocaleString('ar-SA') + ' ج.م';
+        }
+        document.getElementById('totalPatients').textContent = patients.length;
+        document.getElementById('pendingPayments').textContent = pendingPayments;
+        
+      } catch (error) {
+        console.error('❌ Error updating statistics:', error);
+      }
+    }
+
+    // Calculate patient payments
+    function calculatePatientPayments(patientId) {
+      const patientPayments = payments.filter(pay => pay.patientId == patientId);
+      return patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+    }
+
+    // Load recent payments
+    function loadRecentPayments() {
+      try {
+        // Sort payments by date (newest first)
+        const sortedPayments = [...payments].sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        const container = document.getElementById('recentPayments');
+        
+        if (sortedPayments.length === 0) {
+          container.innerHTML = '<p class="text-muted">لا توجد مدفوعات مسجلة</p>';
+          return;
+        }
+        
+        let html = '';
+        sortedPayments.slice(0, 10).forEach(payment => {
+          const patient = patients.find(p => p.id == payment.patientId);
+          const patientName = patient ? patient.name : 'مريض غير محدد';
+          
+          html += `
+            <div class="payment-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>${patientName}</strong>
+                  <br><small class="text-muted">${payment.date}</small>
+                </div>
+                <div class="text-end">
+                  <span class="badge bg-success">${(() => {
+                    try {
+                      return window.currencyManager ? 
+                        window.currencyManager.formatAmount(payment.amount) : payment.amount + ' ج.م';
+                    } catch (error) {
+                      return payment.amount + ' ج.م';
+                    }
+                  })()}</span>
+                  <br><small class="text-muted">${payment.method || 'غير محدد'}</small>
+                </div>
+              </div>
+              ${payment.notes ? `<small class="text-muted">${payment.notes}</small>` : ''}
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+        
+      } catch (error) {
+        console.error('❌ Error loading recent payments:', error);
+      }
+    }
+
+    // Load pending patients
+    function loadPendingPatients() {
+      try {
+        const pendingPatients = patients.filter(patient => {
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientPayments(patient.id);
+          const remaining = totalCost - totalPaid;
+          return remaining > 0;
+        });
+        
+        const container = document.getElementById('pendingPatients');
+        
+        if (pendingPatients.length === 0) {
+          container.innerHTML = '<p class="text-muted">لا توجد مدفوعات معلقة</p>';
+          return;
+        }
+        
+        let html = '';
+        pendingPatients.forEach(patient => {
+          const totalCost = parseFloat(patient.totalCost) || 0;
+          const totalPaid = calculatePatientPayments(patient.id);
+          const remaining = totalCost - totalPaid;
+          
+          html += `
+            <div class="patient-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>${patient.name}</strong>
+                  <br><small class="text-muted">📞 ${patient.phone}</small>
+                </div>
+                <div class="text-end">
+                                    <span class="badge bg-warning">${(() => {
+                    try {
+                      return window.currencyManager ? 
+                        window.currencyManager.formatAmount(remaining) : remaining + ' ج.م';
+                    } catch (error) {
+                      return remaining + ' ج.م';
+                    }
+                  })()}</span>
+                  <br><small class="text-muted">متبقي</small>
+                </div>
+              </div>
+              <div class="mt-2">
+                <small class="text-muted">
+                  إجمالي التكلفة: ${(() => {
+                    try {
+                      return window.currencyManager ? 
+                        window.currencyManager.formatAmount(totalCost) : totalCost + ' ج.م';
+                    } catch (error) {
+                      return totalCost + ' ج.م';
+                    }
+                  })()} | المدفوع: ${(() => {
+                    try {
+                      return window.currencyManager ? 
+                        window.currencyManager.formatAmount(totalPaid) : totalPaid + ' ج.م';
+                    } catch (error) {
+                      return totalPaid + ' ج.م';
+                    }
+                  })()}
+                </small>
+              </div>
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+        
+      } catch (error) {
+        console.error('❌ Error loading pending patients:', error);
+      }
+    }
+
+    // Update patient dropdown
+    function updatePatientDropdown() {
+      const dropdown = document.getElementById('paymentPatient');
+      
+      // Clear existing options
+      dropdown.innerHTML = '<option value="">-- اختر المريض --</option>';
+      
+      // Add patient options
+      patients.forEach(patient => {
+        const option = document.createElement('option');
+        option.value = patient.id;
+        option.textContent = `${patient.name} - ${patient.phone}`;
+        dropdown.appendChild(option);
+      });
+      
+      // Update doctor dropdown for admin users
+      if (isAdmin) {
+        updateDoctorDropdown();
+      }
+    }
+    
+    // Update doctor dropdown for admin users
+    function updateDoctorDropdown() {
+      const doctorSelection = document.getElementById('paymentDoctorSelection');
+      const doctorDropdown = document.getElementById('paymentDoctorSelect');
+      
+      // Show doctor selection for admin users
+      doctorSelection.style.display = 'block';
+      
+      // Clear existing options
+      doctorDropdown.innerHTML = '<option value="">-- اختر الطبيب --</option>';
+      
+      // Get all doctors
+      const doctors = window.doctorDataManager.getAllDoctors();
+      
+      // Add doctor options
+      doctors.forEach(doctor => {
+        const option = document.createElement('option');
+        option.value = doctor.id;
+        option.textContent = doctor.name;
+        doctorDropdown.appendChild(option);
+      });
+    }
+
+    // Add new payment
+    function addNewPayment() {
+      console.log('💰 Adding new payment...');
+      
+      const patientId = document.getElementById('paymentPatient').value;
+      const amount = parseFloat(document.getElementById('paymentAmount').value);
+      const method = document.getElementById('paymentMethod').value;
+      const date = document.getElementById('paymentDate').value || new Date().toISOString().split('T')[0];
+      const notes = document.getElementById('paymentNotes').value || '';
+      
+      console.log('📋 Payment data:', { patientId, amount, method, date, notes });
+      
+      if (!patientId) {
+        alert('يرجى اختيار المريض');
+        return;
+      }
+      
+      if (isNaN(amount) || amount <= 0) {
+        alert('يرجى إدخال مبلغ صحيح');
+        return;
+      }
+      
+      if (!method) {
+        alert('يرجى اختيار طريقة الدفع');
+        return;
+      }
+      
+      const patient = patients.find(p => p.id == patientId);
+      if (!patient) {
+        alert('المريض غير موجود');
+        return;
+      }
+      
+      const paymentData = {
+        patientId: parseInt(patientId),
+        patientName: patient.name,
+        amount: amount,
+        method: method,
+        date: date,
+        notes: notes
+      };
+      
+      // For admin users, add doctor ID
+      if (isAdmin) {
+        const selectedDoctorId = document.getElementById('paymentDoctorSelect').value;
+        if (!selectedDoctorId) {
+          alert('يرجى اختيار الطبيب المسؤول');
+          return;
+        }
+        paymentData.doctorId = selectedDoctorId;
+      }
+      
+      console.log('📦 Payment data to add:', paymentData);
+      console.log('🔧 Doctor data manager:', window.doctorDataManager);
+      
+      try {
+        // Add payment using doctor data manager
+        const success = window.doctorDataManager.addPayment(paymentData);
+        
+        console.log('✅ Add payment result:', success);
+        
+        if (success) {
+          alert('✅ تم إضافة الدفعة بنجاح!');
+          
+          // Close modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('addPaymentModal'));
+          modal.hide();
+          
+          // Reset form
+          document.getElementById('addPaymentForm').reset();
+          
+          // Reload data
+          loadFinancialData();
+        } else {
+          alert('❌ حدث خطأ أثناء إضافة الدفعة');
+        }
+      } catch (error) {
+        console.error('❌ Error adding payment:', error);
+        alert('❌ حدث خطأ أثناء إضافة الدفعة: ' + error.message);
+      }
+    }
+
+    // Sync data function
+    function syncData() {
+      console.log('🔄 Syncing financial data...');
+      
+      // Reload financial data
+      loadFinancialData();
+      
+      alert('✅ تمت مزامنة البيانات المالية بنجاح!');
+    }
+
+    // Listen for storage changes
+    window.addEventListener('storage', function(e) {
+      if (e.key && (e.key.includes('patients_') || e.key.includes('payments_'))) {
+        console.log('📦 Storage changed, reloading financial data...');
+        loadFinancialData();
+      }
+    });
+  </script>
+</body>
+</html>

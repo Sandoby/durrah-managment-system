@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="patientFinancialTitle">الملف المالي للمريض - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <link href="electron-fixes.css" rel="stylesheet">
+  <script src="electron-input-fix.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <script src="doctor-data-utils.js"></script>
+  <script src="financial-integration-manager.js"></script>
+  <script src="financial-navigation.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container mt-4">
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3><i class="fas fa-user-injured"></i> <span data-translate="patientFinancialFile">الملف المالي للمريض</span></h3>
+              <div>
+                <button class="btn btn-info btn-sm me-2" onclick="goToPatientProfile()">
+                  <i class="fas fa-user"></i> <span data-translate="patientProfile">ملف المريض</span>
+                </button>
+                <button class="btn btn-warning btn-sm me-2" onclick="goToDoctorFinancial()">
+                  <i class="fas fa-chart-line"></i> <span data-translate="doctorFinancial">المالية العامة للطبيب</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="goBack()">
+                  <i class="fas fa-arrow-right"></i> <span data-translate="goBack">رجوع</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="patientInfo" class="alert alert-info">
+              <h5><i class="fas fa-spinner fa-spin"></i> جاري تحميل معلومات المريض...</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <i class="fas fa-file-invoice fa-2x text-primary mb-2"></i>
+            <h4 id="totalInvoices" class="text-primary">0</h4>
+            <p class="text-muted" data-translate="totalInvoices">إجمالي الفواتير</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <i class="fas fa-credit-card fa-2x text-success mb-2"></i>
+            <h4 id="totalPaid" class="text-success">0</h4>
+            <p class="text-muted" data-translate="totalPaid">إجمالي المدفوع</p>
+          </div>
+        </div>
+      </div>
+             <div class="col-md-3">
+         <div class="card text-center">
+           <div class="card-body">
+             <i class="fas fa-money-bill-wave fa-2x text-info mb-2"></i>
+             <h4 id="totalCost" class="text-info">0</h4>
+             <p class="text-muted" data-translate="totalCost">التكلفة الإجمالية</p>
+           </div>
+         </div>
+       </div>
+       <div class="col-md-3">
+         <div class="card text-center">
+           <div class="card-body">
+             <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+             <h4 id="totalPending" class="text-warning">0</h4>
+             <p class="text-muted" data-translate="remainingAmount">المبلغ المتبقي</p>
+           </div>
+         </div>
+       </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <i class="fas fa-calendar-check fa-2x text-info mb-2"></i>
+            <h4 id="totalAppointments" class="text-info">0</h4>
+            <p class="text-muted" data-translate="totalAppointments">إجمالي المواعيد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+         <!-- Total Cost Management -->
+     <div class="row mb-4">
+       <div class="col-12">
+         <div class="card">
+           <div class="card-header d-flex justify-content-between align-items-center">
+             <h5><i class="fas fa-money-bill-wave"></i> إدارة التكلفة الإجمالية</h5>
+             <button class="btn btn-info btn-sm" onclick="showTotalCostModal()">
+               <i class="fas fa-edit"></i> تعديل التكلفة الإجمالية
+             </button>
+           </div>
+           <div class="card-body">
+             <div class="row">
+               <div class="col-md-4">
+                 <div class="text-center">
+                   <h6 class="text-muted">التكلفة الإجمالية</h6>
+                   <h4 id="displayTotalCost" class="text-info">0 ج.م</h4>
+                 </div>
+               </div>
+               <div class="col-md-4">
+                 <div class="text-center">
+                   <h6 class="text-muted">إجمالي المدفوع</h6>
+                   <h4 id="displayTotalPaid" class="text-success">0 ج.م</h4>
+                 </div>
+               </div>
+               <div class="col-md-4">
+                 <div class="text-center">
+                   <h6 class="text-muted">المبلغ المتبقي</h6>
+                   <h4 id="displayRemaining" class="text-warning">0 ج.م</h4>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </div>
+
+     <!-- Content -->
+     <div class="row">
+       <div class="col-md-6">
+         <div class="card">
+           <div class="card-header d-flex justify-content-between align-items-center">
+             <h5><i class="fas fa-file-invoice"></i> فواتير المريض</h5>
+             <button class="btn btn-primary btn-sm" onclick="printPatientInvoice()">
+               <i class="fas fa-print"></i> طباعة الفاتورة
+             </button>
+           </div>
+           <div class="card-body">
+             <div id="invoicesList">
+               <p class="text-muted text-center">لا توجد فواتير</p>
+             </div>
+           </div>
+         </div>
+       </div>
+      
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5><i class="fas fa-credit-card"></i> مدفوعات المريض</h5>
+            <button class="btn btn-success btn-sm" onclick="showPaymentModal()">
+              <i class="fas fa-plus"></i> تسجيل دفعة
+            </button>
+          </div>
+          <div class="card-body">
+            <div id="paymentsList">
+              <p class="text-muted text-center">لا توجد مدفوعات</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+     </div>
+
+       <!-- Total Cost Modal -->
+    <div class="modal fade" id="totalCostModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">تعديل التكلفة الإجمالية</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">المريض</label>
+              <input type="text" class="form-control" id="totalCostPatientName" readonly>
+            </div>
+            <div class="mb-3">
+                              <label class="form-label">التكلفة الإجمالية (${window.currencyManager ? window.currencyManager.getCurrencySymbol() : 'ج.م'})</label>
+              <input type="number" class="form-control" id="totalCostAmount" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">ملاحظات</label>
+              <textarea class="form-control" id="totalCostNotes" rows="3" placeholder="مثال: تكلفة العلاج الكامل، أو تكلفة الجلسات"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="button" class="btn btn-info" onclick="saveTotalCost()">حفظ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">تسجيل دفعة جديدة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">المريض</label>
+              <input type="text" class="form-control" id="paymentPatientName" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">التكلفة الإجمالية</label>
+              <input type="text" class="form-control" id="paymentTotalCost" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">المبلغ المتبقي</label>
+              <input type="text" class="form-control" id="paymentRemaining" readonly>
+            </div>
+            <div class="mb-3">
+                              <label class="form-label">مبلغ الدفعة (${window.currencyManager ? window.currencyManager.getCurrencySymbol() : 'ج.م'})</label>
+              <input type="number" class="form-control" id="paymentAmount" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">طريقة الدفع</label>
+              <select class="form-control" id="paymentMethod">
+                <option value="cash">نقدي</option>
+                <option value="card">بطاقة</option>
+                <option value="transfer">تحويل</option>
+                <option value="check">شيك</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">ملاحظات</label>
+              <textarea class="form-control" id="paymentNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="button" class="btn btn-success" onclick="savePayment()">حفظ الدفعة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script>
+         // Global variables
+     let currentPatient = null;
+     let currentDoctorId = null;
+     let currentPatientId = null;
+     let patientTotalCost = 0;
+     let patientPayments = [];
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('🚀 Patient Financial page loading...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+        
+
+      }
+      
+      // Get URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      currentPatientId = urlParams.get('patientId');
+      currentDoctorId = urlParams.get('doctorId');
+      
+      console.log('📋 Patient ID:', currentPatientId);
+      console.log('📋 Doctor ID:', currentDoctorId);
+      
+      if (!currentPatientId || !currentDoctorId) {
+        alert('معرف المريض أو الطبيب مفقود');
+        goBack();
+        return;
+      }
+      
+      // Load patient data
+      loadPatientData();
+    });
+
+    // Load patient data
+    function loadPatientData() {
+      try {
+        // Get patient from doctor's patients list
+        const patientsKey = `patients_${currentDoctorId}`;
+        const allPatients = JSON.parse(localStorage.getItem(patientsKey)) || [];
+        
+        currentPatient = allPatients.find(p => p.id == currentPatientId);
+        
+        if (!currentPatient) {
+          throw new Error('لم يتم العثور على المريض');
+        }
+        
+                 // Load patient's total cost and payments
+         loadPatientFinancialData();
+         
+         // Display patient info
+         displayPatientInfo();
+        
+      } catch (error) {
+        console.error('❌ Error loading patient:', error);
+        document.getElementById('patientInfo').innerHTML = `
+          <div class="alert alert-danger">
+            <h5>❌ خطأ في تحميل بيانات المريض</h5>
+            <p>${error.message}</p>
+            <button class="btn btn-primary" onclick="goBack()">رجوع</button>
+          </div>
+        `;
+      }
+    }
+
+    // Display patient information
+    function displayPatientInfo() {
+      const patientInfoEl = document.getElementById('patientInfo');
+      
+      const html = `
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fas fa-user"></i> معلومات المريض</h5>
+            <p><strong>الاسم:</strong> ${currentPatient.name}</p>
+            <p><strong>العمر:</strong> ${currentPatient.age || 'غير محدد'} ${currentPatient.age ? 'سنة' : ''}</p>
+            <p><strong>الهاتف:</strong> ${currentPatient.phone || 'غير محدد'}</p>
+          </div>
+          <div class="col-md-6">
+            <h5><i class="fas fa-info-circle"></i> معلومات إضافية</h5>
+            <p><strong>العنوان:</strong> ${currentPatient.address || 'غير محدد'}</p>
+            <p><strong>تاريخ التسجيل:</strong> ${currentPatient.createdAt ? new Date(currentPatient.createdAt).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'غير محدد'}</p>
+            <p><strong>معرف المريض:</strong> ${currentPatient.id}</p>
+          </div>
+        </div>
+      `;
+      
+             patientInfoEl.innerHTML = html;
+     }
+
+     // Load patient financial data
+     function loadPatientFinancialData() {
+       try {
+         // Load patient's total cost
+         const totalCostKey = `patient_total_cost_${currentPatientId}`;
+         const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { amount: 0, notes: '', updatedAt: null };
+         patientTotalCost = totalCostData.amount || 0;
+         
+         // Load patient's payments
+         const paymentsKey = `payments_${currentDoctorId}`;
+         const allPayments = JSON.parse(localStorage.getItem(paymentsKey)) || [];
+         patientPayments = allPayments.filter(pay => pay.patientId == currentPatientId);
+         
+         // Calculate statistics
+         calculateFinancialStatistics();
+         
+       } catch (error) {
+         console.error('❌ Error loading financial data:', error);
+       }
+     }
+
+     // Calculate financial statistics
+     function calculateFinancialStatistics() {
+       const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+       const totalPending = patientTotalCost - totalPaid;
+       
+       // Update statistics cards
+       document.getElementById('totalCost').textContent = patientTotalCost.toFixed(2);
+       document.getElementById('totalPaid').textContent = totalPaid.toFixed(2);
+       document.getElementById('totalPending').textContent = totalPending.toFixed(2);
+       document.getElementById('totalInvoices').textContent = '0'; // Placeholder for invoices
+       document.getElementById('totalAppointments').textContent = '0'; // Placeholder for appointments
+       
+       // Update detailed display
+               document.getElementById('displayTotalCost').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(patientTotalCost) : patientTotalCost.toFixed(2) + ' ج.م';
+        document.getElementById('displayTotalPaid').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid.toFixed(2) + ' ج.م';
+        document.getElementById('displayRemaining').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(totalPending) : totalPending.toFixed(2) + ' ج.م';
+       
+       // Update payment list
+       displayPayments();
+     }
+
+     // Display payments
+     function displayPayments() {
+       const paymentsListEl = document.getElementById('paymentsList');
+       
+       if (patientPayments.length === 0) {
+         paymentsListEl.innerHTML = '<p class="text-muted text-center">لا توجد مدفوعات</p>';
+         return;
+       }
+       
+       const html = patientPayments.map(payment => `
+         <div class="border-bottom pb-2 mb-2">
+           <div class="d-flex justify-content-between align-items-start">
+             <div>
+               <h6 class="mb-1">دفعة ${payment.method === 'cash' ? 'نقدية' : payment.method === 'card' ? 'بطاقة' : payment.method === 'transfer' ? 'تحويل' : 'شيك'}</h6>
+               <small class="text-muted">${payment.date}</small>
+               ${payment.notes ? `<br><small class="text-info">${payment.notes}</small>` : ''}
+             </div>
+             <div class="text-end">
+                               <span class="badge bg-success">${window.currencyManager ? 
+                    window.currencyManager.formatAmount(parseFloat(payment.amount)) : parseFloat(payment.amount).toFixed(2) + ' ج.م'}</span>
+               <button class="btn btn-sm btn-outline-danger ms-1" onclick="deletePayment(${payment.id})">
+                 <i class="fas fa-trash"></i>
+               </button>
+             </div>
+           </div>
+         </div>
+       `).join('');
+       
+       paymentsListEl.innerHTML = html;
+     }
+
+     // Navigation functions
+    function goToPatientProfile() {
+      window.location.href = `profile.html?id=${currentPatientId}&doctor=${currentDoctorId}`;
+    }
+
+    function goToDoctorFinancial() {
+      window.location.href = `financial.html?doctor=${currentDoctorId}`;
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+
+         // Print patient invoice
+     function printPatientInvoice() {
+       if (!currentPatient) {
+         alert('لم يتم العثور على بيانات المريض');
+         return;
+       }
+       
+       // Get clinic information from settings
+       const clinicInfo = getClinicInfo();
+       
+       // Create invoice content
+       const invoiceContent = `
+         <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px;">
+           <div style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px;">
+             <h1 style="color: #2c3e50; margin: 0;">${clinicInfo.name}</h1>
+             <h3 style="color: #7f8c8d; margin: 10px 0;">فاتورة مالية</h3>
+             <p style="margin: 5px 0;">تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA', { calendar: 'gregory' })}</p>
+           </div>
+          
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">معلومات المريض</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div>
+                <p><strong>الاسم:</strong> ${currentPatient.name}</p>
+                <p><strong>العمر:</strong> ${currentPatient.age || 'غير محدد'} سنة</p>
+                <p><strong>الهاتف:</strong> ${currentPatient.phone || 'غير محدد'}</p>
+              </div>
+              <div>
+                <p><strong>العنوان:</strong> ${currentPatient.address || 'غير محدد'}</p>
+                <p><strong>معرف المريض:</strong> ${currentPatient.id}</p>
+                <p><strong>تاريخ التسجيل:</strong> ${currentPatient.createdAt ? new Date(currentPatient.createdAt).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'غير محدد'}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">التفاصيل المالية</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                          <p><strong>التكلفة الإجمالية:</strong> <span style="color: #3498db; font-size: 18px;">${window.currencyManager ? 
+                    window.currencyManager.formatAmountWithLocale(patientTotalCost) : patientTotalCost.toFixed(2) + ' ج.م'}</span></p>
+        <p><strong>إجمالي المدفوع:</strong> <span style="color: #27ae60; font-size: 18px;">${window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0)) : patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0).toFixed(2) + ' ج.م'}</span></p>
+        <p><strong>المبلغ المتبقي:</strong> <span style="color: #e74c3c; font-size: 18px;">${window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(patientTotalCost - patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0)) : (patientTotalCost - patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0)).toFixed(2) + ' ج.م'}</span></p>
+                </div>
+                <div>
+                  <p><strong>عدد الدفعات:</strong> ${patientPayments.length}</p>
+                  <p><strong>آخر دفعة:</strong> ${patientPayments.length > 0 ? new Date(patientPayments[patientPayments.length - 1].date).toLocaleDateString('ar-SA', { calendar: 'gregory' }) : 'لا توجد'}</p>
+                  <p><strong>حالة الدفع:</strong> <span style="color: ${(patientTotalCost - patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0)) <= 0 ? '#27ae60' : '#e74c3c'};">${(patientTotalCost - patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0)) <= 0 ? 'مكتمل' : 'غير مكتمل'}</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          ${patientPayments.length > 0 ? `
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #bdc3c7; padding-bottom: 10px;">سجل الدفعات</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+              <thead>
+                <tr style="background: #34495e; color: white;">
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">التاريخ</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">المبلغ</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">طريقة الدفع</th>
+                  <th style="padding: 12px; text-align: right; border: 1px solid #ddd;">ملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${patientPayments.map(payment => `
+                  <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.date}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; color: #27ae60; font-weight: bold;">${window.currencyManager ? 
+                      window.currencyManager.formatAmount(parseFloat(payment.amount)) : parseFloat(payment.amount).toFixed(2) + ' ج.م'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.method === 'cash' ? 'نقدي' : payment.method === 'card' ? 'بطاقة' : payment.method === 'transfer' ? 'تحويل' : 'شيك'}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">${payment.notes || '-'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          ` : ''}
+          
+                     <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #333;">
+             <p style="color: #7f8c8d; margin: 5px 0;">شكراً لثقتكم في ${clinicInfo.name}</p>
+             <p style="color: #7f8c8d; margin: 5px 0;">للاستفسارات: ${clinicInfo.phone}</p>
+           </div>
+        </div>
+      `;
+      
+      // Create new window for printing
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(`
+        <html dir="rtl">
+          <head>
+            <title>فاتورة المريض - ${currentPatient.name}</title>
+            <style>
+              @media print {
+                body { margin: 0; }
+                .no-print { display: none; }
+              }
+            </style>
+          </head>
+          <body>
+            ${invoiceContent}
+            <div class="no-print" style="text-align: center; margin-top: 20px;">
+              <button onclick="window.print()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">طباعة الفاتورة</button>
+              <button onclick="window.close()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">إغلاق</button>
+            </div>
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+         // Show total cost modal
+     function showTotalCostModal() {
+       document.getElementById('totalCostPatientName').value = currentPatient.name;
+       document.getElementById('totalCostAmount').value = patientTotalCost;
+       
+       // Load existing notes if any
+       const totalCostKey = `patient_total_cost_${currentPatientId}`;
+       const totalCostData = JSON.parse(localStorage.getItem(totalCostKey)) || { notes: '' };
+       document.getElementById('totalCostNotes').value = totalCostData.notes || '';
+       
+       const modal = new bootstrap.Modal(document.getElementById('totalCostModal'));
+       modal.show();
+     }
+
+     // Save total cost
+     function saveTotalCost() {
+       const amount = parseFloat(document.getElementById('totalCostAmount').value);
+       const notes = document.getElementById('totalCostNotes').value;
+       
+       if (!amount || amount < 0) {
+         alert('يرجى إدخال مبلغ صحيح');
+         return;
+       }
+       
+       const totalCostData = {
+         patientId: currentPatientId,
+         doctorId: currentDoctorId,
+         patientName: currentPatient.name,
+         amount: amount,
+         notes: notes,
+         updatedAt: new Date().toISOString()
+       };
+       
+       // Save to localStorage
+       const totalCostKey = `patient_total_cost_${currentPatientId}`;
+       localStorage.setItem(totalCostKey, JSON.stringify(totalCostData));
+       
+       // Update local variable
+       patientTotalCost = amount;
+       
+       // Refresh display
+       calculateFinancialStatistics();
+       
+       // Close modal
+       const modal = bootstrap.Modal.getInstance(document.getElementById('totalCostModal'));
+       modal.hide();
+       
+       alert('تم حفظ التكلفة الإجمالية بنجاح!');
+     }
+
+     // Show payment modal
+     function showPaymentModal() {
+       // Check if total cost is set
+       if (patientTotalCost <= 0) {
+         alert('يرجى تحديد التكلفة الإجمالية أولاً قبل تسجيل الدفعات');
+         return;
+       }
+       
+       // Calculate remaining amount
+       const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+       const remaining = patientTotalCost - totalPaid;
+       
+       if (remaining <= 0) {
+         alert('تم سداد التكلفة الإجمالية بالكامل!');
+         return;
+       }
+       
+       // Fill modal with current data
+       document.getElementById('paymentPatientName').value = currentPatient.name;
+       document.getElementById('paymentTotalCost').value = patientTotalCost.toFixed(2) + ' ج.م';
+       document.getElementById('paymentRemaining').value = remaining.toFixed(2) + ' ج.م';
+       document.getElementById('paymentAmount').value = '';
+       document.getElementById('paymentMethod').value = 'cash';
+       document.getElementById('paymentNotes').value = '';
+       
+       // Set max amount to remaining
+       document.getElementById('paymentAmount').max = remaining;
+       
+       // Show modal
+       const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+       modal.show();
+     }
+
+     // Save payment
+     function savePayment() {
+       const amount = parseFloat(document.getElementById('paymentAmount').value);
+       const method = document.getElementById('paymentMethod').value;
+       const notes = document.getElementById('paymentNotes').value;
+       
+       if (!amount || amount <= 0) {
+         alert('يرجى إدخال مبلغ صحيح');
+         return;
+       }
+       
+       // Calculate remaining amount
+       const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+       const remaining = patientTotalCost - totalPaid;
+       
+       if (amount > remaining) {
+         alert(`المبلغ المدخل (${amount.toFixed(2)} ج.م) أكبر من المبلغ المتبقي (${remaining.toFixed(2)} ج.م)`);
+         return;
+       }
+       
+       // Create payment object
+       const payment = {
+         id: Date.now(),
+         patientId: currentPatientId,
+         patientName: currentPatient.name,
+         doctorId: currentDoctorId,
+         amount: amount,
+         method: method,
+         notes: notes,
+         date: new Date().toLocaleDateString('ar-SA', { calendar: 'gregory' }),
+         createdAt: new Date().toISOString()
+       };
+       
+       // Save to doctor's payments
+       const paymentsKey = `payments_${currentDoctorId}`;
+       const allPayments = JSON.parse(localStorage.getItem(paymentsKey)) || [];
+       allPayments.push(payment);
+       localStorage.setItem(paymentsKey, JSON.stringify(allPayments));
+       
+       // Update local data
+       patientPayments.push(payment);
+       
+       // Refresh display
+       calculateFinancialStatistics();
+       
+       // Close modal
+       const modal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+       modal.hide();
+       
+       // Show success message
+       const newRemaining = patientTotalCost - (totalPaid + amount);
+       if (newRemaining <= 0) {
+         alert('تم تسجيل الدفعة بنجاح! تم سداد التكلفة الإجمالية بالكامل! 🎉');
+       } else {
+         alert(`تم تسجيل الدفعة بنجاح! المبلغ المتبقي: ${newRemaining.toFixed(2)} ج.م`);
+       }
+     }
+
+     // Delete payment
+     function deletePayment(paymentId) {
+       if (confirm('هل أنت متأكد من حذف هذه الدفعة؟')) {
+         // Remove from doctor's payments
+         const paymentsKey = `payments_${currentDoctorId}`;
+         const allPayments = JSON.parse(localStorage.getItem(paymentsKey)) || [];
+         const updatedPayments = allPayments.filter(pay => pay.id !== paymentId);
+         localStorage.setItem(paymentsKey, JSON.stringify(updatedPayments));
+         
+         // Update local data
+         patientPayments = patientPayments.filter(pay => pay.id !== paymentId);
+         
+         // Refresh display
+         calculateFinancialStatistics();
+         
+         alert('تم حذف الدفعة بنجاح!');
+       }
+     }
+  </script>
+  
+  <!-- Footer -->
+  <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+  ">
+    © 2025 جميع الحقوق محفوظة - عبدالرحمن السندوبي
+  </footer>
+</body>
+</html> 

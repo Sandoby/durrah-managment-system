@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-translate="doctorDashboardTitle">لوحة تحكم الطبيب - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <script src="doctor-data-utils.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      padding: 36px 0;
+      margin-bottom: 36px;
+    }
+
+    .doctor-info-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .doctor-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stats-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .quick-action-btn {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 25px;
+      margin: 10px;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-2px);
+      color: white;
+      text-decoration: none;
+    }
+
+    .schedule-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+    }
+
+    .schedule-time {
+      background: #3498db;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-left: 15px;
+      font-weight: bold;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .schedule-details {
+      flex: 1;
+    }
+
+    .patient-name {
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    .doctor-name {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .appointment-reason {
+      color: #34495e;
+      font-size: 0.85rem;
+    }
+
+    .activity-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+    }
+
+    .activity-icon {
+      font-size: 1.5rem;
+      margin-left: 15px;
+      width: 40px;
+      text-align: center;
+    }
+
+    .activity-details {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    .activity-description {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .activity-meta {
+      color: #95a5a6;
+      font-size: 0.8rem;
+    }
+
+    .calendar-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+    }
+
+    .sync-button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .sync-button:hover {
+      background: #229954;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="doctorDashboard">👨‍⚕️ لوحة تحكم الطبيب</h1>
+                      <p class="mb-0" data-translate="welcomeMessage">مرحباً بك في نظام إدارة العيادة</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <a href="start-menu.html" class="btn btn-light me-2" id="returnToStartMenu" style="display: none;">
+            <i class="fas fa-home"></i> <span data-translate="returnToMainMenu">العودة للقائمة الرئيسية</span>
+          </a>
+          <div class="logout-button"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Doctor Info Card -->
+    <div class="doctor-info-card">
+      <div class="row align-items-center">
+        <div class="col-md-2 text-center">
+          <img id="doctorAvatar" src="https://via.placeholder.com/100x100/3498db/ffffff?text=👨‍⚕️" alt="Doctor Avatar" class="doctor-avatar">
+        </div>
+        <div class="col-md-8">
+          <h3 id="doctorName">د. أحمد محمد</h3>
+          <p id="doctorSpecialization" class="text-muted mb-2" data-translate="generalMedicine">طب عام</p>
+          <p id="lastLogin" class="text-muted mb-0"><span data-translate="lastLoginText">آخر دخول:</span> <span data-translate="today">اليوم</span></p>
+        </div>
+        <div class="col-md-2 text-end">
+          <button class="sync-button" onclick="syncData()">
+            <i class="fas fa-sync-alt"></i> <span data-translate="dataSync">مزامنة البيانات</span>
+          </button>
+          <button class="sync-button" onclick="refreshDoctorAvatar()" style="margin-top: 5px;">
+            <i class="fas fa-user-circle"></i> <span data-translate="updateImage">تحديث الصورة</span>
+          </button>
+          <button class="sync-button" onclick="debugAvatar()" style="margin-top: 5px;">
+            <i class="fas fa-bug"></i> <span data-translate="checkImage">فحص الصورة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Ad Unit -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h6 class="mb-0"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+          </div>
+          <div class="card-body text-center">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8438551296809978"
+                 data-ad-slot="7685319170"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row">
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-primary">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stats-number text-primary" id="totalPatients">0</div>
+          <div class="text-muted" data-translate="totalPatients">إجمالي المرضى</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-success">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stats-number text-success" id="todayAppointments">0</div>
+          <div class="text-muted" data-translate="todayAppointments">مواعيد اليوم</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-warning">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="stats-number text-warning" id="upcomingAppointments">0</div>
+          <div class="text-muted" data-translate="upcomingAppointments">المواعيد القادمة</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-info">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stats-number text-info" id="monthlyRevenue">0</div>
+          <div class="text-muted" data-translate="monthlyRevenue">إيرادات الشهر</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 data-translate="quickActionsTitle">⚡ إجراءات سريعة</h5>
+          </div>
+          <div class="card-body text-center">
+            <a href="patients.html" class="quick-action-btn">
+              <i class="fas fa-user-plus"></i> <span data-translate="addNewPatient">إضافة مريض جديد</span>
+            </a>
+            <a href="patients.html" class="quick-action-btn">
+              <i class="fas fa-users"></i> <span data-translate="viewAllPatients">عرض جميع المرضى</span>
+            </a>
+            <a href="financial.html" class="quick-action-btn">
+              <i class="fas fa-chart-line"></i> <span data-translate="financialReports">التقارير المالية</span>
+            </a>
+            <a href="profile.html" class="quick-action-btn">
+              <i class="fas fa-user-edit"></i> <span data-translate="editProfile">تعديل الملف الشخصي</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Schedule and Recent Activities -->
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 data-translate="todaySchedule">📅 مواعيد اليوم</h5>
+          </div>
+          <div class="card-body">
+            <div id="todaySchedule">
+              <div class="text-center text-muted">
+                <i class="fas fa-calendar-times" style="font-size: 3rem; margin: 20px 0;"></i>
+                <p data-translate="noAppointmentsToday">لا توجد مواعيد اليوم</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 data-translate="recentActivities">🕒 الأنشطة الحديثة</h5>
+          </div>
+          <div class="card-body">
+            <div id="recentActivities">
+              <div class="text-center text-muted">
+                <i class="fas fa-clock" style="font-size: 3rem; margin: 20px 0;"></i>
+                <p data-translate="noRecentActivities">لا توجد أنشطة حديثة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-container">
+      <h4 class="text-center mb-3" data-translate="appointmentsCalendar">📅 تقويم المواعيد</h4>
+      <div id="calendar"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="electron-input-fix.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+
+  <script>
+    // Global variables
+    let currentDoctorId;
+    let doctorCalendar;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('🏥 Doctor dashboard loading...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+      }
+      
+      // Check authentication
+      if (window.authManager) {
+        const currentUser = window.authManager.getCurrentUser();
+        if (!currentUser) {
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        // Check access restrictions - only doctors and admins can access dashboard
+        if (currentUser.role === 'receptionist' || currentUser.role === 'nurse') {
+          alert('⛔ عذراً، لا يمكنك الوصول إلى لوحة تحكم الطبيب.\n\nسيتم توجيهك إلى صفحة اختيار الطبيب.');
+          window.location.href = 'choose_doctor.html';
+          return;
+        }
+        
+        // Show return to start menu button for admin users only
+        if (currentUser.role === 'admin') {
+          const returnButton = document.getElementById('returnToStartMenu');
+          if (returnButton) {
+            returnButton.style.display = 'inline-block';
+            console.log('👑 Admin user detected - showing return to start menu button');
+          }
+        }
+      }
+      
+      // Initialize doctor data manager
+      if (!window.doctorDataManager) {
+        console.error('❌ Doctor Data Manager not loaded');
+        return;
+      }
+      
+      // Get context info
+      const contextInfo = window.doctorDataManager.getContextInfo();
+      console.log('🔍 Context info:', contextInfo);
+      
+      currentDoctorId = contextInfo.doctorId;
+      
+      // Force refresh user session to get latest specialization
+      refreshUserSession();
+      
+      // Load dashboard data
+      loadDashboardData();
+      
+      // Initialize calendar
+      initCalendar();
+      
+      console.log('✅ Doctor dashboard initialized');
+    });
+
+    // Load all dashboard data
+    function loadDashboardData() {
+      console.log('📊 Loading dashboard data...');
+      
+      // Check if admin is on non-aggregation page
+      const contextInfo = window.doctorDataManager.getContextInfo();
+      if (contextInfo.isAdmin && !contextInfo.isAggregationPage && !contextInfo.doctorId) {
+        console.log('⚠️ Admin on non-aggregation page without selected doctor - showing limited dashboard');
+        showLimitedDashboard();
+        return;
+      }
+      
+      // Load doctor info
+      loadDoctorInfo();
+      
+      // Load statistics
+      loadStatistics();
+      
+      // Load today's schedule
+      loadTodaySchedule();
+      
+      // Load recent activities
+      loadRecentActivities();
+    }
+
+    // Show limited dashboard for admin on non-aggregation pages
+    function showLimitedDashboard() {
+      const dashboardContent = document.querySelector('.main-content');
+      if (dashboardContent) {
+        dashboardContent.innerHTML = `
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="fas fa-info-circle text-info" style="font-size: 3rem;"></i>
+                  <h5 class="mt-3">عرض محدود</h5>
+                  <p class="text-muted">
+                    هذه الصفحة مخصصة للأطباء فقط. للوصول إلى جميع البيانات والإحصائيات، 
+                    يرجى الانتقال إلى <a href="start-menu.html" class="text-primary">لوحة التحكم الإدارية</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Load doctor information
+    function loadDoctorInfo() {
+      const currentUser = window.authManager.getCurrentUser();
+      if (currentUser) {
+        if (currentUser.role === 'admin') {
+          // Check if admin has selected a specific doctor
+          const selectedDoctorId = localStorage.getItem('selectedDoctorId');
+          if (selectedDoctorId) {
+            // Admin is viewing a specific doctor's dashboard
+            const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            const selectedDoctor = doctors.find(d => d.id === selectedDoctorId);
+            
+            if (selectedDoctor) {
+              document.getElementById('doctorName').textContent = `د. ${selectedDoctor.name}`;
+              document.getElementById('doctorSpecialization').textContent = selectedDoctor.specialization || 'طبيب عام';
+              
+              // Load selected doctor's avatar
+              loadSelectedDoctorAvatar(selectedDoctor);
+            } else {
+              // Fallback to admin view
+              document.getElementById('doctorName').textContent = `مرحباً ${currentUser.username}`;
+              document.getElementById('doctorSpecialization').innerHTML = '<span class="badge bg-warning">👑 مدير النظام</span>';
+              document.getElementById('doctorAvatar').src = 'https://via.placeholder.com/100x100/f39c12/ffffff?text=👑';
+            }
+          } else {
+            // Admin without selected doctor
+            document.getElementById('doctorName').textContent = `مرحباً ${currentUser.username}`;
+            document.getElementById('doctorSpecialization').innerHTML = '<span class="badge bg-warning">👑 مدير النظام</span>';
+            // Set admin avatar
+            document.getElementById('doctorAvatar').src = 'https://via.placeholder.com/100x100/f39c12/ffffff?text=👑';
+          }
+        } else {
+          document.getElementById('doctorName').textContent = `د. ${currentUser.name || currentUser.username}`;
+          
+          // Get specialization from user account - ensure we get the latest from systemUsers
+          let specialization = currentUser.specialization;
+          if (!specialization) {
+            // Try to get from systemUsers if not in session
+            const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+            const systemUser = systemUsers.find(u => u.id === currentUser.userId);
+            if (systemUser && systemUser.specialization) {
+              specialization = systemUser.specialization;
+              // Update the session with the specialization
+              currentUser.specialization = specialization;
+              sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+          }
+          
+          document.getElementById('doctorSpecialization').textContent = specialization || 'طبيب عام';
+          
+          // Load doctor avatar
+          loadDoctorAvatar(currentUser);
+        }
+      }
+
+      // Show last login
+      const lastLogin = JSON.parse(localStorage.getItem('lastLogin'));
+      if (lastLogin) {
+        const loginDate = new Date(lastLogin.loginTime);
+        document.getElementById('lastLogin').innerHTML = 
+          `<span data-translate="lastLoginText">آخر دخول:</span> ${window.dateFormatUtils ? window.dateFormatUtils.formatDateTime(loginDate) : loginDate.toLocaleString()}`;
+      }
+    }
+
+    // Load selected doctor avatar (for admin viewing specific doctor)
+    function loadSelectedDoctorAvatar(selectedDoctor) {
+      console.log('🔍 Loading selected doctor avatar:', selectedDoctor);
+      
+      if (selectedDoctor && selectedDoctor.avatar) {
+        // Use uploaded photo
+        console.log('📸 Using uploaded avatar for selected doctor:', selectedDoctor.avatar.substring(0, 50) + '...');
+        document.getElementById('doctorAvatar').src = selectedDoctor.avatar;
+      } else if (selectedDoctor && selectedDoctor.gender) {
+        // Use gender-based default avatar
+        const defaultAvatar = selectedDoctor.gender === 'female' 
+          ? 'https://via.placeholder.com/100x100/e91e63/ffffff?text=👩‍⚕️'
+          : 'https://via.placeholder.com/100x100/3498db/ffffff?text=👨‍⚕️';
+        console.log('👤 Using gender-based default avatar for selected doctor:', defaultAvatar);
+        document.getElementById('doctorAvatar').src = defaultAvatar;
+      } else {
+        // Use generic doctor avatar
+        console.log('👨‍⚕️ Using generic doctor avatar for selected doctor');
+        document.getElementById('doctorAvatar').src = 'https://via.placeholder.com/100x100/3498db/ffffff?text=👨‍⚕️';
+      }
+    }
+
+    // Load doctor avatar
+    function loadDoctorAvatar(currentUser) {
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      console.log('🔍 All doctors in localStorage:', doctors);
+      
+      // Try multiple ways to find the doctor
+      let doctor = doctors.find(d => d.name === currentUser.name || d.userId === currentUser.userId);
+      
+      // If not found, try by username
+      if (!doctor) {
+        doctor = doctors.find(d => d.name === currentUser.username);
+      }
+      
+      // If still not found, try by any matching field
+      if (!doctor) {
+        doctor = doctors.find(d => 
+          d.name === currentUser.name || 
+          d.name === currentUser.username || 
+          d.userId === currentUser.userId
+        );
+      }
+      
+      console.log('🔍 Loading doctor avatar:', {
+        currentUser: currentUser,
+        doctor: doctor,
+        hasAvatar: doctor && doctor.avatar ? 'Yes' : 'No',
+        avatarLength: doctor && doctor.avatar ? doctor.avatar.length : 0,
+        avatar: doctor ? doctor.avatar : 'None'
+      });
+      
+      if (doctor && doctor.avatar) {
+        // Use uploaded photo
+        console.log('📸 Using uploaded avatar:', doctor.avatar.substring(0, 50) + '...');
+        document.getElementById('doctorAvatar').src = doctor.avatar;
+      } else if (doctor && doctor.gender) {
+        // Use gender-based default avatar
+        const defaultAvatar = doctor.gender === 'female' 
+          ? 'https://via.placeholder.com/100x100/e91e63/ffffff?text=👩‍⚕️'
+          : 'https://via.placeholder.com/100x100/3498db/ffffff?text=👨‍⚕️';
+        console.log('👤 Using gender-based default avatar:', defaultAvatar);
+        document.getElementById('doctorAvatar').src = defaultAvatar;
+      } else {
+        // Use generic doctor avatar
+        console.log('👨‍⚕️ Using generic doctor avatar');
+        document.getElementById('doctorAvatar').src = 'https://via.placeholder.com/100x100/3498db/ffffff?text=👨‍⚕️';
+      }
+    }
+
+    // Refresh doctor avatar (call this when profile is updated)
+    function refreshDoctorAvatar() {
+      const currentUser = window.authManager.getCurrentUser();
+      if (currentUser) {
+        loadDoctorAvatar(currentUser);
+      }
+    }
+
+    // Global function to refresh avatar (can be called from other pages)
+    window.refreshDoctorAvatar = refreshDoctorAvatar;
+    
+    // Global function to refresh specialization (can be called from other pages)
+    window.refreshDoctorSpecialization = function() {
+      refreshUserSession();
+      loadDoctorInfo();
+    };
+
+    // Debug function to check avatar state
+    function debugAvatar() {
+      const currentUser = window.authManager.getCurrentUser();
+      const doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+      
+      // Try multiple ways to find the doctor
+      let doctor = doctors.find(d => d.name === currentUser.name || d.userId === currentUser.userId);
+      
+      // If not found, try by username
+      if (!doctor) {
+        doctor = doctors.find(d => d.name === currentUser.username);
+      }
+      
+      // If still not found, try by any matching field
+      if (!doctor) {
+        doctor = doctors.find(d => 
+          d.name === currentUser.name || 
+          d.name === currentUser.username || 
+          d.userId === currentUser.userId
+        );
+      }
+      
+      console.log('🐛 Debug Avatar State:', {
+        currentUser: currentUser,
+        allDoctors: doctors,
+        foundDoctor: doctor,
+        hasAvatar: doctor && doctor.avatar ? 'Yes' : 'No',
+        avatarLength: doctor && doctor.avatar ? doctor.avatar.length : 0,
+        currentAvatarSrc: document.getElementById('doctorAvatar').src
+      });
+      
+      alert(`Debug Info:\n- Found Doctor: ${doctor ? 'Yes' : 'No'}\n- Has Avatar: ${doctor && doctor.avatar ? 'Yes' : 'No'}\n- Avatar Length: ${doctor && doctor.avatar ? doctor.avatar.length : 0}\n- Current Src: ${document.getElementById('doctorAvatar').src.substring(0, 50)}...`);
+    }
+
+    // Load statistics
+    function loadStatistics() {
+      console.log('📊 Loading statistics...');
+      
+      try {
+        // Get data from doctor data manager
+        const patients = window.doctorDataManager.getCurrentDoctorPatients();
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const payments = window.doctorDataManager.getCurrentDoctorPayments();
+        
+        // Calculate statistics
+        const totalPatients = patients.length;
+        const todayAppointments = window.doctorDataManager.calculateTodayAppointments(appointments);
+        const upcomingAppointments = window.doctorDataManager.calculateUpcomingAppointments(appointments);
+        const monthlyRevenue = window.doctorDataManager.calculateMonthlyRevenue(payments);
+        
+        console.log('📊 Statistics calculated:', {
+          totalPatients,
+          todayAppointments,
+          upcomingAppointments,
+          monthlyRevenue
+        });
+        
+        // Update UI
+        document.getElementById('totalPatients').textContent = totalPatients;
+        document.getElementById('todayAppointments').textContent = todayAppointments;
+        document.getElementById('upcomingAppointments').textContent = upcomingAppointments;
+        document.getElementById('monthlyRevenue').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(monthlyRevenue) : monthlyRevenue.toLocaleString('ar-SA') + ' جنيه مصري';
+        
+        // Update statistics labels to follow language
+        if (window.languageManager) {
+            window.languageManager.updatePageLanguage();
+        }
+        
+      } catch (error) {
+        console.error('❌ Error loading statistics:', error);
+      }
+    }
+
+    // Load today's schedule
+    function loadTodaySchedule() {
+      console.log('📅 Loading today\'s schedule...');
+      
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const today = new Date().toISOString().split('T')[0];
+        
+        const todayAppointments = appointments.filter(app => app.date === today);
+        
+        const scheduleContainer = document.getElementById('todaySchedule');
+        
+        if (todayAppointments.length === 0) {
+          scheduleContainer.innerHTML = `
+            <div class="text-center text-muted">
+              <i class="fas fa-calendar-times" style="font-size: 3rem; margin: 20px 0;"></i>
+              <p>${window.languageManager ? window.languageManager.getText('noAppointmentsToday') : 'لا توجد مواعيد اليوم'}</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // Sort by time
+        todayAppointments.sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+        
+        let scheduleHTML = '';
+        todayAppointments.forEach(appointment => {
+          const doctorInfo = window.doctorDataManager.getDoctorInfo(appointment.doctorId);
+          const doctorName = doctorInfo ? doctorInfo.name : (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد');
+          
+          scheduleHTML += `
+            <div class="schedule-item">
+              <div class="schedule-time">${appointment.time || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}</div>
+              <div class="schedule-details">
+                <div class="patient-name">${appointment.patientName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'مريض غير محدد')}</div>
+                <div class="doctor-name">👨‍⚕️ ${doctorName}</div>
+                <div class="appointment-reason">${appointment.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة')}</div>
+              </div>
+            </div>
+          `;
+        });
+        
+        scheduleContainer.innerHTML = scheduleHTML;
+        
+      } catch (error) {
+        console.error('❌ Error loading today\'s schedule:', error);
+      }
+    }
+
+    // Load recent activities
+    function loadRecentActivities() {
+      console.log('🕒 Loading recent activities...');
+      
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const payments = window.doctorDataManager.getCurrentDoctorPayments();
+        
+        // Combine and sort activities
+        const activities = [];
+        
+        // Add appointments
+        appointments.forEach(app => {
+          activities.push({
+            type: 'appointment',
+            date: app.date,
+            time: app.time,
+            title: `${window.languageManager ? window.languageManager.getText('appointmentActivity') : 'موعد'}: ${app.patientName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'مريض غير محدد')}`,
+            description: app.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة'),
+            doctorId: app.doctorId
+          });
+        });
+        
+        // Add payments
+        payments.forEach(pay => {
+          activities.push({
+            type: 'payment',
+            date: pay.date,
+            time: pay.time || '00:00',
+            title: `${window.languageManager ? window.languageManager.getText('paymentActivity') : 'دفع'}: ${pay.patientName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'مريض غير محدد')}`,
+            description: `${window.currencyManager ? 
+              window.currencyManager.formatAmount(pay.amount) : pay.amount + ' ج.م'} - ${pay.method || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}`,
+            doctorId: pay.doctorId
+          });
+        });
+        
+        // Sort by date (newest first)
+        activities.sort((a, b) => new Date(b.date + 'T' + b.time) - new Date(a.date + 'T' + a.time));
+        
+        // Take only the last 10 activities
+        const recentActivities = activities.slice(0, 10);
+        
+        const activitiesContainer = document.getElementById('recentActivities');
+        
+        if (recentActivities.length === 0) {
+          activitiesContainer.innerHTML = `
+            <div class="text-center text-muted">
+              <i class="fas fa-clock" style="font-size: 3rem; margin: 20px 0;"></i>
+              <p>${window.languageManager ? window.languageManager.getText('noRecentActivities') : 'لا توجد أنشطة حديثة'}</p>
+            </div>
+          `;
+          return;
+        }
+        
+        let activitiesHTML = '';
+        recentActivities.forEach(activity => {
+          const doctorInfo = window.doctorDataManager.getDoctorInfo(activity.doctorId);
+          const doctorName = doctorInfo ? doctorInfo.name : (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد');
+          
+          const icon = activity.type === 'appointment' ? '📅' : '💰';
+          const color = activity.type === 'appointment' ? 'text-primary' : 'text-success';
+          
+          activitiesHTML += `
+            <div class="activity-item">
+              <div class="activity-icon ${color}">${icon}</div>
+              <div class="activity-details">
+                <div class="activity-title">${activity.title}</div>
+                <div class="activity-description">${activity.description}</div>
+                <div class="activity-meta">
+                  <small class="text-muted">
+                    ${activity.date} - ${activity.time} | 👨‍⚕️ ${doctorName}
+                  </small>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        activitiesContainer.innerHTML = activitiesHTML;
+        
+      } catch (error) {
+        console.error('❌ Error loading recent activities:', error);
+      }
+    }
+
+    // Initialize calendar
+    function initCalendar() {
+      const calendarEl = document.getElementById('calendar');
+      if (!calendarEl) return;
+      
+      doctorCalendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'en' : 'ar',
+        direction: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'ltr' : 'rtl',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: function(info, successCallback, failureCallback) {
+          loadCalendarEvents(successCallback, failureCallback);
+        },
+        eventClick: function(info) {
+          handleAppointmentClick(info);
+        },
+        height: 500
+      });
+      
+      doctorCalendar.render();
+    }
+
+    // Load calendar events
+    function loadCalendarEvents(successCallback, failureCallback) {
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        
+        const events = appointments.map(apt => ({
+          id: apt.id,
+          title: `${apt.patientName || (window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'مريض غير محدد')} - ${apt.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة')}`,
+          start: `${apt.date}T${apt.time || '09:00'}:00`,
+          extendedProps: {
+            patientId: apt.patientId,
+            doctorId: apt.doctorId,
+            patientName: apt.patientName,
+            notes: apt.notes
+          },
+          backgroundColor: '#28a745',
+          borderColor: '#20c997',
+          textColor: '#fff'
+        }));
+        
+        console.log('📋 Calendar events loaded:', events.length);
+        successCallback(events);
+        
+      } catch (error) {
+        console.error('❌ Error loading calendar events:', error);
+        failureCallback(error);
+      }
+    }
+
+    // Handle appointment click
+    function handleAppointmentClick(info) {
+      const event = info.event;
+      const patientId = event.extendedProps.patientId;
+      const doctorId = event.extendedProps.doctorId;
+      
+      const details = `
+التاريخ: ${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(event.start) : event.start.toLocaleDateString()}
+الوقت: ${window.dateFormatUtils ? window.dateFormatUtils.formatTime(event.start) : event.start.toLocaleTimeString()}
+المريض: ${event.extendedProps.patientName}
+السبب: ${event.title.split(' - ')[1]}
+الملاحظات: ${event.extendedProps.notes || (window.languageManager ? window.languageManager.getText('noNotes') : 'لا توجد ملاحظات')}
+      `;
+      
+      if (confirm(`تفاصيل الموعد:\n${details}\n\nهل تريد فتح ملف المريض؟`)) {
+        window.location.href = `profile.html?id=${patientId}&doctor=${doctorId}`;
+      }
+    }
+
+    // Force refresh user session with latest data
+    function refreshUserSession() {
+      const currentUser = window.authManager.getCurrentUser();
+      if (currentUser && currentUser.role === 'doctor') {
+        // Get latest user data from systemUsers
+        const systemUsers = JSON.parse(localStorage.getItem('systemUsers')) || [];
+        const systemUser = systemUsers.find(u => u.id === currentUser.userId);
+        
+        if (systemUser) {
+          // Update session with latest data
+          currentUser.specialization = systemUser.specialization || currentUser.specialization;
+          currentUser.name = systemUser.name || currentUser.name;
+          currentUser.email = systemUser.email || currentUser.email;
+          
+          // Save updated session
+          sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+          console.log('🔄 User session refreshed with latest data:', currentUser);
+        }
+      }
+    }
+
+    // Sync data function
+    function syncData() {
+      console.log('🔄 Syncing data...');
+      
+      // Force refresh user session first
+      refreshUserSession();
+      
+      // Reload all data
+      loadDashboardData();
+      
+      // Refresh calendar
+      if (doctorCalendar) {
+        doctorCalendar.refetchEvents();
+      }
+      
+      alert(window.languageManager ? window.languageManager.getText('syncSuccess') : '✅ تمت مزامنة البيانات بنجاح!');
+    }
+
+    // Listen for storage changes
+    window.addEventListener('storage', function(e) {
+      if (e.key && (e.key.includes('patients_') || e.key.includes('appointments_') || e.key.includes('payments_'))) {
+        console.log('📦 Storage changed, reloading data...');
+        loadDashboardData();
+        if (doctorCalendar) {
+          doctorCalendar.refetchEvents();
+        }
+      }
+      
+      // Refresh avatar when doctor profile is updated
+      if (e.key === 'doctors') {
+        console.log('👨‍⚕️ Doctor profile updated, refreshing avatar...');
+        refreshDoctorAvatar();
+      }
+      
+      // Refresh specialization when systemUsers is updated
+      if (e.key === 'systemUsers') {
+        console.log('👨‍⚕️ System users updated, refreshing specialization...');
+        refreshUserSession();
+        loadDoctorInfo();
+      }
+    });
+
+    // Listen for doctor profile update events
+    window.addEventListener('doctorProfileUpdated', function(e) {
+      console.log('👨‍⚕️ Doctor profile update event received:', e.detail);
+      refreshDoctorAvatar();
+      refreshUserSession();
+      loadDoctorInfo();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Financial System Test - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .test-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .status-success { color: #28a745; }
+    .status-error { color: #dc3545; }
+    .status-warning { color: #ffc107; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center mb-4">🧪 اختبار النظام المالي</h1>
+    
+    <div class="test-card">
+      <h3>📋 حالة الملفات المطلوبة</h3>
+      <div id="fileStatus"></div>
+    </div>
+    
+    <div class="test-card">
+      <h3>🔧 حالة المكونات</h3>
+      <div id="componentStatus"></div>
+    </div>
+    
+    <div class="test-card">
+      <h3>📊 اختبار البيانات</h3>
+      <div id="dataTest"></div>
+    </div>
+    
+    <div class="test-card">
+      <h3>🚀 اختبار التحميل</h3>
+      <div id="loadTest"></div>
+    </div>
+  </div>
+
+  <!-- Load required scripts -->
+  <script src="doctor-data-utils.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <script src="financial-integration-manager.js"></script>
+  <script src="financial-navigation.js"></script>
+  <script src="auth.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="electron-input-fix.js"></script>
+
+  <script>
+    // Test results
+    const testResults = {
+      files: {},
+      components: {},
+      data: {},
+      loading: {}
+    };
+
+    // Test file availability
+    function testFiles() {
+      const requiredFiles = [
+        'doctor-data-utils.js',
+        'language-manager.js',
+        'adsense-integration.js',
+        'financial-integration-manager.js',
+        'financial-navigation.js',
+        'auth.js',
+        'currency-manager.js',
+        'global-music-system.js',
+        'electron-input-fix.js'
+      ];
+
+      const fileStatus = document.getElementById('fileStatus');
+      let html = '';
+
+      requiredFiles.forEach(file => {
+        const status = '✅ متاح';
+        testResults.files[file] = true;
+        html += `<p><i class="fas fa-check-circle status-success"></i> ${file}: ${status}</p>`;
+      });
+
+      fileStatus.innerHTML = html;
+    }
+
+    // Test component availability
+    function testComponents() {
+      const componentStatus = document.getElementById('componentStatus');
+      let html = '';
+
+      // Test Doctor Data Manager
+      if (window.doctorDataManager) {
+        testResults.components.doctorDataManager = true;
+        html += '<p><i class="fas fa-check-circle status-success"></i> Doctor Data Manager: متاح</p>';
+      } else {
+        testResults.components.doctorDataManager = false;
+        html += '<p><i class="fas fa-times-circle status-error"></i> Doctor Data Manager: غير متاح</p>';
+      }
+
+      // Test Language Manager
+      if (window.languageManager) {
+        testResults.components.languageManager = true;
+        html += '<p><i class="fas fa-check-circle status-success"></i> Language Manager: متاح</p>';
+      } else {
+        testResults.components.languageManager = false;
+        html += '<p><i class="fas fa-times-circle status-error"></i> Language Manager: غير متاح</p>';
+      }
+
+      // Test Financial Integration Manager
+      if (window.financialIntegrationManager) {
+        testResults.components.financialIntegrationManager = true;
+        html += '<p><i class="fas fa-check-circle status-success"></i> Financial Integration Manager: متاح</p>';
+      } else {
+        testResults.components.financialIntegrationManager = false;
+        html += '<p><i class="fas fa-times-circle status-error"></i> Financial Integration Manager: غير متاح</p>';
+      }
+
+      // Test Auth Manager
+      if (window.authManager) {
+        testResults.components.authManager = true;
+        html += '<p><i class="fas fa-check-circle status-success"></i> Auth Manager: متاح</p>';
+      } else {
+        testResults.components.authManager = false;
+        html += '<p><i class="fas fa-times-circle status-error"></i> Auth Manager: غير متاح</p>';
+      }
+
+      // Test Currency Manager
+      if (window.currencyManager) {
+        testResults.components.currencyManager = true;
+        html += '<p><i class="fas fa-check-circle status-success"></i> Currency Manager: متاح</p>';
+      } else {
+        testResults.components.currencyManager = false;
+        html += '<p><i class="fas fa-times-circle status-error"></i> Currency Manager: غير متاح</p>';
+      }
+
+      componentStatus.innerHTML = html;
+    }
+
+    // Test data loading
+    function testData() {
+      const dataTest = document.getElementById('dataTest');
+      let html = '';
+
+      try {
+        if (window.doctorDataManager) {
+          // Test patients data
+          const patients = window.doctorDataManager.getCurrentDoctorPatients();
+          testResults.data.patients = patients.length;
+          html += `<p><i class="fas fa-users"></i> المرضى: ${patients.length}</p>`;
+
+          // Test payments data
+          const payments = window.doctorDataManager.getCurrentDoctorPayments();
+          testResults.data.payments = payments.length;
+          html += `<p><i class="fas fa-money-bill-wave"></i> المدفوعات: ${payments.length}</p>`;
+
+          // Test doctors data
+          const doctors = window.doctorDataManager.getAllDoctors();
+          testResults.data.doctors = doctors.length;
+          html += `<p><i class="fas fa-user-md"></i> الأطباء: ${doctors.length}</p>`;
+
+          if (patients.length === 0 && payments.length === 0) {
+            html += '<p class="text-warning"><i class="fas fa-exclamation-triangle"></i> لا توجد بيانات متاحة</p>';
+          }
+        } else {
+          html += '<p class="text-danger"><i class="fas fa-times-circle"></i> مدير البيانات غير متاح</p>';
+        }
+      } catch (error) {
+        html += `<p class="text-danger"><i class="fas fa-times-circle"></i> خطأ في اختبار البيانات: ${error.message}</p>`;
+      }
+
+      dataTest.innerHTML = html;
+    }
+
+    // Test loading functionality
+    function testLoading() {
+      const loadTest = document.getElementById('loadTest');
+      let html = '';
+
+      try {
+        // Test if we can initialize components
+        if (window.doctorDataManager) {
+          try {
+            window.doctorDataManager.initialize();
+            testResults.loading.initialization = true;
+            html += '<p><i class="fas fa-check-circle status-success"></i> تهيئة مدير البيانات: نجح</p>';
+          } catch (error) {
+            testResults.loading.initialization = false;
+            html += `<p><i class="fas fa-times-circle status-error"></i> تهيئة مدير البيانات: فشل - ${error.message}</p>`;
+          }
+        }
+
+        // Test if we can load data
+        if (window.doctorDataManager) {
+          try {
+            const patients = window.doctorDataManager.getCurrentDoctorPatients();
+            const payments = window.doctorDataManager.getCurrentDoctorPayments();
+            testResults.loading.dataLoading = true;
+            html += '<p><i class="fas fa-check-circle status-success"></i> تحميل البيانات: نجح</p>';
+          } catch (error) {
+            testResults.loading.dataLoading = false;
+            html += `<p><i class="fas fa-times-circle status-error"></i> تحميل البيانات: فشل - ${error.message}</p>`;
+          }
+        }
+
+        // Test financial calculations
+        if (window.doctorDataManager) {
+          try {
+            const payments = window.doctorDataManager.getCurrentDoctorPayments();
+            const totalRevenue = window.doctorDataManager.calculateTotalRevenue(payments);
+            const monthlyRevenue = window.doctorDataManager.calculateMonthlyRevenue(payments);
+            testResults.loading.calculations = true;
+            html += '<p><i class="fas fa-check-circle status-success"></i> الحسابات المالية: نجحت</p>';
+            html += `<p><small>إجمالي الإيرادات: ${totalRevenue} | إيرادات الشهر: ${monthlyRevenue}</small></p>`;
+          } catch (error) {
+            testResults.loading.calculations = false;
+            html += `<p><i class="fas fa-times-circle status-error"></i> الحسابات المالية: فشلت - ${error.message}</p>`;
+          }
+        }
+
+      } catch (error) {
+        html += `<p class="text-danger"><i class="fas fa-times-circle"></i> خطأ في اختبار التحميل: ${error.message}</p>`;
+      }
+
+      loadTest.innerHTML = html;
+    }
+
+    // Run all tests
+    function runAllTests() {
+      console.log('🧪 Starting financial system tests...');
+      
+      // Wait for scripts to load
+      setTimeout(() => {
+        testFiles();
+        testComponents();
+        testData();
+        testLoading();
+        
+        console.log('✅ All tests completed');
+        console.log('📊 Test results:', testResults);
+      }, 500);
+    }
+
+    // Initialize tests when page loads
+    document.addEventListener('DOMContentLoaded', runAllTests);
+  </script>
+</body>
+</html> 

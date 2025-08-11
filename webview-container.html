@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيادات الدرة - WebView Container</title>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #f0f0f0;
+    }
+    
+    webview {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+    }
+    
+    /* Loading indicator */
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      color: #333;
+      z-index: 1000;
+    }
+    
+    .loading.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading indicator -->
+  <div id="loading" class="loading">
+    جاري تحميل التطبيق...
+  </div>
+  
+  <!-- WebView that loads the actual application -->
+  <webview 
+    id="appWebview"
+    src="login.html"
+    webpreferences="nodeIntegration=false, contextIsolation=true, enableRemoteModule=false, spellcheck=false, backgroundThrottling=false, experimentalFeatures=false, enableWebSQL=false, offscreen=false, focusable=true, webgl=true, plugins=false, sandbox=false, nativeWindowOpen=false, allowRunningInsecureContent=true"
+    allowpopups
+    websecurity="disable"
+    autosize="on"
+    minwidth="800"
+    minheight="600">
+  </webview>
+
+  <script>
+    console.log('🚀 WebView Container initialized');
+    
+    const webview = document.getElementById('appWebview');
+    const loading = document.getElementById('loading');
+    
+    // Handle webview events
+    webview.addEventListener('dom-ready', () => {
+      console.log('✅ WebView DOM ready');
+      loading.classList.add('hidden');
+      
+      // Inject input focus fix into the webview
+      webview.executeJavaScript(`
+        console.log('🔧 Injecting input focus fix into WebView...');
+        
+        // Simple input focus fix for WebView
+        function fixWebViewInputs() {
+          const inputs = document.querySelectorAll('input, textarea, select');
+          inputs.forEach(input => {
+            // Remove any blocking attributes
+            input.removeAttribute('disabled');
+            input.removeAttribute('readonly');
+            
+            // Ensure inputs are focusable
+            input.style.pointerEvents = 'auto';
+            input.style.userSelect = 'text';
+            input.style.webkitUserSelect = 'text';
+            
+            // Add click handler to ensure focus
+            input.addEventListener('click', function(e) {
+              this.focus();
+            });
+            
+            // Add focus handler
+            input.addEventListener('focus', function(e) {
+              console.log('✅ Input focused:', this.id || this.name);
+            });
+          });
+          
+          console.log('✅ Fixed', inputs.length, 'inputs in WebView');
+        }
+        
+        // Apply fix when DOM is ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fixWebViewInputs);
+        } else {
+          fixWebViewInputs();
+        }
+        
+        // Apply fix on window focus
+        window.addEventListener('focus', () => {
+          setTimeout(fixWebViewInputs, 100);
+        });
+        
+        // Apply fix on visibility change
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) {
+            setTimeout(fixWebViewInputs, 100);
+          }
+        });
+        
+        console.log('✅ WebView input fix injected');
+      `);
+    });
+    
+    webview.addEventListener('did-start-loading', () => {
+      console.log('🔄 WebView started loading');
+      loading.classList.remove('hidden');
+    });
+    
+    webview.addEventListener('did-stop-loading', () => {
+      console.log('✅ WebView finished loading');
+      loading.classList.add('hidden');
+    });
+    
+    webview.addEventListener('did-fail-load', (event) => {
+      console.error('❌ WebView failed to load:', event);
+      loading.textContent = 'خطأ في تحميل التطبيق';
+    });
+    
+    webview.addEventListener('console-message', (event) => {
+      console.log('WebView Console:', event.message);
+    });
+    
+    // Handle webview focus
+    webview.addEventListener('focus', () => {
+      console.log('🎯 WebView gained focus');
+    });
+    
+    webview.addEventListener('blur', () => {
+      console.log('🎯 WebView lost focus');
+    });
+    
+    // Handle new window requests
+    webview.addEventListener('new-window', (event) => {
+      console.log('🪟 New window requested:', event.url);
+      // Load the new page in the same webview
+      webview.loadURL(event.url);
+    });
+    
+    // Handle navigation
+    webview.addEventListener('will-navigate', (event) => {
+      console.log('🧭 Navigation to:', event.url);
+    });
+    
+    webview.addEventListener('did-navigate', (event) => {
+      console.log('✅ Navigated to:', event.url);
+    });
+    
+    // Handle IPC communication
+    webview.addEventListener('ipc-message', (event) => {
+      console.log('📡 IPC message from WebView:', event.channel, event.args);
+    });
+    
+    // Focus webview when window gains focus
+    window.addEventListener('focus', () => {
+      webview.focus();
+    });
+    
+    // Ensure webview is focused on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        webview.focus();
+      }, 1000);
+    });
+    
+    console.log('✅ WebView container setup complete');
+  </script>
+</body>
+</html> 

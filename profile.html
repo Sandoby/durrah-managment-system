@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="patientProfileTitle">ملف المريض - عيادات الدرة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="logout-button.css" rel="stylesheet">
+  <script src="doctor-data-utils.js"></script>
+  <script src="global-music-system.js"></script>
+  <script src="clinic-settings.js"></script>
+  <script src="language-manager.js"></script>
+  <script src="adsense-integration.js"></script>
+  <!-- Google AdSense Verification Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8438551296809978"
+       crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      padding: 36px 0;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      border: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      border: none;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+      border: none;
+    }
+
+    .sync-button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .sync-button:hover {
+      background: #229954;
+    }
+
+    .patient-info-card {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stats-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .stats-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .appointment-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #3498db;
+    }
+
+    .payment-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #27ae60;
+    }
+
+    .calendar-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="mb-2" data-translate="patientProfile">👤 ملف المريض</h1>
+          <p class="mb-0" data-translate="patientProfileDesc">عرض وإدارة بيانات المريض</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <div class="logout-button"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Patient Info Card -->
+    <div class="patient-info-card">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h3 id="patientName">جاري التحميل...</h3>
+          <p id="patientDetails" class="mb-0">جاري تحميل تفاصيل المريض...</p>
+        </div>
+        <div class="col-md-4 text-end">
+          <button class="sync-button" onclick="syncData()">
+            <i class="fas fa-sync-alt"></i> <span data-translate="syncData">مزامنة البيانات</span>
+          </button>
+          <a href="patients.html" class="btn btn-light">
+            <i class="fas fa-arrow-right"></i> <span data-translate="backToPatientsList">العودة لقائمة المرضى</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-primary">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stats-number text-primary" id="totalAppointments">0</div>
+          <div class="text-muted" data-translate="totalAppointments">إجمالي المواعيد</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-success">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stats-number text-success" id="totalPaid">0</div>
+          <div class="text-muted" data-translate="totalPaid">إجمالي المدفوع</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-warning">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="stats-number text-warning" id="remainingAmount">0</div>
+          <div class="text-muted" data-translate="remainingAmount">المبلغ المتبقي</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-icon text-info">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stats-number text-info" id="nextAppointment">-</div>
+          <div class="text-muted" data-translate="nextAppointment">الموعد القادم</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient Details and Actions -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="patientDetails">📋 تفاصيل المريض</h5>
+          </div>
+          <div class="card-body">
+            <div id="patientInfo">
+              <p class="text-muted">جاري تحميل المعلومات...</p>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-primary" onclick="editPatient()">
+                <i class="fas fa-edit"></i> <span data-translate="editData">تعديل البيانات</span>
+              </button>
+              <button class="btn btn-info" onclick="editTotalCost()">
+                <i class="fas fa-dollar-sign"></i> <span data-translate="editTotalCost">تعديل التكلفة الإجمالية</span>
+              </button>
+              <button class="btn btn-warning" onclick="addAppointment()">
+                <i class="fas fa-calendar-plus"></i> <span data-translate="addAppointment">إضافة موعد</span>
+              </button>
+              <button class="btn btn-success" onclick="addPayment()">
+                <i class="fas fa-money-bill"></i> <span data-translate="addPayment">إضافة دفعة</span>
+              </button>
+              <button class="btn btn-info" onclick="printBill()">
+                <i class="fas fa-print"></i> <span data-translate="printBill">طباعة الفاتورة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="upcomingAppointments">📅 المواعيد القادمة</h5>
+          </div>
+          <div class="card-body">
+            <div id="upcomingAppointments">
+              <p class="text-muted">جاري تحميل المواعيد...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Ad Unit -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h6 class="mb-0"><i class="fas fa-ad"></i> <span data-translate="advertisement">إعلان</span></h6>
+          </div>
+          <div class="card-body text-center">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-8438551296809978"
+                 data-ad-slot="7685319170"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointments and Payments -->
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="appointmentsHistory">📅 سجل المواعيد</h5>
+          </div>
+          <div class="card-body">
+            <div id="appointmentsList">
+              <p class="text-muted">جاري تحميل المواعيد...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0" data-translate="paymentsHistory">💰 سجل المدفوعات</h5>
+          </div>
+          <div class="card-body">
+            <div id="paymentsList">
+              <p class="text-muted">جاري تحميل المدفوعات...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-container">
+      <h4 class="text-center mb-3">📅 تقويم المريض</h4>
+      <div id="calendar"></div>
+    </div>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="appointmentForm">
+          <div class="modal-header">
+            <h5 class="modal-title" data-translate="addAppointment">إضافة موعد جديد</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="appointmentDate" class="form-label" data-translate="appointmentDate">التاريخ *</label>
+              <input type="date" class="form-control" id="appointmentDate" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentTime" class="form-label" data-translate="appointmentTime">الوقت *</label>
+              <input type="time" class="form-control" id="appointmentTime" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentReason" class="form-label" data-translate="appointmentReason">سبب الموعد *</label>
+              <input type="text" class="form-control" id="appointmentReason" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentNotes" class="form-label" data-translate="appointmentNotes">ملاحظات</label>
+              <textarea class="form-control" id="appointmentNotes" rows="3"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">➕ <span data-translate="add">إضافة</span></button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Payment Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="paymentForm">
+          <div class="modal-header">
+            <h5 class="modal-title" data-translate="addPayment">إضافة دفعة جديدة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="paymentAmount" class="form-label" data-translate="amount">المبلغ *</label>
+              <input type="number" class="form-control" id="paymentAmount" min="0" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label for="paymentMethod" class="form-label" data-translate="paymentMethod">طريقة الدفع *</label>
+              <select class="form-select" id="paymentMethod" required>
+                <option value="" data-translate="selectPaymentMethod">اختر طريقة الدفع</option>
+                <option value="نقدي" data-translate="cash">نقدي</option>
+                <option value="بطاقة ائتمان" data-translate="card">بطاقة ائتمان</option>
+                <option value="تحويل بنكي" data-translate="transfer">تحويل بنكي</option>
+                <option value="شيك" data-translate="check">شيك</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="paymentDate" class="form-label" data-translate="paymentDate">تاريخ الدفع</label>
+              <input type="date" class="form-control" id="paymentDate">
+            </div>
+            <div class="mb-3">
+              <label for="paymentNotes" class="form-label" data-translate="paymentNotes">ملاحظات</label>
+              <textarea class="form-control" id="paymentNotes" rows="3"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">➕ <span data-translate="add">إضافة</span></button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Total Cost Modal -->
+  <div class="modal fade" id="editTotalCostModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="editTotalCostForm">
+          <div class="modal-header">
+            <h5 class="modal-title" data-translate="editTotalCost">تعديل التكلفة الإجمالية</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="newTotalCost" class="form-label" data-translate="totalCost">التكلفة الإجمالية الجديدة *</label>
+              <input type="number" class="form-control" id="newTotalCost" min="0" step="0.01" required>
+            </div>
+            <div class="mb-3">
+              <label for="costUpdateReason" class="form-label" data-translate="editReason">سبب التعديل</label>
+              <textarea class="form-control" id="costUpdateReason" rows="3" placeholder="مثال: إضافة إجراء جديد، تعديل سعر العلاج..."></textarea>
+            </div>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle"></i>
+              <strong data-translate="note">ملاحظة:</strong> <span data-translate="costUpdateNote">سيتم تحديث التكلفة الإجمالية للمريض. تأكد من صحة المبلغ قبل الحفظ.</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">💾 <span data-translate="saveEdit">حفظ التعديل</span></button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Patient Modal -->
+  <div class="modal fade" id="editPatientModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="editPatientForm">
+          <div class="modal-header">
+            <h5 class="modal-title" data-translate="editPatientData">تعديل بيانات المريض</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="editPatientName" class="form-label" data-translate="patientName">اسم المريض *</label>
+                  <input type="text" class="form-control" id="editPatientName" required>
+                </div>
+                <div class="mb-3">
+                  <label for="editPatientPhone" class="form-label" data-translate="patientPhone">رقم الهاتف</label>
+                  <input type="tel" class="form-control" id="editPatientPhone">
+                </div>
+                <div class="mb-3">
+                  <label for="editPatientAge" class="form-label" data-translate="patientAge">العمر</label>
+                  <input type="number" class="form-control" id="editPatientAge" min="0" max="150">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="editPatientGender" class="form-label" data-translate="patientGender">الجنس</label>
+                  <select class="form-control" id="editPatientGender">
+                    <option value="">اختر الجنس</option>
+                    <option value="male" data-translate="male">ذكر</option>
+                    <option value="female" data-translate="female">أنثى</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="editPatientAddress" class="form-label" data-translate="patientAddress">العنوان</label>
+                  <input type="text" class="form-control" id="editPatientAddress">
+                </div>
+                <div class="mb-3">
+                  <label for="editPatientTotalCost" class="form-label" data-translate="totalCost">التكلفة الإجمالية</label>
+                  <input type="number" class="form-control" id="editPatientTotalCost" min="0" step="0.01">
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="editPatientNotes" class="form-label" data-translate="patientNotes">ملاحظات</label>
+              <textarea class="form-control" id="editPatientNotes" rows="3" placeholder="أي ملاحظات إضافية عن المريض..."></textarea>
+            </div>
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle"></i>
+              <strong data-translate="note">ملاحظة:</strong> <span data-translate="editPatientNote">يمكنك تعديل بيانات المريض الأساسية. سيتم حفظ التغييرات فوراً.</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">💾 <span data-translate="saveChanges">حفظ التغييرات</span></button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-translate="cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="logout-button.js"></script>
+  <script src="currency-manager.js"></script>
+  <script src="real-os-switch-fix.js"></script>
+  <script src="date-format-utils.js"></script>
+  <script src="add-missing-translations.js"></script>
+
+  <script>
+    // Global variables
+    let currentPatient = null;
+    let currentPatientId = null;
+    let patientCalendar;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('👤 Patient profile page loading...');
+      
+      // Initialize language manager
+      if (window.languageManager) {
+        window.languageManager.init();
+      }
+      
+      // Initialize clinic settings
+      initializeClinicSettings();
+      
+      // Check authentication
+      if (window.authManager) {
+        const currentUser = window.authManager.getCurrentUser();
+        if (!currentUser) {
+          window.location.href = 'login.html';
+          return;
+        }
+      }
+      
+      // Initialize doctor data manager
+      if (!window.doctorDataManager) {
+        console.error('❌ Doctor Data Manager not loaded');
+        return;
+      }
+      
+      // Get patient ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      currentPatientId = urlParams.get('id');
+      
+      if (!currentPatientId) {
+        alert('❌ لم يتم تحديد معرف المريض');
+        window.location.href = 'patients.html';
+        return;
+      }
+      
+      console.log('🔍 Loading patient ID:', currentPatientId);
+      
+      // Load patient data
+      loadPatientData();
+      
+      // Set up event listeners
+      setupEventListeners();
+      
+      // Initialize calendar
+      initCalendar();
+      
+      console.log('✅ Patient profile page initialized');
+    });
+
+    // Load patient data
+    function loadPatientData() {
+      console.log('🔍 Loading patient data...');
+      
+      try {
+        // Get patient from doctor data manager
+        currentPatient = window.doctorDataManager.getPatientById(parseInt(currentPatientId));
+        
+        if (!currentPatient) {
+          console.error('❌ Patient not found');
+          alert('❌ لم يتم العثور على المريض');
+          window.location.href = 'patients.html';
+          return;
+        }
+        
+        console.log('✅ Patient loaded:', currentPatient);
+        
+        // Debug: Check if patient has doctorId
+        if (currentPatient.doctorId) {
+          console.log('👨‍⚕️ Patient has doctor ID:', currentPatient.doctorId);
+        } else {
+          console.warn('⚠️ Patient does not have doctor ID, this might cause issues for admin users');
+          
+          // For admin users, try to find the doctor ID
+          const contextInfo = window.doctorDataManager.getContextInfo();
+          if (contextInfo.isAdmin) {
+            console.log('🔍 Admin user - attempting to find doctor ID for patient');
+            const allDoctors = window.doctorDataManager.getAllDoctors();
+            for (const doctor of allDoctors) {
+              const doctorPatients = window.doctorDataManager.getDoctorPatients(doctor.id);
+              const foundPatient = doctorPatients.find(p => p.id == currentPatientId);
+              if (foundPatient) {
+                currentPatient.doctorId = doctor.id;
+                console.log('✅ Found and set doctor ID for patient:', doctor.id);
+                break;
+              }
+            }
+          }
+        }
+        
+        // Update UI
+        updatePatientInfo();
+        updateStatistics();
+        loadAppointments();
+        loadPayments();
+        
+      } catch (error) {
+        console.error('❌ Error loading patient data:', error);
+        alert('❌ خطأ في تحميل بيانات المريض');
+      }
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Appointment form
+      document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewAppointment();
+      });
+      
+      // Payment form
+      document.getElementById('paymentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewPayment();
+      });
+      
+      // Edit total cost form
+      document.getElementById('editTotalCostForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        updateTotalCost();
+      });
+      
+      // Edit patient form
+      document.getElementById('editPatientForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        updatePatientData();
+      });
+    }
+
+    // Update patient info
+    function updatePatientInfo() {
+      if (!currentPatient) return;
+      
+      // Update header
+      document.getElementById('patientName').textContent = currentPatient.name;
+      
+      let details = `📞 ${currentPatient.phone}`;
+      if (currentPatient.age) details += ` | 🎂 ${currentPatient.age} سنة`;
+      if (currentPatient.gender) details += ` | 👥 ${currentPatient.gender === 'male' ? 'ذكر' : 'أنثى'}`;
+      
+      document.getElementById('patientDetails').textContent = details;
+      
+      // Update patient info card
+      const patientInfo = document.getElementById('patientInfo');
+      patientInfo.innerHTML = `
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>${window.languageManager ? window.languageManager.getText('patientName') : 'الاسم'}:</strong> ${currentPatient.name}</p>
+            <p><strong>${window.languageManager ? window.languageManager.getText('patientPhone') : 'رقم الهاتف'}:</strong> ${currentPatient.phone}</p>
+            ${currentPatient.age ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientAge') : 'العمر'}:</strong> ${currentPatient.age} ${window.languageManager ? window.languageManager.getText('years') : 'سنة'}</p>` : ''}
+            ${currentPatient.gender ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientGender') : 'الجنس'}:</strong> ${currentPatient.gender === 'male' ? (window.languageManager ? window.languageManager.getText('male') : 'ذكر') : (window.languageManager ? window.languageManager.getText('female') : 'أنثى')}</p>` : ''}
+          </div>
+          <div class="col-md-6">
+            <p><strong>${window.languageManager ? window.languageManager.getText('totalCost') : 'التكلفة الإجمالية'}:</strong> ${window.currencyManager ? 
+              window.currencyManager.formatAmountWithLocale(currentPatient.totalCost || 0) : (currentPatient.totalCost || 0) + ' ج.م'}</p>
+            <p><strong>${window.languageManager ? window.languageManager.getText('registrationDate') : 'تاريخ التسجيل'}:</strong> ${window.dateFormatUtils ? window.dateFormatUtils.formatDate(currentPatient.createdAt) : new Date(currentPatient.createdAt).toLocaleDateString()}</p>
+            ${currentPatient.notes ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientNotes') : 'ملاحظات'}:</strong> ${currentPatient.notes}</p>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // Update statistics
+    function updateStatistics() {
+      if (!currentPatient) return;
+      
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const payments = window.doctorDataManager.getCurrentDoctorPayments();
+        
+        // Filter data for this patient
+        const patientAppointments = appointments.filter(app => app.patientId == currentPatientId);
+        const patientPayments = payments.filter(pay => pay.patientId == currentPatientId);
+        
+        // Calculate statistics
+        const totalAppointments = patientAppointments.length;
+        const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+        const totalCost = parseFloat(currentPatient.totalCost) || 0;
+        const remainingAmount = Math.max(0, totalCost - totalPaid);
+        
+        // Find next appointment
+        const today = new Date().toISOString().split('T')[0];
+        const upcomingAppointments = patientAppointments.filter(app => app.date >= today);
+        const nextAppointment = upcomingAppointments.length > 0 ? 
+          upcomingAppointments[0].date : '-';
+        
+        // Update UI
+        document.getElementById('totalAppointments').textContent = totalAppointments;
+        document.getElementById('totalPaid').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid.toLocaleString('ar-SA') + ' ج.م';
+        document.getElementById('remainingAmount').textContent = window.currencyManager ? 
+          window.currencyManager.formatAmountWithLocale(remainingAmount) : remainingAmount.toLocaleString('ar-SA') + ' ج.م';
+        
+        // Update statistics labels to follow language
+        if (window.languageManager) {
+            window.languageManager.updatePageLanguage();
+        }
+        document.getElementById('nextAppointment').textContent = nextAppointment;
+        
+      } catch (error) {
+        console.error('❌ Error updating statistics:', error);
+      }
+    }
+
+    // Load appointments
+    function loadAppointments() {
+      if (!currentPatient) return;
+      
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const patientAppointments = appointments.filter(app => app.patientId == currentPatientId);
+        
+        // Sort by date (newest first)
+        patientAppointments.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        // Update upcoming appointments
+        const today = new Date().toISOString().split('T')[0];
+        const upcomingAppointments = patientAppointments.filter(app => app.date >= today);
+        
+        const upcomingContainer = document.getElementById('upcomingAppointments');
+        if (upcomingAppointments.length === 0) {
+          upcomingContainer.innerHTML = `<p class="text-muted">${window.languageManager ? window.languageManager.getText('noUpcomingAppointments') : 'لا توجد مواعيد قادمة'}</p>`;
+        } else {
+          let html = '';
+          upcomingAppointments.slice(0, 5).forEach(app => {
+            html += `
+              <div class="appointment-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(app.date) : app.date}</strong> - ${app.time || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}
+                  </div>
+                  <span class="badge bg-primary">${app.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة')}</span>
+                </div>
+                ${app.notes ? `<small class="text-muted">${app.notes}</small>` : ''}
+              </div>
+            `;
+          });
+          upcomingContainer.innerHTML = html;
+        }
+        
+        // Update all appointments
+        const appointmentsContainer = document.getElementById('appointmentsList');
+        if (patientAppointments.length === 0) {
+          appointmentsContainer.innerHTML = `<p class="text-muted">${window.languageManager ? window.languageManager.getText('noAppointmentsRecorded') : 'لا توجد مواعيد مسجلة'}</p>`;
+        } else {
+          let html = '';
+          patientAppointments.forEach(app => {
+            html += `
+              <div class="appointment-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(app.date) : app.date}</strong> - ${app.time || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}
+                  </div>
+                  <span class="badge bg-primary">${app.reason || (window.languageManager ? window.languageManager.getText('generalVisit') : 'زيارة عامة')}</span>
+                </div>
+                ${app.notes ? `<small class="text-muted">${app.notes}</small>` : ''}
+              </div>
+            `;
+          });
+          appointmentsContainer.innerHTML = html;
+        }
+        
+      } catch (error) {
+        console.error('❌ Error loading appointments:', error);
+      }
+    }
+
+    // Load payments
+    function loadPayments() {
+      if (!currentPatient) return;
+      
+      try {
+        const payments = window.doctorDataManager.getCurrentDoctorPayments();
+        const patientPayments = payments.filter(pay => pay.patientId == currentPatientId);
+        
+        // Sort by date (newest first)
+        patientPayments.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        const paymentsContainer = document.getElementById('paymentsList');
+        if (patientPayments.length === 0) {
+          paymentsContainer.innerHTML = `<p class="text-muted">${window.languageManager ? window.languageManager.getText('noPaymentsRecorded') : 'لا توجد مدفوعات مسجلة'}</p>`;
+        } else {
+          let html = '';
+          patientPayments.forEach(pay => {
+            html += `
+              <div class="payment-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>${window.currencyManager ? 
+                      window.currencyManager.formatAmount(pay.amount) : pay.amount + ' ج.م'}</strong> - ${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(pay.date) : pay.date}
+                  </div>
+                  <span class="badge bg-success">${pay.method || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}</span>
+                </div>
+                ${pay.notes ? `<small class="text-muted">${pay.notes}</small>` : ''}
+              </div>
+            `;
+          });
+          paymentsContainer.innerHTML = html;
+        }
+        
+      } catch (error) {
+        console.error('❌ Error loading payments:', error);
+      }
+    }
+
+    // Initialize calendar
+    function initCalendar() {
+      const calendarEl = document.getElementById('calendar');
+      if (!calendarEl) return;
+      
+      patientCalendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'en' : 'ar',
+        direction: window.languageManager && window.languageManager.getCurrentLanguage() === 'en' ? 'ltr' : 'rtl',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: function(info, successCallback, failureCallback) {
+          loadCalendarEvents(successCallback, failureCallback);
+        },
+        eventClick: function(info) {
+          handleAppointmentClick(info);
+        },
+        height: 400
+      });
+      
+      patientCalendar.render();
+    }
+
+    // Load calendar events
+    function loadCalendarEvents(successCallback, failureCallback) {
+      try {
+        const appointments = window.doctorDataManager.getCurrentDoctorAppointments();
+        const patientAppointments = appointments.filter(app => app.patientId == currentPatientId);
+        
+        const events = patientAppointments.map(apt => ({
+          id: apt.id,
+          title: `${apt.reason || 'زيارة عامة'}`,
+          start: `${apt.date}T${apt.time || '09:00'}:00`,
+          extendedProps: {
+            patientId: apt.patientId,
+            doctorId: apt.doctorId,
+            patientName: apt.patientName,
+            notes: apt.notes
+          },
+          backgroundColor: '#3498db',
+          borderColor: '#2980b9',
+          textColor: '#fff'
+        }));
+        
+        console.log('📋 Calendar events loaded:', events.length);
+        successCallback(events);
+        
+      } catch (error) {
+        console.error('❌ Error loading calendar events:', error);
+        failureCallback(error);
+      }
+    }
+
+    // Handle appointment click
+    function handleAppointmentClick(info) {
+      const event = info.event;
+      
+      const details = `
+التاريخ: ${window.dateFormatUtils ? window.dateFormatUtils.formatCalendarDate(event.start) : event.start.toLocaleDateString()}
+الوقت: ${window.dateFormatUtils ? window.dateFormatUtils.formatTime(event.start) : event.start.toLocaleTimeString()}
+السبب: ${event.title}
+الملاحظات: ${event.extendedProps.notes || 'لا توجد ملاحظات'}
+      `;
+      
+      alert(`تفاصيل الموعد:\n${details}`);
+    }
+
+    // Add new appointment
+    function addNewAppointment() {
+      try {
+        // Validate required fields
+        const date = document.getElementById('appointmentDate').value;
+        const time = document.getElementById('appointmentTime').value;
+        const reason = document.getElementById('appointmentReason').value;
+        const notes = document.getElementById('appointmentNotes').value || '';
+        
+        if (!date) {
+          alert('يرجى إدخال تاريخ الموعد');
+          document.getElementById('appointmentDate').focus();
+          return;
+        }
+        
+        if (!currentPatient) {
+          alert('❌ لم يتم تحميل بيانات المريض');
+          return;
+        }
+        
+        if (!currentPatientId) {
+          alert('❌ معرف المريض غير صحيح');
+          return;
+        }
+        
+        // Get doctor context
+        const contextInfo = window.doctorDataManager.getContextInfo();
+        let doctorId = contextInfo.doctorId;
+        
+        // If no doctor ID from context, try to find it from patient data (for admin users)
+        if (!doctorId && contextInfo.isAdmin) {
+          console.log('🔍 Admin user - searching for doctor ID from patient data');
+          
+          // Method 1: Try to find the doctor ID from the patient's data
+          const allPatients = window.doctorDataManager.getAllPatients();
+          const patient = allPatients.find(p => p.id == currentPatientId);
+          
+          if (patient && patient.doctorId) {
+            doctorId = patient.doctorId;
+            console.log('✅ Found doctor ID from patient data:', doctorId);
+          } else {
+            // Method 2: Try to search through all doctors
+            console.log('🔍 Searching through all doctors manually...');
+            const allDoctors = window.doctorDataManager.getAllDoctors();
+            
+            for (const doctor of allDoctors) {
+              const doctorPatients = window.doctorDataManager.getDoctorPatients(doctor.id);
+              const foundPatient = doctorPatients.find(p => p.id == currentPatientId);
+              if (foundPatient) {
+                doctorId = doctor.id;
+                console.log('✅ Found doctor ID by searching through all doctors:', doctorId);
+                break;
+              }
+            }
+          }
+        }
+        
+        if (!doctorId && contextInfo.isAdmin) {
+          alert('❌ لم يتم العثور على معرف الطبيب. يرجى التأكد من أن المريض مرتبط بطبيب أو إضافة طبيب أولاً.');
+          return;
+        }
+        
+        const appointmentData = {
+          patientId: parseInt(currentPatientId),
+          patientName: currentPatient.name,
+          doctorId: doctorId,
+          date: date,
+          time: time,
+          reason: reason,
+          notes: notes
+        };
+        
+        console.log('📅 Adding appointment:', appointmentData);
+        
+        // Add appointment using doctor data manager
+        const success = window.doctorDataManager.addAppointment(appointmentData);
+        
+        if (success) {
+          alert('✅ تم إضافة الموعد بنجاح!');
+          
+          // Close modal
+          const modal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+          if (modal) {
+            modal.hide();
+          } else {
+            // Fallback for older Bootstrap versions
+            const modalElement = document.getElementById('appointmentModal');
+            const modalInstance = new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+          
+          // Reset form
+          document.getElementById('appointmentForm').reset();
+          
+          // Reload data
+          loadPatientData();
+          
+          // Refresh calendar
+          if (patientCalendar) {
+            patientCalendar.refetchEvents();
+          }
+        } else {
+          alert('❌ حدث خطأ أثناء إضافة الموعد');
+        }
+      } catch (error) {
+        console.error('❌ Error in addNewAppointment:', error);
+        alert('❌ حدث خطأ غير متوقع أثناء إضافة الموعد');
+      }
+    }
+
+    // Add new payment
+    function addNewPayment() {
+      try {
+        // Validate required fields
+        const amount = parseFloat(document.getElementById('paymentAmount').value);
+        const method = document.getElementById('paymentMethod').value;
+        const date = document.getElementById('paymentDate').value || new Date().toISOString().split('T')[0];
+        const notes = document.getElementById('paymentNotes').value || '';
+        
+        // Validation
+        if (!amount || amount <= 0) {
+          alert('يرجى إدخال مبلغ صحيح');
+          document.getElementById('paymentAmount').focus();
+          return;
+        }
+        
+        if (!method) {
+          alert('يرجى اختيار طريقة الدفع');
+          document.getElementById('paymentMethod').focus();
+          return;
+        }
+        
+        if (!currentPatient) {
+          alert('❌ لم يتم تحميل بيانات المريض');
+          return;
+        }
+        
+        if (!currentPatientId) {
+          alert('❌ معرف المريض غير صحيح');
+          return;
+        }
+        
+        // Get doctor context
+        const contextInfo = window.doctorDataManager.getContextInfo();
+        let doctorId = contextInfo.doctorId;
+        
+        // If no doctor ID from context, try to find it from patient data
+        if (!doctorId && contextInfo.isAdmin) {
+          console.log('🔍 Admin user - searching for doctor ID from patient data');
+          
+          // Method 1: Try to find the doctor ID from the patient's data
+          const allPatients = window.doctorDataManager.getAllPatients();
+          const patient = allPatients.find(p => p.id == currentPatientId);
+          
+          if (patient && patient.doctorId) {
+            doctorId = patient.doctorId;
+            console.log('✅ Found doctor ID from patient data:', doctorId);
+          } else {
+            // Method 2: Try to search through all doctors
+            console.log('🔍 Searching through all doctors manually...');
+            const allDoctors = window.doctorDataManager.getAllDoctors();
+            
+            for (const doctor of allDoctors) {
+              const doctorPatients = window.doctorDataManager.getDoctorPatients(doctor.id);
+              const foundPatient = doctorPatients.find(p => p.id == currentPatientId);
+              if (foundPatient) {
+                doctorId = doctor.id;
+                console.log('✅ Found doctor ID by searching through all doctors:', doctorId);
+                break;
+              }
+            }
+          }
+        }
+        
+        // Method 3: Last resort - try to use first available doctor for admin users
+        if (!doctorId && contextInfo.isAdmin) {
+          console.log('🏥 Last resort: trying to use first available doctor...');
+          const allDoctors = window.doctorDataManager.getAllDoctors();
+          if (allDoctors.length > 0) {
+            doctorId = allDoctors[0].id;
+            console.log('🏥 Using first available doctor ID:', doctorId);
+          }
+        }
+        
+        // If still no doctor ID for admin users, show a more helpful error
+        if (!doctorId && contextInfo.isAdmin) {
+          console.error('❌ Could not determine doctor ID for admin user');
+          alert('❌ لم يتم العثور على معرف الطبيب. يرجى التأكد من أن المريض مرتبط بطبيب أو إضافة طبيب أولاً.');
+          return;
+        }
+        
+        const paymentData = {
+          patientId: parseInt(currentPatientId),
+          patientName: currentPatient.name,
+          doctorId: doctorId, // Explicitly set doctorId
+          amount: amount,
+          method: method,
+          date: date,
+          notes: notes
+        };
+        
+        console.log('📝 Adding payment:', paymentData);
+        
+        // Add payment using doctor data manager
+        const success = window.doctorDataManager.addPayment(paymentData);
+        
+        if (success) {
+          // Show success message
+          const successMessage = `✅ تم إضافة الدفعة بنجاح!\nالمبلغ: ${window.currencyManager ? 
+            window.currencyManager.formatAmountWithLocale(amount) : amount.toLocaleString('ar-SA') + ' ج.م'}\nطريقة الدفع: ${method}`;
+          
+          alert(successMessage);
+          
+          // Close modal using Bootstrap
+          const modalElement = document.getElementById('paymentModal');
+          if (modalElement) {
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+              modal.hide();
+            } else {
+              // Fallback: hide modal manually
+              modalElement.classList.remove('show');
+              modalElement.style.display = 'none';
+              document.body.classList.remove('modal-open');
+              const backdrop = document.querySelector('.modal-backdrop');
+              if (backdrop) {
+                backdrop.remove();
+              }
+            }
+          }
+          
+          // Reset form
+          const form = document.getElementById('paymentForm');
+          if (form) {
+            form.reset();
+          }
+          
+          // Reload data
+          loadPatientData();
+          
+          console.log('✅ Payment added successfully');
+        } else {
+          alert('❌ حدث خطأ أثناء إضافة الدفعة. يرجى المحاولة مرة أخرى.');
+          console.error('❌ Failed to add payment');
+        }
+        
+      } catch (error) {
+        console.error('❌ Error in addNewPayment:', error);
+        alert('❌ حدث خطأ غير متوقع أثناء إضافة الدفعة. يرجى المحاولة مرة أخرى.');
+      }
+    }
+
+    // UI Functions
+    function addAppointment() {
+      // Set default date to today
+      document.getElementById('appointmentDate').value = new Date().toISOString().split('T')[0];
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+      modal.show();
+    }
+
+    function addPayment() {
+      // Set default date to today
+      document.getElementById('paymentDate').value = new Date().toISOString().split('T')[0];
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+      modal.show();
+    }
+
+    function printBill() {
+      if (!currentPatient) {
+        alert('❌ لم يتم تحميل بيانات المريض');
+        return;
+      }
+      
+      console.log('🖨️ Printing bill for patient:', currentPatient.name);
+      
+      // Get patient data
+      const patient = currentPatient;
+      const patientId = currentPatientId;
+      
+      // Get doctor data
+      const contextInfo = window.doctorDataManager.getContextInfo();
+      const doctorId = contextInfo.doctorId;
+      const doctors = window.doctorDataManager.getAllDoctors();
+      const doctor = doctors.find(d => d.id == doctorId) || { name: window.languageManager ? window.languageManager.getText('unspecifiedPatient') : 'طبيب غير محدد' };
+      
+      // Get patient payments
+      const payments = window.doctorDataManager.getCurrentDoctorPayments();
+      const patientPayments = payments.filter(pay => pay.patientId == patientId);
+      const totalPaid = patientPayments.reduce((sum, pay) => sum + (parseFloat(pay.amount) || 0), 0);
+      
+      // Calculate remaining amount
+      const totalCost = parseFloat(patient.totalCost) || 0;
+      const remaining = totalCost - totalPaid;
+      
+      // Get clinic information
+      const clinicInfo = getClinicInfo();
+      
+      // Create invoice content
+      const invoiceContent = `
+        <div style="font-family: 'Arial', sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; direction: rtl;">
+          <div style="text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 20px; margin-bottom: 30px;">
+            <h1 style="color: #3498db; margin: 0;">${clinicInfo.name}</h1>
+            <p style="color: #7f8c8d; margin: 5px 0;">${clinicInfo.description}</p>
+            <p style="color: #7f8c8d; margin: 5px 0;">${window.languageManager ? window.languageManager.getText('patientInvoice') : 'فاتورة مريض'}</p>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <div>
+              <h3 style="color: #2c3e50; margin-bottom: 10px;">${window.languageManager ? window.languageManager.getText('patientInformation') : 'معلومات المريض'}:</h3>
+              <p><strong>${window.languageManager ? window.languageManager.getText('patientName') : 'الاسم'}:</strong> ${patient.name}</p>
+              <p><strong>${window.languageManager ? window.languageManager.getText('patientPhone') : 'رقم الهاتف'}:</strong> ${patient.phone}</p>
+              ${patient.age ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientAge') : 'العمر'}:</strong> ${patient.age} ${window.languageManager ? window.languageManager.getText('years') : 'سنة'}</p>` : ''}
+              ${patient.gender ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientGender') : 'الجنس'}:</strong> ${patient.gender === 'male' ? (window.languageManager ? window.languageManager.getText('male') : 'ذكر') : (window.languageManager ? window.languageManager.getText('female') : 'أنثى')}</p>` : ''}
+              ${patient.notes ? `<p><strong>${window.languageManager ? window.languageManager.getText('patientNotes') : 'ملاحظات'}:</strong> ${patient.notes}</p>` : ''}
+            </div>
+            <div style="text-align: left;">
+              <h3 style="color: #2c3e50; margin-bottom: 10px;">${window.languageManager ? window.languageManager.getText('invoiceInformation') : 'معلومات الفاتورة'}:</h3>
+              <p><strong>${window.languageManager ? window.languageManager.getText('invoiceNumber') : 'رقم الفاتورة'}:</strong> ${patientId}</p>
+              <p><strong>${window.languageManager ? window.languageManager.getText('invoiceDate') : 'التاريخ'}:</strong> ${window.dateFormatUtils ? window.dateFormatUtils.formatBillDate(new Date()) : new Date().toLocaleDateString()}</p>
+              <p><strong>${window.languageManager ? window.languageManager.getText('doctor') : 'الطبيب'}:</strong> ${doctor.name}</p>
+              ${doctor.phone ? `<p><strong>${window.languageManager ? window.languageManager.getText('doctorPhone') : 'هاتف الطبيب'}:</strong> ${doctor.phone}</p>` : ''}
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; margin-bottom: 15px;">${window.languageManager ? window.languageManager.getText('paymentDetails') : 'تفاصيل المدفوعات'}:</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+              <thead>
+                <tr style="background-color: #ecf0f1;">
+                  <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: center;">${window.languageManager ? window.languageManager.getText('date') : 'التاريخ'}</th>
+                  <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: center;">${window.languageManager ? window.languageManager.getText('amount') : 'المبلغ'}</th>
+                  <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: center;">${window.languageManager ? window.languageManager.getText('paymentMethod') : 'طريقة الدفع'}</th>
+                  <th style="border: 1px solid #bdc3c7; padding: 10px; text-align: center;">${window.languageManager ? window.languageManager.getText('notes') : 'ملاحظات'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${patientPayments.length > 0 ? patientPayments.map(payment => `
+                  <tr>
+                    <td style="border: 1px solid #bdc3c7; padding: 8px; text-align: center;">${payment.date}</td>
+                    <td style="border: 1px solid #bdc3c7; padding: 8px; text-align: center;">${window.currencyManager ? 
+                      window.currencyManager.formatAmountWithLocale(payment.amount) : payment.amount + ' ج.م'}</td>
+                    <td style="border: 1px solid #bdc3c7; padding: 8px; text-align: center;">${payment.method || (window.languageManager ? window.languageManager.getText('notSpecified') : 'غير محدد')}</td>
+                    <td style="border: 1px solid #bdc3c7; padding: 8px; text-align: center;">${payment.notes || '-'}</td>
+                  </tr>
+                `).join('') : `
+                  <tr>
+                    <td colspan="4" style="border: 1px solid #bdc3c7; padding: 8px; text-align: center; color: #7f8c8d;">${window.languageManager ? window.languageManager.getText('noPaymentsRecorded') : 'لا توجد مدفوعات مسجلة'}</td>
+                  </tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+          
+          <div style="background-color: #ecf0f1; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+            <h3 style="color: #2c3e50; margin-bottom: 15px;">${window.languageManager ? window.languageManager.getText('financialSummary') : 'ملخص المالية'}:</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span><strong>${window.languageManager ? window.languageManager.getText('totalCost') : 'إجمالي التكلفة'}:</strong></span>
+              <span>${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(totalCost) : totalCost + ' ج.م'}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span><strong>${window.languageManager ? window.languageManager.getText('totalPaid') : 'إجمالي المدفوع'}:</strong></span>
+              <span>${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(totalPaid) : totalPaid + ' ج.م'}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-top: 1px solid #bdc3c7; padding-top: 10px;">
+              <span><strong>${window.languageManager ? window.languageManager.getText('remaining') : 'المتبقي'}:</strong></span>
+              <span style="color: ${remaining > 0 ? '#e74c3c' : '#27ae60'}; font-weight: bold;">${window.currencyManager ? 
+                window.currencyManager.formatAmountWithLocale(remaining) : remaining + ' ج.م'}</span>
+            </div>
+          </div>
+          
+          <div style="text-align: center; color: #7f8c8d; font-size: 14px; border-top: 1px solid #ecf0f1; padding-top: 20px;">
+            <p>شكراً لثقتكم في ${clinicInfo.name}</p>
+            <p>للاستفسارات: ${clinicInfo.phone}</p>
+            ${doctor.phone ? `<p>هاتف الطبيب: ${doctor.phone}</p>` : ''}
+            ${clinicInfo.address ? `<p>العنوان: ${clinicInfo.address}</p>` : ''}
+            ${clinicInfo.workingHours ? `<p style="margin-top: 10px;"><strong>ساعات العمل:</strong><br>${getFormattedWorkingHours()}</p>` : ''}
+          </div>
+        </div>
+      `;
+      
+      // Create new window for printing
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(`
+        <html dir="rtl">
+          <head>
+            <title>فاتورة المريض - ${patient.name} - ${clinicInfo.name}</title>
+            <style>
+              @media print {
+                body { margin: 0; }
+                .no-print { display: none; }
+              }
+            </style>
+          </head>
+          <body>
+            ${invoiceContent}
+            <div class="no-print" style="text-align: center; margin-top: 20px;">
+              <button onclick="window.print()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">طباعة الفاتورة</button>
+              <button onclick="window.close()" style="padding: 10px 20px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">إغلاق</button>
+            </div>
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+    function editPatient() {
+      if (!currentPatient) {
+        alert('❌ لم يتم تحميل بيانات المريض');
+        return;
+      }
+      
+      // Populate form with current patient data
+      document.getElementById('editPatientName').value = currentPatient.name || '';
+      document.getElementById('editPatientPhone').value = currentPatient.phone || '';
+      document.getElementById('editPatientAge').value = currentPatient.age || '';
+      document.getElementById('editPatientGender').value = currentPatient.gender || '';
+      document.getElementById('editPatientAddress').value = currentPatient.address || '';
+      document.getElementById('editPatientTotalCost').value = currentPatient.totalCost || 0;
+      document.getElementById('editPatientNotes').value = currentPatient.notes || '';
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('editPatientModal'));
+      modal.show();
+    }
+
+    function editTotalCost() {
+      if (!currentPatient) {
+        alert('❌ لم يتم تحميل بيانات المريض');
+        return;
+      }
+      
+      // Set current total cost in the form
+      document.getElementById('newTotalCost').value = currentPatient.totalCost || 0;
+      document.getElementById('costUpdateReason').value = '';
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('editTotalCostModal'));
+      modal.show();
+    }
+
+    function updateTotalCost() {
+      if (!currentPatient) {
+        alert('❌ لم يتم تحميل بيانات المريض');
+        return;
+      }
+      
+      const newTotalCost = parseFloat(document.getElementById('newTotalCost').value);
+      const updateReason = document.getElementById('costUpdateReason').value;
+      
+      if (isNaN(newTotalCost) || newTotalCost < 0) {
+        alert('❌ يرجى إدخال مبلغ صحيح');
+        return;
+      }
+      
+      // Update patient data
+      const updateData = {
+        totalCost: newTotalCost
+      };
+      
+      // Add update reason to notes if provided
+      if (updateReason.trim()) {
+        const currentNotes = currentPatient.notes || '';
+        const newNotes = currentNotes + (currentNotes ? '\n' : '') + 
+          `[${new Date().toLocaleDateString('ar-SA', { calendar: 'gregory' })}] تعديل التكلفة: ${updateReason}`;
+        updateData.notes = newNotes;
+      }
+      
+      // Update patient using doctor data manager
+      const success = window.doctorDataManager.updatePatient(currentPatientId, updateData);
+      
+      if (success) {
+        alert(`✅ تم تحديث التكلفة الإجمالية بنجاح!\n\nالمبلغ الجديد: ${window.currencyManager ? 
+          window.currencyManager.formatAmount(newTotalCost) : newTotalCost + ' ج.م'}`);
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editTotalCostModal'));
+        modal.hide();
+        
+        // Reset form
+        document.getElementById('editTotalCostForm').reset();
+        
+        // Reload patient data
+        loadPatientData();
+      } else {
+        alert('❌ حدث خطأ أثناء تحديث التكلفة');
+      }
+    }
+
+    function updatePatientData() {
+      if (!currentPatient) {
+        alert('❌ لم يتم تحميل بيانات المريض');
+        return;
+      }
+      
+      // Get form data
+      const updatedData = {
+        name: document.getElementById('editPatientName').value.trim(),
+        phone: document.getElementById('editPatientPhone').value.trim(),
+        age: document.getElementById('editPatientAge').value ? parseInt(document.getElementById('editPatientAge').value) : null,
+        gender: document.getElementById('editPatientGender').value || null,
+        address: document.getElementById('editPatientAddress').value.trim() || null,
+        totalCost: parseFloat(document.getElementById('editPatientTotalCost').value) || 0,
+        notes: document.getElementById('editPatientNotes').value.trim() || null
+      };
+      
+      // Validate required fields
+      if (!updatedData.name) {
+        alert('❌ يرجى إدخال اسم المريض');
+        return;
+      }
+      
+      // Update patient using doctor data manager
+      const success = window.doctorDataManager.updatePatient(currentPatientId, updatedData);
+      
+      if (success) {
+        alert('✅ تم تحديث بيانات المريض بنجاح!');
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editPatientModal'));
+        modal.hide();
+        
+        // Reset form
+        document.getElementById('editPatientForm').reset();
+        
+        // Reload patient data
+        loadPatientData();
+      } else {
+        alert('❌ حدث خطأ أثناء تحديث بيانات المريض');
+      }
+    }
+
+    // Sync data function
+    function syncData() {
+      console.log('🔄 Syncing data...');
+      
+      // Reload patient data
+      loadPatientData();
+      
+      // Refresh calendar
+      if (patientCalendar) {
+        patientCalendar.refetchEvents();
+      }
+      
+      alert('✅ تمت مزامنة البيانات بنجاح!');
+    }
+
+    // Listen for storage changes
+    window.addEventListener('storage', function(e) {
+      if (e.key && (e.key.includes('patients_') || e.key.includes('appointments_') || e.key.includes('payments_'))) {
+        console.log('📦 Storage changed, reloading data...');
+        loadPatientData();
+        if (patientCalendar) {
+          patientCalendar.refetchEvents();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
